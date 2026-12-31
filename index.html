@@ -353,6 +353,14 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 @media(max-width:480px){#releasePanel,#relConfirm{padding:18px}#relOpen{padding:5px 7px}.navActions #mobileInstall{padding:8px}.navActions #mobileInstall .ic{display:none}}
 @media(max-width:380px){.nav{padding-inline:8px}.brand{gap:4px}.navActions #guide,.navActions #theme{width:34px}.navActions #mobileInstall{padding:7px}.navActions{gap:0}}
 @media(max-width:335px){.brand svg{width:24px}.brand{font-size:1.05rem}.navActions #guide,.navActions #theme{width:32px}}
+.webNote{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;max-width:888px;margin:14px auto 0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:.93rem;line-height:1.5}
+.webSheet ol{margin:8px 0 16px;padding-left:22px;display:grid;gap:9px;line-height:1.5}.webSheet input[type=text]{width:100%;font-size:16px;margin-bottom:10px}
+.webSheet .savePDF,.webSheet .outline{width:100%;justify-content:center;margin:0 0 10px}.webSheet .outline[hidden]{display:none}.webSheet p{overflow-wrap:anywhere}
+.phone #sharePdf{width:100%;justify-content:center;margin-top:10px}.phone #sharePdf[hidden]{display:none}
+.phone #scanDrop .outline{margin-top:10px;min-width:216px;min-height:54px;justify-content:center;font-size:1.045rem;border-radius:12px}
+.phone #scanWork .heading{flex-wrap:wrap;gap:9px}.phone #scanWork .heading h1{flex:1 0 100%}.phone #scanWork .heading .outline{flex:1;justify-content:center;white-space:nowrap}
+.phone #docTabs{flex-wrap:nowrap;overflow-x:auto}.phone #docTabs>*{flex:none}.phone #docTabs button{white-space:nowrap}
+.phone #toast{width:max-content;max-width:calc(100vw - 32px)}
 
 .winLink{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--brand);color:white;font-weight:610;font-size:.91rem;border-radius:10px;padding:10px 13px;line-height:1.35;white-space:nowrap;background:#315be8}
 .winLink:hover{background:#214aca;color:white}.navActions>.winLink{margin-right:8px}
@@ -383,8 +391,8 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <dialog id="mobilePanel" class="ocrAsk" aria-labelledby="mobileTitle"><form method="dialog">
 <h2 id="mobileTitle">Cài ĐaFile</h2>
 <p id="mobileStatus" role="status">Đang chuẩn bị bản dùng ngoại tuyến…</p>
-<section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=16" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 9,4 MB</span>
-<details><summary>Thông tin xác minh</summary><p>Bộ cài chưa ký Authenticode. Windows có thể hiển thị cảnh báo. Hãy kiểm tra nguồn và mã SHA-256 trước khi chạy.</p><code>365681f38a79c172361437c52322441395ef9b794ff6097f0ec5eaf0e21bd9f5</code></details></section><div id="mobileTips"><p><b>Android</b><br>Mở bằng Chrome, bấm ⋮ rồi chọn Thêm vào màn hình chính và Cài đặt.</p>
+<section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=17" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 9,4 MB</span>
+<details><summary>Thông tin xác minh</summary><p>Bộ cài chưa ký Authenticode. Windows có thể hiển thị cảnh báo. Hãy kiểm tra nguồn và mã SHA-256 trước khi chạy.</p><code>3e617eafa5dc445f3ac497f9a4fd302f65a7512c166e446e298f5cabe5632960</code></details></section><div id="mobileTips"><p><b>Android</b><br>Mở bằng Chrome, bấm ⋮ rồi chọn Thêm vào màn hình chính và Cài đặt.</p>
 <p><b>iPhone</b><br>Mở bằng Safari, bấm Chia sẻ rồi chọn Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng nếu có rồi bấm Thêm.</p>
 <p>Mở ĐaFile từ biểu tượng mới khi còn mạng. Đợi báo sẵn sàng trước khi ngắt mạng.</p></div>
 <div class="ends"><button type="button" class="soft" id="sendApp">Gửi liên kết</button><button type="button" class="primary" id="doInstall" hidden>Cài đặt</button><button type="button" class="soft" id="exitInstall">Đóng</button></div></form></dialog>
@@ -436,13 +444,15 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <symbol id="i-erase" viewBox="0 0 24 24"><path d="m8 19-4-4a1.5 1.5 0 0 1 0-2l8-8a1.5 1.5 0 0 1 2 0l5 5a1.5 1.5 0 0 1 0 2l-7 7H8ZM9 8l7 7M13 19h7"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
 <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></symbol>
 <symbol id="i-pick" viewBox="0 0 24 24"><path d="M4 7V4h3m4 0h3m4 0h2v3M4 11v3m0 4v2h3m13-9v1M11 20h1m2-6 7 2.7-3 1.3-1.3 3z"/></symbol>
 </defs></svg>
 <header><div class="nav">
 <div class="brand"><svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-12 16 19)"><rect x="3" y="5" width="23" height="28" rx="5" fill="#85A4FF"/></g><rect x="11" y="4" width="24" height="30" rx="5" stroke="white" stroke-width="1.6" fill="#365FF2"/><path d="M17.5 14h11m-11 5h11m-11 5h6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-<span class="name">Đa<b>File</b><small>PDF · Scan · Office · CAD · Video</small></span><button type="button" id="relOpen" aria-haspopup="dialog" aria-label="Phiên bản và cập nhật">v16</button></div>
+<span class="name">Đa<b>File</b><small>PDF · Scan · Office · CAD · Video</small></span><button type="button" id="relOpen" aria-haspopup="dialog" aria-label="Phiên bản và cập nhật">v17</button></div>
 <div id="tabs" role="tablist" aria-label="Công cụ"></div>
-<div class="navActions"><a class="winLink" href="./DaFile_Setup.exe?v=16" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
+<div class="navActions"><a class="winLink" href="./DaFile_Setup.exe?v=17" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
 </div></header>
 <main>
 <div id="localNote" hidden>Để cài ĐaFile, hãy mở liên kết bằng Chrome trên Android hoặc Safari trên iPhone.</div>
@@ -1191,7 +1201,7 @@ function openTab(name){
  for(const k in TABS){$('tab-'+k).hidden=k!==name;$('t-'+k).setAttribute('aria-selected',String(k===name))}
  if(output?.other){invalidate();sync()}
  document.querySelector('main').classList.toggle('wide',name==='doc'&&docs.length>0||name==='dien'&&!!fill.doc||name==='scan'&&scans.length>0);
- document.title=TABS[name]+' · ĐaFile v16';
+ document.title=TABS[name]+' · ĐaFile v17';
  if(name==='scan'&&scans.length)drawScan();
 }
 for(const [k,ico] of [['gop','files'],['scan','scan'],['dien','pen'],['doc','book']]){
@@ -3655,6 +3665,67 @@ function pdfToWord(d,doc){
 }
 function daFileWork(){return {busy:!!(busy||scanBusy||xpRun||ocrRun||activeWorker),files:!!(rows.length||output||scans.length||docs.length||fill.file||fill.items.length)}}
 $('scanWord').onclick=()=>{if(scanBusy||!scans.length)return;recognise(scans.map(scanSource),cleanName($('scanName').value||'Scan_A4').replace(/\.pdf$/i,'.docx'))};
+
+// ================= Điện thoại: chụp bằng camera, chia sẻ file, nhắc khi mở trong Zalo (chỉ có ở bản web) =================
+{
+ const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,PHONE=IOS||matchMedia('(pointer:coarse)').matches;
+ const INAPP=/Zalo/i.test(UA)?'Zalo':/FBAN|FBAV|FB_IAB|Messenger/i.test(UA)?'Facebook':/Instagram/i.test(UA)?'Instagram':/TikTok|musical_ly/i.test(UA)?'TikTok':'';
+ function sheet(title,...nodes){
+   const d=el('dialog','ocrAsk webSheet'),row=el('div','ends'),x=el('button','soft','Đóng');x.type='button';x.onclick=()=>d.close();row.append(x);d.append(el('h2','',title),...nodes,row);d.shut=x;
+   d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();return d;
+ }
+ // ---- Mở trong Zalo, Facebook: không cài được app, nhiều máy không lưu được file
+ if(INAPP){
+   const to=IOS?'Safari':'Chrome',how=()=>{
+     const ol=el('ol'),link=el('input'),copy=el('button','outline','Sao chép liên kết');
+     for(const t of ['Bấm nút ⋯ hoặc ⋮ ở góc trên của '+INAPP+'.','Chọn mở bằng trình duyệt ('+to+').','Không thấy mục đó thì sao chép liên kết dưới đây rồi dán vào '+to+'.'])ol.append(el('li','',t));
+     link.type='text';link.readOnly=true;link.value=new URL('./',location.href).href;link.setAttribute('aria-label','Liên kết ĐaFile');copy.type='button';
+     copy.onclick=async()=>{link.select();try{await navigator.clipboard.writeText(link.value);copy.textContent='Đã sao chép'}catch{link.focus();link.setSelectionRange(0,link.value.length);copy.textContent='Nhấn giữ liên kết để sao chép'}};
+     sheet('Mở ĐaFile bằng '+to,ol,link,copy);
+   };
+   const n=el('div','webNote'),b=el('button','link','Xem cách mở');b.onclick=how;n.append(el('span','','Bạn đang mở ĐaFile trong '+INAPP+' nên có thể không lưu được file. Hãy mở bằng '+to+'.'),b);document.querySelector('main').prepend(n);
+   $('mobileInstall').addEventListener('click',e=>{e.stopImmediatePropagation();how()},true);
+ }
+ if(PHONE){
+   document.documentElement.classList.add('phone');
+   // ---- Chia sẻ. Chrome trên Android chỉ nhận PDF, ảnh, âm thanh, video và chữ; Word, Excel, PowerPoint bị từ chối lúc gửi dù canShare báo được
+   const MIME={pdf:'application/pdf',csv:'text/csv',txt:'text/plain',htm:'text/html',html:'text/html',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml'},SENDS=/\.(pdf|csv|txt|html?|png|jpe?g|webp|gif|bmp|svg|tiff?|avif|mp3|m4a|wav|ogg|mp4|m4v|webm)$/i;
+   const can=f=>{try{return (IOS||SENDS.test(f.name))&&!!navigator.canShare?.({files:[f]})}catch{return false}};
+   const SAVED=IOS?'File nằm trong ứng dụng Tệp, mục Tải về.':'File nằm trong mục Tải xuống của máy.';
+   const pdfShare=$('sharePdf');pdfShare.className='outline';pdfShare.replaceChildren(icon('share'),'Chia sẻ, gửi Zalo');$('saveNow').after(pdfShare);
+   if(IOS){   // iPhone không có thư mục Tải xuống
+     const fix=()=>{for(const k of ['sideMsg','savedMessage'])$(k).textContent=$(k).textContent.replace(/(T|t)hư mục Tải xuống/g,(_,t)=>(t==='T'?'Ứ':'ứ')+'ng dụng Tệp, mục Tải về')},say=messageSaved,open=showResult;
+     messageSaved=(m,ok)=>{say(m,ok);fix()};showResult=()=>{open();fix()};$('moreSave').onclick=()=>showResult();
+   }
+   // Lưu file: mở bảng có hai nút, vì trình duyệt chỉ cho chia sẻ ngay sau một lần bấm
+   const direct=saveFile,say=toast;toast=m=>say(document.querySelector('.webSheet[open]')?m.replace(/^Đã lưu /,'Đã tạo '):m);   // bảng còn mở nghĩa là file chưa được lưu
+   saveFile=(blob,name)=>{
+     const f=new File([blob],name,{type:MIME[ext(name)]||blob.type||'application/octet-stream'}),ok=can(f);
+     if(!IOS&&!ok){direct(blob,name);toast('Đã lưu '+name+' vào mục Tải xuống. Muốn gửi Zalo: mở Zalo, bấm gửi File rồi chọn file này.');return}
+     const edited=docs.filter(d=>d.dirty&&newName(d.file.name)===name),u=URL.createObjectURL(f),info=el('p','',name+' · '+sizeFmt(f.size)),get=el('a','savePDF'),send=el('button','outline');let done=false,sure=false;
+     info.setAttribute('role','status');get.append(icon('save'),'Tải về máy');get.href=u;get.download=name;send.type='button';send.append(icon('share'),'Chia sẻ, gửi Zalo');send.hidden=!ok;
+     const d=sheet('File đã sẵn sàng',info,get,send),good=t=>{done=true;info.textContent=t;d.shut.textContent='Xong'};
+     const ask=()=>{if(done||sure)return true;sure=true;info.textContent='File chưa được lưu. Bấm lần nữa để bỏ.';d.shut.textContent='Bỏ, không lưu';return false};
+     get.onclick=()=>good('Đang tải '+name+'. '+SAVED);
+     send.onclick=async()=>{try{await navigator.share({files:[f]});good('Đã chuyển '+name+' sang ứng dụng bạn chọn.')}catch(e){if(e.name==='AbortError')return;console.warn(e);info.textContent='Không chia sẻ được file này. Hãy bấm Tải về máy rồi gửi từ '+(IOS?'ứng dụng Tệp.':'mục Tải xuống.')}};
+     d.shut.onclick=()=>{if(ask())d.close()};d.addEventListener('cancel',e=>{if(!ask())e.preventDefault()});
+     d.addEventListener('close',()=>{if(!done)for(const x of edited)x.dirty=true;setTimeout(()=>URL.revokeObjectURL(u),60000)});
+   };
+   // ---- Chụp thẳng từ camera
+   const cam=el('input'),first=el('button','outline'),again=el('button','outline');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.hidden=true;cam.id='camera';
+   cam.onchange=()=>{const f=[...cam.files];cam.value='';if(f.length)addScans(f)};
+   first.id='shoot';first.append(icon('camera'),'Chụp ảnh');first.onclick=e=>{e.stopPropagation();cam.click()};again.id='shootMore';again.append(icon('camera'),'Chụp thêm');again.onclick=()=>cam.click();
+   $('tab-scan').append(cam);$('scanDrop').querySelector('.primary').after(first);$('scanMore').before(again);
+   // iPhone không phải lúc nào cũng báo nhấp đúp: tự nhận hai lần chạm liền nhau vào ô chữ trên trang PDF
+   if(IOS){let t0=0,at=null;document.addEventListener('pointerup',e=>{const b=e.target.closest?.('.item.text');if(!b)return void(t0=0);if(at===b&&e.timeStamp-t0<400){t0=0;b.ondblclick?.(e)}else{t0=e.timeStamp;at=b}})}
+   // ---- Lời nhắc theo cách dùng ngón tay
+   for(const [q,t] of [['#drop h2','Chọn file PDF cần gộp'],['#scanDrop h2','Chụp hoặc chọn ảnh trang giấy'],['#fillDrop h2','Chọn file PDF cần điền'],['#docDrop h2','Chọn file cần đọc']]){const n=document.querySelector(q);if(n)n.textContent=t}
+   for(const n of document.querySelectorAll('#tab-scan figcaption'))n.textContent=n.textContent.replace(': rê chuột để soi chữ','');
+   $('fillEmpty').innerHTML='Bấm <b>Chữ</b> rồi bấm vào chỗ cần điền trên trang. Kéo để dời, chạm hai lần để sửa.';
+   const tip=el('li');tip.innerHTML='<b>Chụp trang giấy:</b> bấm <b>Chụp ảnh</b> để mở camera. Muốn thêm trang, bấm <b>Chụp thêm</b>.';document.querySelector('.helpPart[data-tab=scan] ol')?.prepend(tip);
+   new MutationObserver(()=>$('docTabs').querySelector('.docTab.on')?.scrollIntoView({inline:'nearest',block:'nearest'})).observe($('docTabs'),{childList:true});
+ }
+}
 </script>
 <!-- pdf-lib 1.17.1
 MIT License
@@ -6410,7 +6481,7 @@ else if('serviceWorker' in navigator){
 }else fail()
 })()
 </script>
-<script id="releaseInfo" type="application/json">{"version":16,"notes":["ĐaFile chuyển sang địa chỉ mới: tailieucuay.github.io/dafile.","Sửa lỗi bản 14 không mở được PDF, Excel, PowerPoint, AutoCAD và OCR.","iPhone: bản vẽ AutoCAD hiện đủ chữ, mở PowerPoint nhanh hơn.","Bản Windows nhận cập nhật từ địa chỉ mới."]}</script>
+<script id="releaseInfo" type="application/json">{"version":17,"notes":["Điện thoại: chụp trang giấy bằng camera ngay trong thẻ Scan A4.","Điện thoại: lưu xong có nút chia sẻ, gửi Zalo.","Mở trong Zalo, Facebook: có lời nhắc và cách mở bằng Chrome hoặc Safari.","Bản Windows giữ nguyên chức năng như v16."]}</script>
 <script>
 (()=>{
 'use strict'
