@@ -1,5 +1,5 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
-const release=/*release*/{"version":18,"notes":["Thẻ mới Công cụ PDF: sắp xếp, xoay, xóa trang bằng ảnh thu nhỏ.","Nén PDF ba mức nhẹ, vừa, mạnh, báo dung lượng trước và sau.","Tách PDF theo khoảng trang hoặc mỗi trang một file; xuất trang thành ảnh JPG, PNG; đánh số trang.","PDF sang Word có ba lựa chọn: Tự động, Không OCR, OCR."]}/*end*/;
+const release=/*release*/{"version":19,"notes":["Đọc file SketchUp (.skp từ bản 2021): xoay, phóng to, nhìn từ trên, trước, bên.","Lưu góc nhìn 3D thành ảnh JPG, PNG hoặc PDF.","Nút In cho PDF, ảnh, Word, Excel, PowerPoint, AutoCAD, HTML. Bản vẽ in đúng khổ giấy và tỉ lệ."]}/*end*/;
 const cacheName='dafile-mobile-'+release.version;
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
