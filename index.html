@@ -458,7 +458,11 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 @media(max-width:1360px){.brand .name small{display:none}.nav{gap:9px;padding-inline:18px}#tabs{margin-left:0}#tabs button{padding-inline:9px}}
 @media(max-width:1150px){.nav{flex-wrap:wrap;height:auto;padding-block:8px;gap:4px}#tabs{order:3;width:100%;margin:0;overflow-x:auto}}
 @media(max-width:670px){.navActions>.winLink{display:none}.nav{padding-inline:10px}#tabs button{padding-inline:0}#mobilePanel form{display:flex;flex-direction:column}#mobilePanel .winDownload{order:5;border-top:1px solid var(--line);border-bottom:0;padding:14px 0 0;margin:15px 0 0}}
-</style>
+@media(min-width:1151px) and (max-width:1490px){.nav{gap:6px;padding-inline:12px}.brand .name small{display:none}#tabs{margin-left:0}#tabs button{padding-inline:6px}.navActions>.winLink{font-size:.83rem;padding:9px 8px;margin-right:4px}}
+ @media(min-width:1151px) and (max-width:1280px){.nav{flex-wrap:wrap;height:auto;padding-block:8px}#tabs{order:3;width:100%}}
+ @media(max-width:670px){.navActions>.apk{display:inline-flex;font-size:.8rem;padding:8px;margin-right:4px}}
+ @media(max-width:430px){.navActions>.apk{display:none}.navActions{flex-wrap:wrap}}
+ @media(max-width:430px){.androidQuick{display:flex;justify-content:center;padding:6px 0}.androidQuick .apk{padding:7px 12px;font-size:.85rem}}@media(min-width:431px){.androidQuick{display:none}}</style>
 </head>
 <body>
 <dialog id="releasePanel" class="ocrAsk" aria-labelledby="relTitle">
@@ -478,7 +482,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <dialog id="mobilePanel" class="ocrAsk" aria-labelledby="mobileTitle"><form method="dialog">
 <h2 id="mobileTitle">Cài ĐaFile</h2>
 <p id="mobileStatus" role="status">Đang chuẩn bị bản dùng ngoại tuyến…</p>
-<section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=19" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 9,5 MB</span>
+<section class="winDownload"><b>Android 8 trở lên</b><p>Cài APK để mở tệp từ ứng dụng khác. Cần Android System WebView đã cập nhật.</p><a class="winLink apk" href="./DaFile.apk?v=19001" download="DaFile.apk">Tải Android</a><details><summary>SHA-256</summary><code>d3885a0d6cdf401175d81b4f016dca1c7fa87f43342d7b3f7a2cde5f8054e504</code></details></section><section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=19" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 9,5 MB</span>
 <details><summary>Thông tin xác minh</summary><p>Bộ cài chưa ký Authenticode. Windows có thể hiển thị cảnh báo. Hãy kiểm tra nguồn và mã SHA-256 trước khi chạy.</p><code>9de61c2180815d973fd9c944d446db1753b07f4f2b6cc6e565120257aaac38bc</code></details></section><div id="mobileTips"><p><b>Android</b><br>Mở bằng Chrome, bấm ⋮ rồi chọn Thêm vào màn hình chính và Cài đặt.</p>
 <p><b>iPhone</b><br>Mở bằng Safari, bấm Chia sẻ rồi chọn Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng nếu có rồi bấm Thêm.</p>
 <p>Mở ĐaFile từ biểu tượng mới khi còn mạng. Đợi báo sẵn sàng trước khi ngắt mạng.</p></div>
@@ -549,7 +553,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <div class="brand"><svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-12 16 19)"><rect x="3" y="5" width="23" height="28" rx="5" fill="#85A4FF"/></g><rect x="11" y="4" width="24" height="30" rx="5" stroke="white" stroke-width="1.6" fill="#365FF2"/><path d="M17.5 14h11m-11 5h11m-11 5h6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
 <span class="name">Đa<b>File</b><small>PDF · Scan · Office · CAD · Video</small></span><button type="button" id="relOpen" aria-haspopup="dialog" aria-label="Phiên bản và cập nhật">v19</button></div>
 <div id="tabs" role="tablist" aria-label="Công cụ"></div>
-<div class="navActions"><a class="winLink" href="./DaFile_Setup.exe?v=19" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
+<div class="navActions"><a class="winLink apk" href="./DaFile.apk?v=19001" download="DaFile.apk">Tải Android</a><a class="winLink" href="./DaFile_Setup.exe?v=19" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
 </div></header>
 <main>
 <div id="localNote" hidden>Để cài ĐaFile, hãy mở liên kết bằng Chrome trên Android hoặc Safari trên iPhone.</div>
@@ -558,7 +562,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <section id="intro">
 <h1>Gộp file PDF</h1>
 <p class="lead">Ghép tài liệu ngay trên thiết bị. File của bạn được xử lý tại chỗ.</p>
-<div class="drop" id="drop">
+<div class="androidQuick"><a class="winLink apk" href="./DaFile.apk?v=19001" download="DaFile.apk">Tải Android</a></div><div class="drop" id="drop">
   <svg class="art" viewBox="0 0 244 162" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
   <linearGradient id="bluePage" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#97BBFF"/><stop offset="1" stop-color="#4A7DF7"/></linearGradient>

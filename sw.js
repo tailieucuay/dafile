@@ -1,6 +1,6 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
 const release=/*release*/{"version":19,"notes":["Đọc file SketchUp (.skp từ bản 2021): xoay, phóng to, nhìn từ trên, trước, bên.","Lưu góc nhìn 3D thành ảnh JPG, PNG hoặc PDF.","Nút In cho PDF, ảnh, Word, Excel, PowerPoint, AutoCAD, HTML. Bản vẽ in đúng khổ giấy và tỉ lệ."]}/*end*/;
-const cacheName='dafile-mobile-'+release.version;
+const cacheName='dafile-mobile-'+release.version+'-19001';
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
 const paths=list.map(url);
@@ -26,7 +26,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const clients=await self.clients.matchAll({type:'window'});
  for(const client of clients)client.postMessage({kind:'dafile-release',version:release.version});
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>/^dafile-mobile-\d+(-\d+)?$/.test(k)&&Number(k.split('-')[2])<release.version).map(k=>caches.delete(k)))
+ await Promise.all(keys.filter(k=>/^dafile-mobile-\d+(-\d+)?$/.test(k)&&k!==cacheName&&Number(k.split('-')[2])<=release.version).map(k=>caches.delete(k)))
 })()));
 self.addEventListener('message',e=>{
  if(!['offline','version'].includes(e.data)||!e.ports[0])return;
