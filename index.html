@@ -294,6 +294,46 @@ select:focus-visible,textarea:focus-visible{outline:2px solid var(--edge);outlin
 .circuitFoot{padding:6px 12px;font-size:.82rem;background:var(--surface);border-top:1px solid var(--line);color:var(--sub)}
 .circuitInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.circuitNote{display:block;color:var(--text);font-size:.79rem;overflow-wrap:anywhere}
 .circuitPicker{max-width:100%}
+.workbar .pcbStart,.workbar .pcbBack{color:#fff;background:#11684f;font-weight:650;white-space:nowrap}
+.workbar .pcbStart:hover,.workbar .pcbBack:hover{color:#fff;background:#0c513e}
+.pcbScene.skpBox{background:radial-gradient(ellipse at 48% 38%,#42536a,#192739 90%);isolation:isolate}
+.pcbScene .pcbAngles{position:absolute;top:10px;left:10px;display:flex;gap:2px;border:1px solid #e6f4ff26;background:#122136eb;border-radius:11px;padding:3px;box-shadow:0 2px 9px #0002}
+.pcbAngles button{font-size:.86rem;padding:7px 12px;color:#eef4ff;background:transparent;border-radius:8px;line-height:1.3}
+.pcbAngles button:hover{background:#ffffff1f}.pcbAngles button[aria-pressed=true]{background:#e5eefb;color:#162a44}
+.pcbHint.cadPos{font-size:.78rem;max-width:95%;color:#ebf4ff;background:#152336bc;pointer-events:none}
+.pcbPalette{display:flex;align-items:center;position:relative}
+.pcbPalette i{width:15px;height:15px;left:9px;position:absolute;border-radius:50%;pointer-events:none;border:1px solid #61758780}
+#docBar .pcbColor{font-size:.86rem;padding:7px 6px 7px 28px;max-width:135px}
+.pcbLayers{z-index:5;box-shadow:0 6px 26px #0005}
+.pcbZooms{display:inline-flex;align-items:center;flex:none;gap:2px}
+#docWork.pcbWorking{min-height:350px;height:var(--pcbHeight,calc(100vh - 110px))}
+#docWork.pcbWide{position:fixed;inset:0;background:var(--surface);z-index:45;height:100%;min-height:0}
+#docWork.pcbWide #docTabs{display:none}
+#docBar .soft.pcbFull{font-size:1.35rem;line-height:.85;font-weight:700}
+.pcbBoard{position:absolute;right:10px;top:10px;max-width:125px;padding:8px 6px;background:#eef4ff;color:#182939;font-size:.87rem}
+.pcbLayers .circuitList label{min-height:34px}.pcbLayers .circuitList input{flex-shrink:0}
+.pcbFoot{background:var(--surface);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:3px 9px;gap:0 4px;color:var(--sub);font-size:.81rem}
+.pcbFoot .pcbSource{font-size:.83rem;padding:7px 6px;color:var(--brand);white-space:normal;line-height:1.35;text-align:left}
+.pcbFoot .pending{color:var(--ink)}
+.pcbInspector.ocrAsk{width:min(580px,96vw);max-height:90vh}
+.pcbInspector .circuitHits{max-height:45vh}.pcbInspector p{font-size:.87rem;line-height:1.45}
+.pcbInspector .circuitHits button{display:flex;align-items:center;gap:7px;padding:10px 7px}
+.pcbInspector input[type=search]{width:100%}
+@media(max-width:760px){
+ .pcbFoot{font-size:.77rem;line-height:1.25;padding-block:4px}.pcbFoot .pcbSource{font-size:.8rem;padding:6px 0}
+ .pcbScene .pcbAngles{top:7px;left:7px}.pcbAngles button{padding:8px 11px}
+ .pcbHint.cadPos{font-size:.71rem;white-space:normal}
+ #docBar .pcbColor{font-size:.81rem;width:124px;padding-inline:24px 2px}
+ .pcbPalette i{left:6px;width:13px;height:13px}
+ .pcbBoard{right:6px;top:7px;max-width:83px;font-size:.8rem;padding-inline:4px}
+ .pcbWorking #docBar .printBtn,.pcbWorking #docBar .soft[aria-label^="Lưu ảnh hoặc PDF"],.pcbWorking #docBar .soft[aria-label^="Xuất hình chiếu"]{font-size:0;gap:0}
+ .pcbWorking #docBar{gap:2px;padding:5px}
+ .pcbWorking #docBar button.soft{padding:10px 8px!important}
+ .pcbWorking #docBar .grow{display:none}
+}
+@media(max-width:390px){.pcbAngles button{padding-inline:7px}.pcbScene .pcbAngles{left:4px}.pcbBoard{right:4px}}
+@media(max-width:344px){.pcbBoard{top:52px}.pcbFoot>span{display:none}}
+@media(max-height:540px){.pcbFoot>span,.pcbHint.cadPos{display:none}.pcbFoot{padding:0 8px}.pcbFoot .pcbSource{padding:3px 4px}}
 
 .sheetGrid{flex:1;overflow:auto;background:var(--surface)}
 .sheetGrid table{border-collapse:separate;border-spacing:0;font-size:.86rem;table-layout:fixed;width:max-content}
@@ -509,8 +549,8 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <dialog id="mobilePanel" class="ocrAsk" aria-labelledby="mobileTitle"><form method="dialog">
 <h2 id="mobileTitle">Cài ĐaFile</h2>
 <p id="mobileStatus" role="status">Đang chuẩn bị bản dùng ngoại tuyến…</p>
-<section class="winDownload"><b>Android 8 trở lên</b><p>Cài APK để mở tệp từ ứng dụng khác. Cần Android System WebView đã cập nhật.</p><a class="winLink apk" href="./DaFile.apk?v=20001" download="DaFile.apk">Tải Android</a><details><summary>SHA-256</summary><code>6283e932958e626d9854c7b06e3ddf157cc3bbad9541f55a3036a177042f0606</code></details></section><section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=20" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 12,7 MB</span>
-<details><summary>Thông tin xác minh</summary><p>Bộ cài chưa ký Authenticode. Windows có thể hiển thị cảnh báo. Hãy kiểm tra nguồn và mã SHA-256 trước khi chạy.</p><code>8c27e3719394fb02e487d1fd1a424b4846231581aebc9585e7d433b8519539ed</code></details></section><div id="mobileTips"><p><b>Android</b><br>Mở bằng Chrome, bấm ⋮ rồi chọn Thêm vào màn hình chính và Cài đặt.</p>
+<section class="winDownload"><b>Android 8 trở lên</b><p>Cài APK để mở tệp từ ứng dụng khác. Cần Android System WebView đã cập nhật.</p><a class="winLink apk" href="./DaFile.apk?v=21002" download="DaFile.apk">Tải Android</a><details><summary>SHA-256</summary><code>c3693a86bf9dd84f2f9f84baaa3944f5d1929bac3f24ce81e13f9f8a8586e57a</code></details></section><section class="winDownload"><b>Windows 10 và 11</b><p>Bản cài đặt dùng ngoại tuyến, có lối tắt trên Desktop. Cần Microsoft Edge WebView2 Runtime.</p><a class="winLink" href="./DaFile_Setup.exe?v=21" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><span>EXE · 12,8 MB</span>
+<details><summary>Thông tin xác minh</summary><p>Bộ cài chưa ký Authenticode. Windows có thể hiển thị cảnh báo. Hãy kiểm tra nguồn và mã SHA-256 trước khi chạy.</p><code>ec7eac1d1fffddf729d9b08dda40a682d7315583b8809ed9853c9c09dfa41d92</code></details></section><div id="mobileTips"><p><b>Android</b><br>Mở bằng Chrome, bấm ⋮ rồi chọn Thêm vào màn hình chính và Cài đặt.</p>
 <p><b>iPhone</b><br>Mở bằng Safari, bấm Chia sẻ rồi chọn Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng nếu có rồi bấm Thêm.</p>
 <p>Mở ĐaFile từ biểu tượng mới khi còn mạng. Đợi báo sẵn sàng trước khi ngắt mạng.</p></div>
 <div class="ends"><button type="button" class="soft" id="sendApp">Gửi liên kết</button><button type="button" class="primary" id="doInstall" hidden>Cài đặt</button><button type="button" class="soft" id="exitInstall">Đóng</button></div></form></dialog>
@@ -542,7 +582,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3.5 8.5 8 13M4 8.500h10a6 6 0 0 1 0 12H9"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-<symbol id="i-frame" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24"><path d="M4 10V4h6M4 4l6 6M20 14v6h-6m6 0-6-6M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol><symbol id="i-frame" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
 <symbol id="i-al" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
 <symbol id="i-ac" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
@@ -578,9 +618,9 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 </defs></svg>
 <header><div class="nav">
 <div class="brand"><svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-12 16 19)"><rect x="3" y="5" width="23" height="28" rx="5" fill="#85A4FF"/></g><rect x="11" y="4" width="24" height="30" rx="5" stroke="white" stroke-width="1.6" fill="#365FF2"/><path d="M17.5 14h11m-11 5h11m-11 5h6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-<span class="name">Đa<b>File</b><small>PDF · Scan · Office · CAD · Video</small></span><button type="button" id="relOpen" aria-haspopup="dialog" aria-label="Phiên bản và cập nhật">v20</button></div>
+<span class="name">Đa<b>File</b><small>PDF · Scan · Office · CAD · Video</small></span><button type="button" id="relOpen" aria-haspopup="dialog" aria-label="Phiên bản và cập nhật">v21</button></div>
 <div id="tabs" role="tablist" aria-label="Công cụ"></div>
-<div class="navActions"><a class="winLink apk" href="./DaFile.apk?v=20001" download="DaFile.apk">Tải Android</a><a class="winLink" href="./DaFile_Setup.exe?v=20" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
+<div class="navActions"><a class="winLink apk" href="./DaFile.apk?v=21002" download="DaFile.apk">Tải Android</a><a class="winLink" href="./DaFile_Setup.exe?v=21" download="DaFile_Setup.exe" title="Tải bộ cài ĐaFile cho Windows 10/11"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 2.7 8.8 1.6V9H1zM10.1 1.45 19 .25V9h-8.9zM1 10.3h7.8v7.9L1 17.1zM10.1 10.3H19v9.4l-8.9-1.3z"/></svg>Tải Windows</a><button id="mobileInstall" class="soft" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Cài app</span></button><button aria-label="Hướng dẫn" id="guide" class="soft"><svg class="ic"><use href="#i-help"/></svg>Hướng dẫn</button><span class="bar"></span><button id="theme" class="iconBtn" aria-label="Dùng giao diện tối" title="Dùng giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button></div>
 </div></header>
 <main>
 <div id="localNote" hidden>Để cài ĐaFile, hãy mở liên kết bằng Chrome trên Android hoặc Safari trên iPhone.</div>
@@ -589,7 +629,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
 <section id="intro">
 <h1>Gộp file PDF</h1>
 <p class="lead">Ghép tài liệu ngay trên thiết bị. File của bạn được xử lý tại chỗ.</p>
-<div class="androidQuick"><a class="winLink apk" href="./DaFile.apk?v=20001" download="DaFile.apk">Tải Android</a></div><div class="drop" id="drop">
+<div class="androidQuick"><a class="winLink apk" href="./DaFile.apk?v=21002" download="DaFile.apk">Tải Android</a></div><div class="drop" id="drop">
   <svg class="art" viewBox="0 0 244 162" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
   <linearGradient id="bluePage" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#97BBFF"/><stop offset="1" stop-color="#4A7DF7"/></linearGradient>
@@ -726,7 +766,7 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
  <div class="hero" id="docIntro"><h1>Đọc và sửa file</h1><p class="lead">Mở tài liệu, mã nguồn, ảnh và video ngay trong trang này, không cần cài phần mềm.</p>
   <div class="drop" id="docDrop"><div class="big"><svg class="ic"><use href="#i-book"/></svg></div><h2>Kéo thả file cần đọc vào đây</h2><p>Mở được nhiều file cùng lúc</p><button class="primary"><svg class="ic"><use href="#i-folder"/></svg>Chọn file</button></div>
   <p style="margin:16px 0 0"><button class="link" id="dirOpen"><svg class="ic"><use href="#i-folder"/></svg>Mở cả thư mục</button></p>
-  <div class="kinds"><span><b>PDF</b></span><span><b>Word</b> .docx</span><span><b>Excel</b> .xlsx, .xls, .csv</span><span><b>PowerPoint</b> .pptx</span><span><b>HTML</b> chạy thử và xem mã</span><span><b>AutoCAD</b> .dwg, .dxf</span><span><b>SketchUp</b> .skp</span><span><b>Altium</b> .SchDoc, .PcbDoc</span><span><b>SolidWorks</b> .SLDPRT, .SLDASM, .SLDDRW</span><span><b>STEP</b> .step, .stp</span><span><b>Proteus</b> .pdsprj, .dsn, .lyt</span><span><b>C++</b> .cpp, .h, .ino</span><span><b>Markdown</b> .md</span><span><b>Ảnh</b> .png, .jpg, .webp</span><span><b>Video</b> .mp4, .webm, .mov</span><span><b>File nén</b> .zip, .rar</span></div></div>
+  <div class="kinds"><span><b>PDF</b></span><span><b>Word</b> .docx</span><span><b>Excel</b> .xlsx, .xls, .csv</span><span><b>PowerPoint</b> .pptx</span><span><b>HTML</b> chạy thử và xem mã</span><span><b>AutoCAD</b> .dwg, .dxf</span><span><b>SketchUp</b> .skp</span><span><b>Altium</b> .SchDoc, .PcbDoc</span><span><b>SolidWorks</b> .SLDPRT, .SLDASM, .SLDDRW</span><span><b>STL</b> .stl</span><span><b>STEP</b> .step, .stp</span><span><b>Proteus</b> .pdsprj, .dsn, .lyt</span><span><b>C++</b> .cpp, .h, .ino</span><span><b>Markdown</b> .md</span><span><b>Ảnh</b> .png, .jpg, .webp</span><span><b>Video</b> .mp4, .webm, .mov</span><span><b>File nén</b> .zip, .rar</span></div></div>
  <div id="docWork" hidden><div id="docTabs"></div><div class="workbar" id="docBar"></div><div id="docBody"><div id="runWrap" hidden></div></div></div>
 </section>
 <noscript>Hãy mở công cụ bằng Chrome hoặc Edge có bật JavaScript.</noscript>
@@ -783,7 +823,8 @@ body:has(.editBox) #toast{bottom:auto;top:78px}.putLine{position:fixed;z-index:4
   <div class="helpPart" data-tab="doc" hidden><ol>
    <li><b>Chọn hoặc kéo thả file.</b> Mỗi file mở thành một thẻ. Trên Android, tải xong tệp rồi bấm <b>Mở bằng</b> hoặc <b>Chia sẻ</b> và chọn ĐaFile trong cùng hồ sơ cá nhân hoặc công việc. Windows có mục <b>Open with</b> sau khi cài. Trên web, khả năng mở từ ứng dụng khác tùy trình duyệt và cách cài.</li>
    <li><b>Altium và Proteus</b> · Mở SchDoc, PcbDoc, DSN, LYT hoặc dự án PDSPrj. Chọn trang để đổi giữa sơ đồ và mạch in. Dùng <b>Lớp</b> để bật tắt, <b>Linh kiện</b> để tìm theo tên. Kiểm tra cảnh báo ở cuối bản vẽ.</li>
-   <li><b>SolidWorks và STEP</b> · Kéo để xoay, dùng hai ngón để kéo và phóng. Với tệp gốc SolidWorks, ĐaFile đọc dữ liệu hiển thị đã lưu. Chi tiết, chú thích hoặc vị trí lắp có thể thiếu. Nếu tệp chỉ có ảnh xem trước, ứng dụng sẽ ghi rõ.</li>
+   <li><b>PCB 3D</b> · Mở PcbDoc, LYT hoặc PDSPrj có mạch in rồi chọn <b>PCB 3D</b>. Kéo để xoay, kéo chuột phải hoặc dùng hai ngón để di chuyển. Dùng <b>Lớp</b> để xem đường đồng, chữ, chân và lỗ khoan. Bấm vào dòng dưới bo để xem nguồn mô hình, vị trí và những linh kiện dựng gần đúng. Khi xoay, ĐaFile tạm giảm chi tiết và trả lại khi dừng. Trên điện thoại, đổi thẻ sẽ thu hồi bộ nhớ 3D. Nếu mạch quá nặng, ĐaFile sẽ cảnh báo và giữ bản 2D. Màu bo là màu hiển thị. Để in tỉ lệ, chọn hướng nhìn rồi dùng <b>Xuất PDF</b> hoặc <b>In</b>. Bấm <b>2D</b> để trở về bản vẽ.</li>
+   <li><b>SolidWorks, STEP và STL</b> · Kéo để xoay, dùng hai ngón để kéo và phóng. STL nhị phân và ASCII không lưu đơn vị. ĐaFile dùng mm, hãy kiểm tra đơn vị khi xuất tệp trước khi in. Với tệp gốc SolidWorks, ĐaFile đọc dữ liệu hiển thị đã lưu. Chi tiết, chú thích hoặc vị trí lắp có thể thiếu. Nếu tệp chỉ có ảnh xem trước, ứng dụng sẽ ghi rõ.</li>
    <li><b>In bản vẽ</b> · Kiểm tra khung, khổ giấy và tỉ lệ. Để in đúng kích thước, đặt 100% trong hộp in và tắt co giãn. Các lớp đang ẩn sẽ không in. Kiểm tra kích thước trước khi sử dụng.</li>
    <li><details><summary>Thư viện và giấy phép đọc mô hình</summary><pre id="modelLicenses" style="font:inherit;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></li>
    <li><b>HTML:</b> bấm <b>Chạy</b> để thử giao diện, <b>Mã</b> để xem mã. Nếu trang dùng file CSS, JS, ảnh đi kèm, hãy chọn tất cả cùng lúc.</li>
@@ -1353,13 +1394,13 @@ function deliver(d,title,headline){
 function openTab(name){
  if(!TABS[name])return;
  if(busy&&name!==tab)return toast('Hãy chờ gộp xong rồi chuyển công cụ.');
- tab=name;
+ const returnToPCB=tab!=='doc'&&name==='doc'&&docNow?.stopPCB;tab=name;
  if(name!=='doc')docNow?.onhide?.();
  for(const k in TABS){$('tab-'+k).hidden=k!==name;$('t-'+k).setAttribute('aria-selected',String(k===name))}
  if(output?.other){invalidate();sync()}
  document.querySelector('main').classList.toggle('wide',name==='doc'&&docs.length>0||name==='dien'&&!!fill.doc||name==='scan'&&scans.length>0||name==='pdf'&&!!kit.file);
- document.title=TABS[name]+' · ĐaFile v20';
- if(name==='scan'&&scans.length)drawScan();
+ document.title=TABS[name]+' · ĐaFile v21';
+ if(returnToPCB)docNow.onshow?.();if(name==='scan'&&scans.length)drawScan();
 }
 for(const [k,ico] of [['gop','files'],['pdf','kit'],['scan','scan'],['dien','pen'],['doc','book']]){
  const b=el('button');b.id='t-'+k;b.setAttribute('role','tab');const t=el('span','',TABS[k]);t.dataset.s={'gop': 'Gộp', 'pdf': 'Công cụ', 'scan': 'Scan', 'dien': 'Điền', 'doc': 'Đọc'}[k];b.append(icon(ico),t);b.onclick=()=>openTab(k);$('tabs').append(b);
@@ -2773,7 +2814,7 @@ async function showVideo(d,pane){
 // ================= Đọc file =================
 let docs=[],docNow=null,docSerial=0;
 const CODE={cpp:'cpp',cc:'cpp',cxx:'cpp',c:'c',h:'cpp',hpp:'cpp',ino:'cpp',js:'javascript',mjs:'javascript',css:'css',json:'json',py:'python',xml:'xml',svg:'xml',ini:'ini',txt:'',log:'',cs:'csharp',java:'java',ts:'typescript',sh:'bash',yml:'yaml',yaml:'yaml',sql:'sql'};
-const kindOf=n=>{const x=ext(n);return /^(pdsprj|dsn|lyt)$/.test(x)?'proteus':/^(schdoc|pcbdoc)$/.test(x)?'altium':/^(step|stp|sldprt|sldasm|slddrw)$/.test(x)?'solid':x==='zip'||x==='rar'?'nen':isVideo({name:n,type:''})||isAudio({name:n,type:''})?'video':/^(png|jpe?g|jfif|webp|gif|bmp|avif|ico|heic|heif)$/.test(x)?'anh':x==='pdf'?'pdf':/^(dwg|dxf|dwt|dws)$/.test(x)?'cad':/^sk[pb]$/.test(x)?'skp':x==='docx'||x==='docm'?'docx':/^(xlsx|xlsm|xls|xlsb|csv|tsv|ods)$/.test(x)?'excel':x==='pptx'||x==='pptm'?'pptx':/^html?$/.test(x)?'html':/^(md|markdown)$/.test(x)?'md':Object.hasOwnProperty.call(CODE,x)?'code':''};
+const kindOf=n=>{const x=ext(n);return /^(pdsprj|dsn|lyt)$/.test(x)?'proteus':/^(schdoc|pcbdoc)$/.test(x)?'altium':/^(step|stp|stl|sldprt|sldasm|slddrw)$/.test(x)?'solid':x==='zip'||x==='rar'?'nen':isVideo({name:n,type:''})||isAudio({name:n,type:''})?'video':/^(png|jpe?g|jfif|webp|gif|bmp|avif|ico|heic|heif)$/.test(x)?'anh':x==='pdf'?'pdf':/^(dwg|dxf|dwt|dws)$/.test(x)?'cad':/^sk[pb]$/.test(x)?'skp':x==='docx'||x==='docm'?'docx':/^(xlsx|xlsm|xls|xlsb|csv|tsv|ods)$/.test(x)?'excel':x==='pptx'||x==='pptm'?'pptx':/^html?$/.test(x)?'html':/^(md|markdown)$/.test(x)?'md':Object.hasOwnProperty.call(CODE,x)?'code':''};
 $('docDrop').onclick=()=>$('docPicker').click();
 $('dirOpen').onclick=()=>$('dirPicker').click();
 $('docPicker').onchange=e=>{receiveDocs([...e.target.files]);e.target.value=''};
@@ -2795,17 +2836,17 @@ function docTabs(){
 }
 function closeDoc(d){
  const i=docs.indexOf(d);if(d.dirty&&!d.sure){d.sure=true;setTimeout(()=>d.sure=false,5000);return toast('File có thay đổi chưa lưu. Bấm đóng lần nữa để bỏ.')}
- docs.splice(i,1);d.close?.();d.pane?.remove();
+ if(i<0)return;docs.splice(i,1);d.closed=true;d.close?.();d.pane?.remove();if(!docs.length)$('docBar').replaceChildren();
  if(docNow===d){docNow=null;$('runWrap').hidden=true;sendRun('');if(docs.length)return showDoc(docs[Math.min(i,docs.length-1)])}
  docTabs();
 }
 async function showDoc(d){
- if(docNow!==d)docNow?.onhide?.();docNow=d;$('runWrap').hidden=true;docTabs();
+ pcbBeforeShow(d);d.seen3=performance.now();docNow=d;$('runWrap').hidden=true;docTabs();
  for(const o of docs)if(o.pane)o.pane.hidden=o!==d;
  if(!d.pane){
    d.pane=el('div','docPane');d.pane.append(el('div','docMsg','Đang mở '+d.file.name+'…'));$('docBody').append(d.pane);$('docBar').replaceChildren();
-   try{if(!d.file.size)throw new Error('File trống.');await READ[d.kind](d,d.pane);printTool(d);d.tools.push(...editTools(d))}
-   catch(e){console.warn(e);d.tools=[];d.pane.className='docPane';d.pane.replaceChildren(el('div','docMsg',/[à-ỹ]/i.test(e.message)?e.message:'Không đọc được file này. File có thể bị hỏng, có mật khẩu hoặc sai định dạng.'))}
+   const target=d.pane;try{if(!d.file.size)throw new Error('File trống.');await pcbReadSafe(d,target);if(d.pane!==target||d.closed)return;printTool(d);d.tools.push(...editTools(d))}
+   catch(e){if(d.pane!==target||d.closed)return;console.warn(e);d.tools=[];d.pane.className='docPane';d.pane.replaceChildren(el('div','docMsg',/[à-ỹ]/i.test(e.message)?e.message:'Không đọc được file này. File có thể bị hỏng, có mật khẩu hoặc sai định dạng.'))}
  }
  if(docNow!==d)return;
  $('docBar').replaceChildren(...d.tools);d.onshow?.();
@@ -4247,9 +4288,10 @@ function askForm(title,note,list,yes,check){
    form.append(bad,row);box.append(form);document.body.append(box);no.onclick=()=>box.close();box.onclose=()=>{box.remove();ok(out)};
    form.onsubmit=e=>{e.preventDefault();const v={};for(const k in get)v[k]=get[k]();const wrong=check?.(v);if(wrong){bad.textContent=wrong;return}out=v;box.close()};box.showModal()});
 }
-async function readSkp(file,say){
+async function readSkp(file,say,signal){
+ if(signal?.aborted)throw Error('Đã đóng mô hình.');
  const buf=await file.arrayBuffer(),small=navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900,a=await blobBytes('jszip'),url=URL.createObjectURL(new Blob([a,'\n;',$('skpviec').textContent],{type:'text/javascript'})),w=new Worker(url);
- try{return await new Promise((ok,no)=>{w.onerror=e=>{e.preventDefault();console.warn(e.message);no(new Error('Mô hình quá lớn, máy không đủ bộ nhớ để mở.'))};w.onmessage=({data:m})=>{if(m.kind==='step')say(m.text);else if(m.kind==='done')ok(m.r);else{console.warn(m.detail);no(new Error(m.message))}};w.postMessage({buf,limit:small?{inst:1.5e5,tri:1.2e7}:{inst:4e5,tri:4e7}},[buf])})}finally{w.terminate();URL.revokeObjectURL(url)}
+ let abort;try{return await new Promise((ok,no)=>{abort=()=>no(Error('Đã đóng mô hình.'));if(signal?.aborted)return abort();signal?.addEventListener('abort',abort,{once:true});w.onerror=e=>{e.preventDefault();console.warn(e.message);no(new Error('Mô hình quá lớn, máy không đủ bộ nhớ để mở.'))};w.onmessage=({data:m})=>{if(m.kind==='step')say(m.text);else if(m.kind==='done')ok(m.r);else{console.warn(m.detail);no(new Error(m.message))}};w.postMessage({buf,limit:small?{inst:1.5e5,tri:1.2e7}:{inst:4e5,tri:4e7}},[buf])})}finally{signal?.removeEventListener('abort',abort);w.terminate();URL.revokeObjectURL(url)}
 }
 // ---- Hình dán: mở, thu nhỏ cho vừa máy, đổi tông nếu vật liệu được nhuộm màu
 async function skpPicture(m,most){
@@ -4268,14 +4310,41 @@ const SKP_LINE=['#version 300 es\nprecision highp float;precision highp sampler2
 
 // ---- Khung xem: tự vẽ bằng WebGL, chỉ vẽ lại khi góc nhìn đổi
 function skpScene(cv,R,pics){
- const gl=cv.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'});if(!gl)throw new Error('Trình duyệt này đang tắt phần vẽ 3D (WebGL 2). Hãy cập nhật trình duyệt hoặc bật tăng tốc phần cứng.');
- const prog=([v,f])=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);gl.attachShader(p,q)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw Object.assign(new Error('Máy này không vẽ được mô hình 3D.'),{log:gl.getProgramInfoLog(p)});return new Proxy({p},{get:(o,k)=>k==='p'?p:k in o?o[k]:o[k]=gl.getUniformLocation(p,k)})},face=prog(SKP_FACE),line=prog(SKP_LINE);
+ const gl=cv.getContext('webgl2',{antialias:!R.light||!!(R.source?.startsWith('STL')&&R.count.tri<50000&&!pcbBusy()),alpha:true,powerPreference:R.light?'low-power':'high-performance'});if(!gl)throw new Error('Trình duyệt này đang tắt phần vẽ 3D (WebGL 2). Hãy cập nhật trình duyệt hoặc bật tăng tốc phần cứng.');
+ try{
+ const checkGPU=()=>{
+   if(!R.pcb||gl.isContextLost())return;
+   const error=gl.getError();
+   if(error!==gl.NO_ERROR)throw pcbLimit(error===gl.OUT_OF_MEMORY?'Thiếu bộ nhớ đồ họa.':'Không thể vẽ mạch trên bộ xử lý đồ họa ('+error+').')
+ };
+ const prog=([v,f])=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);gl.attachShader(p,q)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw Object.assign(new Error('Máy này không vẽ được mô hình 3D.'),{log:gl.getProgramInfoLog(p)});return new Proxy({p},{get:(o,k)=>k==='p'?p:k in o?o[k]:o[k]=gl.getUniformLocation(p,k)})},face=prog(R.pcb?pcbShader(SKP_FACE[0]):SKP_FACE),line=prog(SKP_LINE);
  const buffer=(d,t=gl.ARRAY_BUFFER)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b},matrix=(m,t)=>{if(t){gl.bindBuffer(gl.ARRAY_BUFFER,buffer(t));gl.enableVertexAttribArray(8);gl.vertexAttribPointer(8,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(8,1)}gl.bindBuffer(gl.ARRAY_BUFFER,buffer(m));for(let i=0;i<4;i++){gl.enableVertexAttribArray(4+i);gl.vertexAttribPointer(4+i,3,gl.FLOAT,false,48,12*i);gl.vertexAttribDivisor(4+i,1)}};
  const texOf=(set)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);set();return t},aniso=gl.getExtension('EXT_texture_filter_anisotropic'),blank=texOf(()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255])));
- const see=new Map(),mats=R.mats.map((m,i)=>{const o={c:[...m.color.map(v=>v/255),m.alpha],s:[0,0],t:blank,clear:m.alpha<.999};const c=pics[i];if(c){o.s=[1/m.tex.w,1/m.tex.h];o.t=texOf(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,8)});c.width=0}else if(m.tex?.avg>=0)o.c=[(m.tex.avg&255)/255,(m.tex.avg>>8&255)/255,(m.tex.avg>>16&255)/255,m.alpha];return o});
+ const see=new Map();
+ function texture(c){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   if(R.pcb)for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+   if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT),R.small?2:8))
+ }
+ const mats=R.mats.map((m,i)=>{
+   const o={c:[...m.color.map(v=>v/255),m.alpha],s:[0,0],t:blank,clear:m.alpha<.999,finish:m.finish||0};
+   const c=pics[i];if(c){o.s=[1/m.tex.w,1/m.tex.h];o.t=texOf(()=>texture(c));c.width=0}
+   else if(m.tex?.avg>=0)o.c=[(m.tex.avg&255)/255,(m.tex.avg>>8&255)/255,(m.tex.avg>>16&255)/255,m.alpha];
+   return o
+ });
  const plain=k=>({c:[...R.style[k].map(v=>v/255),1],s:[0,0],t:blank,clear:false}),front=plain('front'),back=plain('back');
- const shapes=R.blocks.map(b=>b&&{groups:b.groups.map(g=>({P:buffer(g.P),N:buffer(g.N),T:g.T&&buffer(g.T),I:buffer(g.I,gl.ELEMENT_ARRAY_BUFFER),n:g.I.length})),...Object.fromEntries(['L','S'].map(k=>{const d=b[k];if(!d?.length)return [k,null];const W=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),2048),h=Math.ceil(d.length/4/W),a=new Float32Array(W*h*4);a.set(d);return [k,{t:texOf(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,W,h,0,gl.RGBA,gl.FLOAT,a);for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)}),n:d.length/(k==='L'?8:16)}]}))});
- const draws=R.draws.map(q=>{const g=shapes[q.d].groups[q.g],v=gl.createVertexArray();gl.bindVertexArray(v);const at=(b,i,n,t,norm,st,of)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,norm,st,of)};at(g.P,0,3,gl.FLOAT,false,0,0);at(g.N,1,4,gl.BYTE,true,0,0);if(g.T){at(g.T,2,3,gl.FLOAT,false,24,0);at(g.T,3,3,gl.FLOAT,false,24,12)}matrix(q.m,q.t);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.I);const a=mats[q.front]||front,b=mats[q.back]||(q.back<0?back:front),m=[0,0,0];for(let i=0;i<q.m.length;i+=12)for(const k of [0,1,2])m[k]+=q.m[i+9+k]*12/q.m.length;return {v,n:g.n,k:q.m.length/12,a,b,m,clear:a.clear||b.clear,uv:!!g.T,t:q.t?1:0}});
+ const toGPU=g=>({P:buffer(g.P),N:buffer(g.N),T:g.T&&buffer(g.T),I:buffer(g.I,gl.ELEMENT_ARRAY_BUFFER),n:g.I.length});
+ const shapes=R.blocks.map(b=>b&&{groups:b.groups.map(toGPU),...Object.fromEntries(['L','S'].map(k=>{const d=b[k];if(!d?.length)return [k,null];const W=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),2048),h=Math.ceil(d.length/4/W),a=new Float32Array(W*h*4);a.set(d);return [k,{t:texOf(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,W,h,0,gl.RGBA,gl.FLOAT,a);for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)}),n:d.length/(k==='L'?8:16)}]}))});
+ function bindFaces(g,q,a,b){
+   const v=gl.createVertexArray();gl.bindVertexArray(v);const at=(b,i,n,t,norm,st,of)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,norm,st,of)};at(g.P,0,3,gl.FLOAT,false,0,0);at(g.N,1,4,gl.BYTE,true,0,0);if(g.T){at(g.T,2,3,gl.FLOAT,false,24,0);at(g.T,3,3,gl.FLOAT,false,24,12)}matrix(q.m,q.t);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.I);const m=[0,0,0];for(let i=0;i<q.m.length;i+=12)for(const k of [0,1,2])m[k]+=q.m[i+9+k]*12/q.m.length;return {show:q.show,v,n:g.n,k:q.m.length/12,a,b,m,clear:a.clear||b.clear,uv:!!g.T,t:q.t?1:0}}
+ const draws=R.draws.map(q=>bindFaces(shapes[q.d].groups[q.g],q,mats[q.front]||front,mats[q.back]||(q.back<0?back:front)));
+ const pcb=R.pcb?pcbGraphics(gl,face,R):null,shared=new WeakMap();
+ function attach(g,m,show,finish){
+   const a={c:[...g.color.map(x=>x/255),1],s:[0,0],t:blank,clear:false,finish};
+   gl.bindVertexArray(null);if(!shared.has(g))shared.set(g,toGPU(g));
+   draws.push(bindFaces(shared.get(g),{m,show},a,a));gl.bindVertexArray(null)
+ }
+ function surface(i,c){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,mats[i].t);texture(c)}
+
  const lines=R.lines.map(q=>{const s=shapes[q.d];if(!s.L&&!s.S)return null;const v=gl.createVertexArray();gl.bindVertexArray(v);matrix(q.m,q.t);return {v,t:q.t?1:0,k:q.m.length/12,L:s.L,S:s.S}}).filter(Boolean);gl.bindVertexArray(null);if(R.mm)R.proj=mechanicalPoints(R);R.blocks=R.draws=R.lines=null;
  // ---- Góc nhìn: t là điểm nhìn vào, r khoảng cách, y hướng quanh trục đứng, p độ cao
  const box={lo:R.lo,hi:R.hi},span=Math.max(1e-6,Math.hypot(...R.hi.map((v,i)=>v-R.lo[i]))/2),cam={t:[0,0,0],r:span*3,y:-Math.PI/3,p:.5,fov:35*Math.PI/180,persp:true},edges={on:true};let W=1,H=1,raf=0,dead=false;
@@ -4287,15 +4356,38 @@ function skpScene(cv,R,pics){
    const flat=Math.hypot(u[0],u[1])<1e-3?v.map(x=>-x):u,T=cam.persp?[eye[0],eye[1],1]:[flat[0],flat[1],0];return {m,eye,n,f,T,...b}}   // T: chỗ các khối 2D quay mặt về
  function faces(q,w,h,mode){
    gl.useProgram(face.p);gl.uniformMatrix4fv(face.V,false,q.m);gl.uniform1i(face.i1,0);gl.uniform1i(face.i2,1);gl.uniform1i(face.mode,mode);gl.uniform3f(face.T,...q.T);const L=[0,1,2].map(i=>q.u[i]*.72+q.v[i]*.58-q.r[i]*.38),l=Math.hypot(...L);gl.uniform3f(face.L,...L.map(v=>v/l));
-   const one=d=>{if(d.a.c[3]<.005&&d.b.c[3]<.005)return;gl.bindVertexArray(d.v);if(!d.uv){gl.vertexAttrib3f(2,0,0,1);gl.vertexAttrib3f(3,0,0,1)}gl.uniform1i(face.bill,d.t);gl.uniform4fv(face.c1,d.a.c);gl.uniform4fv(face.c2,d.b.c);gl.uniform2fv(face.s1,d.uv?d.a.s:[0,0]);gl.uniform2fv(face.s2,d.uv?d.b.s:[0,0]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,d.a.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,d.b.t);gl.drawElementsInstanced(gl.TRIANGLES,d.n,gl.UNSIGNED_INT,0,d.k)};
-   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.disable(gl.BLEND);gl.uniform1f(face.cut,mode?0:.45);for(const d of draws)if(!d.clear||mode)one(d);return one}
+   if(pcb)pcb.prepare(q,mode);
+   const one=d=>{if(d.show&&!d.show())return;if(pcb)gl.uniform1f(face.finish,d.a.finish||0);if(d.a.c[3]<.005&&d.b.c[3]<.005)return;gl.bindVertexArray(d.v);if(!d.uv){gl.vertexAttrib3f(2,0,0,1);gl.vertexAttrib3f(3,0,0,1)}gl.uniform1i(face.bill,d.t);gl.uniform4fv(face.c1,d.a.c);gl.uniform4fv(face.c2,d.b.c);gl.uniform2fv(face.s1,d.uv?d.a.s:[0,0]);gl.uniform2fv(face.s2,d.uv?d.b.s:[0,0]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,d.a.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,d.b.t);gl.drawElementsInstanced(gl.TRIANGLES,d.n,gl.UNSIGNED_INT,0,d.k)};
+   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(mode===2?2:1,mode===2?3:1);gl.disable(gl.BLEND);gl.uniform1f(face.cut,mode?0:.45);for(const d of draws)if(!d.clear||mode)one(d);return one}
  function render(w,h,fine=1,white=false){
+   if(pcb&&!R.moving)pcb.shadow(faces,cam.p);
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.depthMask(true);if(white)gl.clearColor(1,1,1,1);else gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const q=lens(w,h),one=faces(q,w,h,0);
    if(edges.on){gl.disable(gl.POLYGON_OFFSET_FILL);gl.useProgram(line.p);gl.uniformMatrix4fv(line.V,false,q.m);gl.uniform1i(line.E,0);gl.uniform2f(line.px,w,h);gl.uniform1f(line.wide,fine);gl.uniform3f(line.bias,...cam.persp?[(q.f+q.n)/(q.n-q.f),2*q.f*q.n/(q.n-q.f),1.2e-3]:[2*1e-3*cam.r/(q.f-q.n),0,0]);   // kéo nét về phía mắt một chút để không bị mặt che lem nhem
      gl.uniform4f(line.eye,...(cam.persp?q.eye:q.u),cam.persp?1:0);gl.uniform3f(line.T,...q.T);gl.uniform4f(line.ink,.09,.1,.13,1);gl.activeTexture(gl.TEXTURE0);
      for(const k of ['L','S']){gl.uniform1i(line.soft,k==='S'?1:0);for(const l of lines)if(l[k]){gl.uniform1i(line.bill,l.t);gl.bindVertexArray(l.v);gl.bindTexture(gl.TEXTURE_2D,l[k].t);gl.drawArraysInstanced(gl.TRIANGLES,0,6*l[k].n,l.k)}}}
    const clear=draws.filter(d=>d.clear);if(clear.length){gl.useProgram(face.p);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(face.cut,.01);clear.sort((a,b)=>dot(a.m,q.u)-dot(b.m,q.u)).forEach(one);gl.depthMask(true);gl.disable(gl.BLEND)}gl.bindVertexArray(null)}
- const dpr=()=>Math.min(devicePixelRatio||1,APPLE?2:2.5),paint=()=>{if(raf||dead)return;raf=requestAnimationFrame(()=>{raf=0;if(dead||!cv.width||gl.isContextLost())return;render(cv.width,cv.height,Math.max(1,dpr()*.85))})};
+ let settle=0,lastMotion=0,slowFrames=0;
+ const dpr=()=>Math.min(devicePixelRatio||1,R.light?1.25:R.small?1.7:APPLE?2:2.5,R.pcb?Math.sqrt((R.light?1.25e6:R.small?2.8e6:8e6)/(W*H)):Infinity);
+ function motion(){
+   if(!R.pcb||dead)return;
+   R.moving=true;clearTimeout(settle);
+   settle=setTimeout(()=>{R.moving=false;lastMotion=0;paint()},180)
+ }
+ function sharp(){
+   if(!R.pcb)return;
+   clearTimeout(settle);lastMotion=0;
+   if(R.moving){R.moving=false;paint()}
+ }
+ const paint=()=>{if(raf||dead)return;raf=requestAnimationFrame(()=>{raf=0;if(dead||!cv.width||gl.isContextLost())return;
+   if(R.moving){
+     const now=performance.now();
+     if(!R.light&&lastMotion&&now-lastMotion>65&&++slowFrames>=4){
+       R.light=true;cv.width=Math.max(1,Math.round(W*dpr()));cv.height=Math.max(1,Math.round(H*dpr()));R.onLight?.()
+     }
+     lastMotion=now
+   }
+   try{render(cv.width,cv.height,Math.max(1,dpr()*.85))}
+   catch(e){if(R.fail)R.fail(e);else throw e}})};
  // điểm của mô hình nằm dưới con trỏ, để xoay và phóng to quanh đúng chỗ đó
  const spot=gl.createFramebuffer(),sc=gl.createRenderbuffer(),sd=gl.createRenderbuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,spot);gl.bindRenderbuffer(gl.RENDERBUFFER,sc);gl.renderbufferStorage(gl.RENDERBUFFER,gl.RGBA8,1,1);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,sc);gl.bindRenderbuffer(gl.RENDERBUFFER,sd);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,1,1);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,sd);
  function ray(x,y,z){const b=basis(),tall=Math.tan(cam.fov/2),k=cam.persp?z*tall:cam.r*tall,a=(2*x/W-1)*k*W/H,c=(1-2*y/H)*k;return cam.t.map((t,i)=>t+b.u[i]*(cam.r-z)+b.r[i]*a+b.v[i]*c)}   // z: khoảng cách từ mắt theo hướng nhìn
@@ -4303,21 +4395,35 @@ function skpScene(cv,R,pics){
    gl.bindFramebuffer(gl.FRAMEBUFFER,spot);gl.viewport(-Math.round(x),-Math.round(H-1-y),Math.round(W),Math.round(H));gl.depthMask(true);gl.clearColor(1,1,1,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const q=lens(W,H);faces(q,W,H,1);const o=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(null);
    if(!o[3])return null;const d=(o[0]+o[1]/255+o[2]/65025)/255,z=cam.persp?2*q.n*q.f/(q.f+q.n-(2*d-1)*(q.f-q.n)):q.n+d*(q.f-q.n);return ray(x,y,z)}
  const depthOf=P=>{const {u}=basis();return cam.r-dot(P.map((v,i)=>v-cam.t[i]),u)};
- function around(P,dy,dp){                 // xoay mà điểm P vẫn đứng yên trên màn hình
+ function around(P,dy,dp){motion();                 // xoay mà điểm P vẫn đứng yên trên màn hình
    const a=basis(),q=P.map((v,i)=>v-cam.t[i]),k=[dot(q,a.r),dot(q,a.v),dot(q,a.u)];cam.y+=dy;cam.p=clamp(cam.p+dp,-Math.PI/2,Math.PI/2);const b=basis();cam.t=P.map((v,i)=>v-b.r[i]*k[0]-b.v[i]*k[1]-b.u[i]*k[2]);paint()}
- function zoom(k,P){const lim=span*2e-5,r=clamp(cam.r*k,lim,span*60);k=r/cam.r;cam.r=r;cam.t=P.map((v,i)=>v+(cam.t[i]-v)*k);paint()}
- function slide(dx,dy,z){const b=basis(),k=2*Math.tan(cam.fov/2)*(cam.persp?z:cam.r)/H;cam.t=cam.t.map((v,i)=>v-b.r[i]*dx*k+b.v[i]*dy*k);paint()}
- function fitted(y,p,room=.92){           // góc nhìn trọn mô hình theo hướng cho trước
+ function zoom(k,P){motion();const lim=span*2e-5,r=clamp(cam.r*k,lim,span*60);k=r/cam.r;cam.r=r;cam.t=P.map((v,i)=>v+(cam.t[i]-v)*k);paint()}
+ function slide(dx,dy,z){motion();const b=basis(),k=2*Math.tan(cam.fov/2)*(cam.persp?z:cam.r)/H;cam.t=cam.t.map((v,i)=>v-b.r[i]*dx*k+b.v[i]*dy*k);paint()}
+ function fitted(y,p,room=.92,box=R){           // góc nhìn trọn mô hình theo hướng cho trước
    const c={...cam,y,p},b=basis(c),tv=Math.tan(cam.fov/2)*room,th=tv*W/H,all=[];for(let k=0;k<8;k++){const q=[0,1,2].map(i=>(k>>i&1?box.lo:box.hi)[i]);all.push([dot(q,b.r),dot(q,b.v),dot(q,b.u)])}
    const lo=[0,1].map(i=>Math.min(...all.map(q=>q[i]))),hi=[0,1].map(i=>Math.max(...all.map(q=>q[i])));let m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],r=0;
    if(cam.persp)for(let n=0;n<3;n++){r=Math.max(...all.map(q=>q[2]+Math.max(Math.abs(q[0]-m[0])/th,Math.abs(q[1]-m[1])/tv)));for(const i of [0,1]){const A=Math.max(...all.map(q=>(q[i]-m[i])/(r-q[2]))),B=Math.min(...all.map(q=>(q[i]-m[i])/(r-q[2])));m[i]+=(A+B)/2*r*.9}}else r=Math.max((hi[0]-lo[0])/2/th,(hi[1]-lo[1])/2/tv);
    if(cam.persp)r=Math.max(...all.map(q=>q[2]+Math.max(Math.abs(q[0]-m[0])/th,Math.abs(q[1]-m[1])/tv)));return {y,p,r:Math.max(r,span*1e-4),t:[0,1,2].map(i=>b.r[i]*m[0]+b.v[i]*m[1])}}
- let glide=0;function go(to,slow=true){const from={y:cam.y,p:cam.p,r:cam.r,t:[...cam.t]},id=++glide;let dy=(to.y-from.y)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;const put=k=>{cam.y=from.y+dy*k;cam.p=from.p+(to.p-from.p)*k;cam.r=from.r*(to.r/from.r)**k;cam.t=from.t.map((v,i)=>v+(to.t[i]-v)*k);paint()};if(!slow||matchMedia('(prefers-reduced-motion:reduce)').matches){put(1);return}const t0=performance.now(),step=()=>{if(id!==glide||dead)return;const k=Math.min(1,(performance.now()-t0)/320);put(k<1?1-(1-k)**3:1);if(k<1)requestAnimationFrame(step)};step()}
+ let glide=0;function go(to,slow=true){const from={y:cam.y,p:cam.p,r:cam.r,t:[...cam.t]},id=++glide;let dy=(to.y-from.y)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;const put=k=>{cam.y=from.y+dy*k;cam.p=from.p+(to.p-from.p)*k;cam.r=from.r*(to.r/from.r)**k;cam.t=from.t.map((v,i)=>v+(to.t[i]-v)*k);paint()};if(!slow||matchMedia('(prefers-reduced-motion:reduce)').matches){put(1);return}const t0=performance.now(),step=()=>{if(id!==glide||dead)return;motion();const k=Math.min(1,(performance.now()-t0)/320);put(k<1?1-(1-k)**3:1);if(k<1)requestAnimationFrame(step)};step()}
  function shot(w,h,white){                // vẽ lại ở cỡ lớn rồi chép ra ảnh
-   const w0=cv.width,h0=cv.height,c=el('canvas');cv.width=w;cv.height=h;const a=gl.drawingBufferWidth,b=gl.drawingBufferHeight;render(a,b,Math.max(1,Math.max(a,b)/1500),white);c.width=w;c.height=h;c.getContext('2d').drawImage(cv,0,0,w,h);cv.width=w0;cv.height=h0;render(w0,h0,Math.max(1,dpr()*.85));return c}
+   sharp();
+   if(dead||gl.isContextLost())throw Error('Đã đóng mô hình hoặc mất bộ nhớ đồ họa.');
+   const w0=cv.width,h0=cv.height,c=el('canvas');
+   const limit=R.light?4200000:R.small?8000000:40000000,k=Math.min(1,Math.sqrt(limit/(w*h)));
+   try{
+     cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+     const a=gl.drawingBufferWidth,b=gl.drawingBufferHeight;
+     render(a,b,Math.max(1,Math.max(a,b)/1500),white);checkGPU();
+     if(!a||!b||gl.isContextLost())throw Error('Không đủ bộ nhớ cho ảnh.');
+     c.width=a;c.height=b;c.getContext('2d').drawImage(cv,0,0,a,b);return c
+   }finally{cv.width=w0;cv.height=h0;paint()}
+ }
  // góc nhìn lúc lưu file
  const C=R.cam;if(C.eye&&C.target){const q=C.eye.map((v,i)=>v-C.target[i]),l=Math.hypot(...q);if(l>1e-9){const u=q.map(v=>v/l),away=dot(C.eye,u);cam.p=Math.asin(clamp(u[2],-1,1));cam.y=Math.abs(u[2])>.9999&&C.up?Math.atan2(-C.up[1]*Math.sign(u[2]),-C.up[0]*Math.sign(u[2])):Math.atan2(u[1],u[0]);cam.persp=C.persp!==false;if(C.fov>1&&C.fov<120)cam.fov=C.fov*Math.PI/180;const r=cam.persp?clamp(away,span*.02,Math.max(l,span*6)):Math.max(C.high||0,span*1e-3)/2/Math.tan(cam.fov/2);cam.r=r;cam.t=cam.persp?C.eye.map((v,i)=>v-u[i]*r):C.target.slice();cam.home=true}}
- return {gl,cam,edges,span,box,paint,render,pick,around,zoom,slide,fitted,go,shot,ray,depthOf,stop:()=>glide++,size(w,h){const first=W<2;W=w;H=h;cv.width=Math.max(1,Math.round(w*dpr()));cv.height=Math.max(1,Math.round(h*dpr()));return first},get W(){return W},get H(){return H},close(){dead=true;cancelAnimationFrame(raf);gl.getExtension('WEBGL_lose_context')?.loseContext()}};
+ return {gl,pcb,checkGPU,attach,surface,cam,edges,span,box,paint,render,pick,around,zoom,slide,fitted,go,shot,ray,depthOf,stop:()=>{glide++;sharp()},size(w,h){const first=W<2;W=w;H=h;cv.width=Math.max(1,Math.round(w*dpr()));cv.height=Math.max(1,Math.round(h*dpr()));return first},get light(){return R.light},get W(){return W},get H(){return H},close(){if(dead)return;dead=true;glide++;clearTimeout(settle);cancelAnimationFrame(raf);
+   draws.length=lines.length=shapes.length=mats.length=0;
+   R.fail=R.onLight=null;gl.getExtension('WEBGL_lose_context')?.loseContext()}};
+ }catch(e){gl.getExtension('WEBGL_lose_context')?.loseContext();throw e}
 }
 // File lưu bằng SketchUp cũ: phần mô hình chưa đọc được, chỉ lấy ảnh thu nhỏ có sẵn
 async function skpOld(d,pane,ver){
@@ -4327,16 +4433,38 @@ async function skpOld(d,pane,ver){
  pane.replaceChildren(box);d.tools=[el('span','pageNo',sizeFmt(d.file.size))];
 }
 READ.skp=async(d,pane)=>{
+ const controller=d.controller=new AbortController(),signal=controller.signal;
+ d.close=()=>controller.abort();
  const wait=el('div','docMsg','Đang mở '+d.file.name+'…');pane.replaceChildren(wait);await nextFrame();
- const R=await (d.kind==="solid"?readMechanical:readSkp)(d.file,t=>wait.textContent=t);if(R.preview)return solidFallback(d,pane,R);if(R.sheets)return techView(d,pane,R.sheets);if(R.old)return skpOld(d,pane,R.ver);
- const texs=R.mats.filter(m=>m.tex).length,probe=el('canvas').getContext('webgl2'),max=probe?.getParameter(probe.MAX_TEXTURE_SIZE)||4096,phone=navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900,most=Math.min(max,(phone?2048:4096)*(texs<=3?2:1));probe?.getExtension('WEBGL_lose_context')?.loseContext();
- let lost=0;const pics=[];for(const m of R.mats){if(!m.tex){pics.push(null);continue}try{pics.push(await skpPicture(m,most))}catch{lost++;pics.push(null)}m.tex.bytes=null}
+ if(signal.aborted)return;
+ const R=await (d.kind==="solid"?readMechanical:readSkp)(d.file,t=>wait.textContent=t,signal);if(signal.aborted)return;if(R.preview)return solidFallback(d,pane,R);if(R.sheets)return techView(d,pane,R.sheets);if(R.old)return skpOld(d,pane,R.ver);
+ const texs=R.mats.filter(m=>m.tex).length,probe=texs?el('canvas').getContext('webgl2'):null,max=probe?.getParameter(probe.MAX_TEXTURE_SIZE)||4096,phone=navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900,most=Math.min(max,(phone?2048:4096)*(texs<=3?2:1));probe?.getExtension('WEBGL_lose_context')?.loseContext();
+ let lost=0;const pics=[];for(const m of R.mats){if(signal.aborted)return;if(!m.tex){pics.push(null);continue}try{pics.push(await skpPicture(m,most))}catch{lost++;pics.push(null)}m.tex.bytes=null}
+ if(signal.aborted)return;
+ if(R.mm){R.small=pcbSmall();R.light=pcbWeak()}
  const box=el('div','skpBox'),cv=el('canvas'),tip=el('div','cadPos',matchMedia('(pointer:coarse)').matches?'Một ngón: xoay · Hai ngón: di chuyển, phóng to':'Kéo trái: xoay · Kéo phải: di chuyển · Lăn chuột: phóng to');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Mô hình 3D '+d.file.name);const dims=el('div','cadPos skpSize');box.append(cv,tip,dims);pane.classList.add('flex');pane.replaceChildren(box);
  let S;try{S=skpScene(cv,R,pics)}catch(e){if(e.log)console.warn(e.log);throw e}const {cam}=S;
- let home=null;const size=()=>{const r=box.getBoundingClientRect();if(r.width<2||r.height<2)return;if(S.size(r.width,r.height)){if(!cam.home)S.go(S.fitted(-Math.PI/3,.5),false);else{const e=S.ray(r.width/2,r.height/2,0),wide=1.3*r.height/r.width;if(wide>1&&e.some((v,i)=>v<R.lo[i]||v>R.hi[i]))cam.r*=wide;home={y:cam.y,p:cam.p,r:cam.r,t:[...cam.t]}}}S.paint()},watch=new ResizeObserver(size);watch.observe(box);
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(d.pane===pane&&docs.includes(d)&&!d.gone){d.gone=true;setTimeout(()=>{d.gone=false;if(docs.includes(d))reopen(d)},400)}});
+ const lowProfile=R.source?.startsWith('STL')&&R.hi[2]-R.lo[2]<.4*Math.max(R.hi[0]-R.lo[0],R.hi[1]-R.lo[1]);
+ const initialView=lowProfile?[-1.36,1.04]:[-Math.PI/3,.5];
+ let home=null;const size=()=>{const r=box.getBoundingClientRect();if(r.width<2||r.height<2)return;if(S.size(r.width,r.height)){if(!cam.home)S.go(S.fitted(...initialView),false);else{const e=S.ray(r.width/2,r.height/2,0),wide=1.3*r.height/r.width;if(wide>1&&e.some((v,i)=>v<R.lo[i]||v>R.hi[i]))cam.r*=wide;home={y:cam.y,p:cam.p,r:cam.r,t:[...cam.t]}}}S.paint()},watch=new ResizeObserver(size);watch.observe(box);
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!signal.aborted&&d.pane===pane&&docs.includes(d)&&!d.gone){
+   if(Date.now()-(d.lastLost||0)<30000){d.close();d.tools=[];if(docNow===d)$('docBar').replaceChildren();pane.replaceChildren(el('div','docMsg','Máy đã mất bộ nhớ đồ họa hai lần. Hãy đóng bớt tài liệu rồi mở lại mô hình.'));return}
+   d.lastLost=Date.now();d.gone=true;setTimeout(()=>{d.gone=false;if(!signal.aborted&&docs.includes(d))reopen(d)},400)}});
  // ---- Chuột, cảm ứng, bàn phím
- const VIEWS={'3d':[-Math.PI/3,.5],tren:[-Math.PI/2,Math.PI/2],truoc:[-Math.PI/2,0],ben:[0,0]},hold=el('span'),mark=seg(hold,[['3d','3D'],['tren','Trên'],['truoc','Trước'],['ben','Bên']],v=>S.go(S.fitted(...VIEWS[v]))),free=()=>mark('');mark(cam.home?'':'3d');
+ const VIEWS={'3d':initialView,tren:[-Math.PI/2,Math.PI/2],truoc:[-Math.PI/2,0],ben:[0,0]},hold=el('span'),mark=seg(hold,[['3d','3D'],['tren','Trên'],['truoc','Trước'],['ben','Bên']],v=>S.go(S.fitted(...VIEWS[v]))),free=()=>mark('');mark(cam.home?'':'3d');
+ skpControls(S,cv,tip,free);
+ // ---- Thanh công cụ
+ const lens=btn('persp','Phối cảnh',()=>{const on=cam.persp;cam.persp=!on;lens.setAttribute('aria-pressed',String(!on));S.paint()},'Bật: xa nhỏ gần lớn như mắt nhìn. Tắt: song song như bản vẽ'),edge=btn('cube','Nét cạnh',()=>{S.edges.on=!S.edges.on;edge.setAttribute('aria-pressed',String(S.edges.on));S.paint()},'Hiện, ẩn nét viền của khối');lens.setAttribute('aria-pressed',String(cam.persp));edge.setAttribute('aria-pressed','true');
+ const n=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2}),dim=R.hi.map((v,i)=>(v-R.lo[i])*(R.mm?1:.0254)),note=[];
+ if(R.mm){note.push(R.source+' · '+(R.source.startsWith('STL')?R.count.tri.toLocaleString('vi-VN')+' tam giác':R.count.inst+' khối'));if(R.missing)note.push('thiếu '+R.missing+' vị trí lắp');if(R.partialEdges)note.push('đã giảm nét cạnh để tiết kiệm bộ nhớ')}if(R.cut)note.push('mô hình quá lớn, chỉ hiện một phần');if(lost)note.push(lost+' hình dán không mở được, dùng màu trung bình');
+ const zoom=k=>()=>{S.stop();S.zoom(k,S.depthOf([0,0,0])>0?cam.t:S.ray(S.W/2,S.H/2,cam.r))};
+ d.tools=[hold,btn('minus','',zoom(1.25),'Thu nhỏ'),btn('add','',zoom(1/1.25),'Phóng to'),btn('fit','Vừa khung',()=>S.go(S.fitted(cam.y,cam.p)),'Xem cả mô hình (hoặc nhấp đúp)'),...cam.home?[btn('undo','Góc lúc lưu',()=>{S.go(home);free()},'Về góc nhìn lưu trong file')]:[],bar(),lens,edge,el('span','grow'),...note.length?[el('span','pageNo',note.join('; '))]:[],btn('image','Lưu góc nhìn',()=>skpSave(d),'Lưu góc đang nhìn thành ảnh JPG, PNG hoặc PDF')];dims.textContent='Rộng '+n(dim[0])+' · sâu '+n(dim[1])+' · cao '+n(dim[2])+(R.mm?' mm':' m');for(const b of d.tools)if(/^(Vừa khung|Góc lúc lưu|Phối cảnh|Nét cạnh)$/.test(b.textContent))b.classList.add('mini');
+ d.skp={S,R,shot:o=>skpShot(S,o)};if(R.mm)mechanicalTools(d);d.close=()=>{controller.abort();watch.disconnect();S.close();cv.width=0;R.proj=null;delete d.skp};size();
+ if(d.resume3){const {edge:show,...saved}=d.resume3;Object.assign(cam,saved);S.edges.on=show;edge.setAttribute('aria-pressed',String(show));lens.setAttribute('aria-pressed',String(cam.persp));mark('');delete d.resume3;S.paint()}
+};
+// ---- Lưu góc đang nhìn
+function skpControls(S,cv,tip,free){
+ const {cam}=S;
  const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},down=new Map();let pivot=null,deep=1,move=false,wheel=0,wp=null;
  const aim=(x,y)=>{const P=S.pick(x,y);pivot=P||pivot||[0,0,0];deep=Math.max(S.depthOf(P||(S.depthOf(pivot)>0?pivot:cam.t)),S.span*1e-4);return P};
  cv.addEventListener('wheel',e=>{e.preventDefault();S.stop();const [x,y]=at(e),now=performance.now();if(!wp||now-wheel>350||Math.hypot(x-wp.x,y-wp.y)>6){aim(x,y);wp={x,y,P:S.ray(x,y,deep)}}wheel=now;S.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?33:1),-300,300)*.0016),wp.P)},{passive:false});
@@ -4344,18 +4472,11 @@ READ.skp=async(d,pane)=>{
  cv.onpointermove=e=>{const p=down.get(e.pointerId);if(!p)return;const q=at(e),dx=q[0]-p[0],dy=q[1]-p[1];if(down.size===1){if(move)S.slide(dx,dy,deep);else{S.around(pivot,-dx*.0085,dy*.0085);free()}}else if(down.size===2){const o=[...down.values()].find(v=>v!==p),a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(q[0]-o[0],q[1]-o[1]);S.slide(dx/2,dy/2,deep);if(a>8&&b>8){const m=[(q[0]+o[0])/2,(q[1]+o[1])/2];S.zoom(a/b,S.ray(...m,deep));deep=Math.max(deep*a/b,S.span*1e-5)}}p[0]=q[0];p[1]=q[1]};
  cv.onpointerup=cv.onpointercancel=e=>{down.delete(e.pointerId);if(down.size===1)aim(...[...down.values()][0]);if(!down.size)cv.classList.remove('hold')};cv.oncontextmenu=e=>e.preventDefault();cv.ondblclick=()=>S.go(S.fitted(cam.y,cam.p));
  cv.onkeydown=e=>{const t={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(t){e.preventDefault();S.stop();if(e.shiftKey)S.slide(-t[0]*300,-t[1]*300,cam.r);else{S.around([0,0,0],...t);free()}}else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();S.zoom(e.key==='-'?1.2:1/1.2,cam.t)}};
- // ---- Thanh công cụ
- const lens=btn('persp','Phối cảnh',()=>{const on=cam.persp;cam.persp=!on;lens.setAttribute('aria-pressed',String(!on));S.paint()},'Bật: xa nhỏ gần lớn như mắt nhìn. Tắt: song song như bản vẽ'),edge=btn('cube','Nét cạnh',()=>{S.edges.on=!S.edges.on;edge.setAttribute('aria-pressed',String(S.edges.on));S.paint()},'Hiện, ẩn nét viền của khối');lens.setAttribute('aria-pressed',String(cam.persp));edge.setAttribute('aria-pressed','true');
- const n=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2}),dim=R.hi.map((v,i)=>(v-R.lo[i])*(R.mm?1:.0254)),note=[];
- if(R.mm){note.push(R.source+' · '+R.count.inst+' khối');if(R.missing)note.push('thiếu '+R.missing+' vị trí lắp');if(R.partialEdges)note.push('đã giảm nét cạnh để tiết kiệm bộ nhớ')}if(R.cut)note.push('mô hình quá lớn, chỉ hiện một phần');if(lost)note.push(lost+' hình dán không mở được, dùng màu trung bình');
- const zoom=k=>()=>{S.stop();S.zoom(k,S.depthOf([0,0,0])>0?cam.t:S.ray(S.W/2,S.H/2,cam.r))};
- d.tools=[hold,btn('minus','',zoom(1.25),'Thu nhỏ'),btn('add','',zoom(1/1.25),'Phóng to'),btn('fit','Vừa khung',()=>S.go(S.fitted(cam.y,cam.p)),'Xem cả mô hình (hoặc nhấp đúp)'),...cam.home?[btn('undo','Góc lúc lưu',()=>{S.go(home);free()},'Về góc nhìn lưu trong file')]:[],bar(),lens,edge,el('span','grow'),...note.length?[el('span','pageNo',note.join('; '))]:[],btn('image','Lưu góc nhìn',()=>skpSave(d),'Lưu góc đang nhìn thành ảnh JPG, PNG hoặc PDF')];dims.textContent='Rộng '+n(dim[0])+' · sâu '+n(dim[1])+' · cao '+n(dim[2])+(R.mm?' mm':' m');for(const b of d.tools)if(/^(Vừa khung|Góc lúc lưu|Phối cảnh|Nét cạnh)$/.test(b.textContent))b.classList.add('mini');
- d.skp={S,R,shot:o=>skpShot(S,o)};if(R.mm)mechanicalTools(d);d.close=()=>{watch.disconnect();S.close()};size();
-};
-// ---- Lưu góc đang nhìn
+}
 function skpShot(S,{long=2560,white=true}){const k=long/Math.max(S.W,S.H),roof=APPLE?16e6:4e7,q=Math.min(k,Math.sqrt(roof/(S.W*S.H)));return S.shot(Math.round(S.W*q),Math.round(S.H*q),white)}
-function skpSheet(S,dpi=300){              // đặt hình vào giữa một trang A4, chừa lề 10 mm
- const lay=S.W>=S.H,MM=dpi/25.4,W=Math.round((lay?297:210)*MM),H=Math.round((lay?210:297)*MM),m=10*MM,k=Math.min((W-2*m)/S.W,(H-2*m)/S.H),c=el('canvas'),p=S.shot(Math.round(S.W*k),Math.round(S.H*k),true);c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(p,Math.round((W-p.width)/2),Math.round((H-p.height)/2));p.width=0;return {c,lay};
+function skpSheet(S,dpi=300){
+ if(S.light)dpi=Math.min(200,dpi);              // đặt hình vào giữa một trang A4, chừa lề 10 mm
+ const lay=S.W>=S.H,MM=dpi/25.4,W=Math.round((lay?297:210)*MM),H=Math.round((lay?210:297)*MM),m=10*MM,k=Math.min((W-2*m)/S.W,(H-2*m)/S.H),c=el('canvas'),p=S.shot(Math.round(S.W*k),Math.round(S.H*k),true);c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(p,Math.round((W-S.W*k)/2),Math.round((H-S.H*k)/2),Math.round(S.W*k),Math.round(S.H*k));p.width=0;return {c,lay};
 }
 async function skpSave(d){
  const {S}=d.skp,o=await askForm('Lưu góc nhìn','Lưu đúng góc đang nhìn trên màn hình. Tệp gốc giữ nguyên.',[{key:'kind',label:'Dạng file',list:[['jpg','Ảnh JPG, file nhẹ'],['png','Ảnh PNG, nét hơn'],['pdf','PDF khổ A4']]},{key:'size',label:'Độ nét',value:'2560',list:[['1600','Vừa, 1.600 điểm ảnh'],['2560','Nét, 2.560 điểm ảnh'],['4096','Rất nét, 4.096 điểm ảnh, hợp để in']],when:v=>v.kind!=='pdf'},{key:'clear',label:'Nền trong suốt',on:false,when:v=>v.kind==='png'}],'Lưu');if(!o)return;
@@ -4493,12 +4614,13 @@ addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey|
 
 
 // Tệp được chọn qua hệ điều hành. Không tải tệp từ liên kết trên mạng.
-const incomingTypes={"application/zip":"zip","application/vnd.rar":"rar","application/pdf":"pdf","image/vnd.dwg":"dwg","image/vnd.dxf":"dxf","application/vnd.sketchup.skp":"skp","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx","application/vnd.ms-word.document.macroenabled.12":"docm","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","application/vnd.ms-excel":"xls","application/vnd.ms-excel.sheet.macroenabled.12":"xlsm","application/vnd.ms-excel.sheet.binary.macroenabled.12":"xlsb","application/vnd.oasis.opendocument.spreadsheet":"ods","text/csv":"csv","text/tab-separated-values":"tsv","application/vnd.openxmlformats-officedocument.presentationml.presentation":"pptx","application/vnd.ms-powerpoint.presentation.macroenabled.12":"pptm","text/html":"html","text/markdown":"md","image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif","image/bmp":"bmp","image/avif":"avif","image/x-icon":"ico","image/heic":"heic","image/heif":"heif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","video/x-matroska":"mkv","video/ogg":"ogv","video/x-msvideo":"avi","video/x-ms-wmv":"wmv","video/x-flv":"flv","video/mpeg":"mpeg","video/mp2t":"ts","video/3gpp":"3gp","audio/mpeg":"mp3","audio/wav":"wav","audio/mp4":"m4a","audio/aac":"aac","audio/ogg":"ogg","audio/flac":"flac","text/plain":"txt","application/json":"json","text/javascript":"js","text/css":"css","application/xml":"xml","image/svg+xml":"svg","application/x-altium-schdoc":"schdoc","application/x-altium-pcbdoc":"pcbdoc","application/x-solidworks-part":"sldprt","application/x-solidworks-assembly":"sldasm","application/x-solidworks-drawing":"slddrw","model/step":"step","application/x-proteus-project":"pdsprj","application/x-proteus-design":"dsn","application/x-proteus-layout":"lyt"};
+const incomingTypes={"application/zip":"zip","application/vnd.rar":"rar","application/pdf":"pdf","image/vnd.dwg":"dwg","image/vnd.dxf":"dxf","application/vnd.sketchup.skp":"skp","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx","application/vnd.ms-word.document.macroenabled.12":"docm","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","application/vnd.ms-excel":"xls","application/vnd.ms-excel.sheet.macroenabled.12":"xlsm","application/vnd.ms-excel.sheet.binary.macroenabled.12":"xlsb","application/vnd.oasis.opendocument.spreadsheet":"ods","text/csv":"csv","text/tab-separated-values":"tsv","application/vnd.openxmlformats-officedocument.presentationml.presentation":"pptx","application/vnd.ms-powerpoint.presentation.macroenabled.12":"pptm","text/html":"html","text/markdown":"md","image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif","image/bmp":"bmp","image/avif":"avif","image/x-icon":"ico","image/heic":"heic","image/heif":"heif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","video/x-matroska":"mkv","video/ogg":"ogv","video/x-msvideo":"avi","video/x-ms-wmv":"wmv","video/x-flv":"flv","video/mpeg":"mpeg","video/mp2t":"ts","video/3gpp":"3gp","audio/mpeg":"mp3","audio/wav":"wav","audio/mp4":"m4a","audio/aac":"aac","audio/ogg":"ogg","audio/flac":"flac","text/plain":"txt","application/json":"json","text/javascript":"js","text/css":"css","application/xml":"xml","image/svg+xml":"svg","application/x-altium-schdoc":"schdoc","application/x-altium-pcbdoc":"pcbdoc","application/x-solidworks-part":"sldprt","application/x-solidworks-assembly":"sldasm","application/x-solidworks-drawing":"slddrw","model/step":"step","model/stl":"stl","application/x-proteus-project":"pdsprj","application/x-proteus-design":"dsn","application/x-proteus-layout":"lyt"};
 async function unnamedContainer(b,s){
+ if((b.size>=134&&s.length>=84&&84+50*(s.charCodeAt(80)+256*s.charCodeAt(81)+65536*s.charCodeAt(82)+16777216*s.charCodeAt(83))===b.size)||/^(?:\xef\xbb\xbf)?\s*solid\b[\s\S]*?\bfacet\s+normal\b/i.test(s))return 'stl';
  if(s.startsWith('ISIS SCHEMATIC FILE'))return 'dsn';
  if(s.startsWith('PCB LAYOUT FILE'))return 'lyt';
  if(s.startsWith('\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1')){
-   const {index:v}=await techCFB(b);
+   const {index:v}=b.size<=128*1024*1024?await altStore(b):await techCFB(b);
    if(v.has('workbook')||v.has('book'))return 'xls';
    if(v.has('board6/data')||v.has('tracks6/data'))return 'pcbdoc';
    if(v.has('fileheader')&&v.has('storage'))return 'schdoc';
@@ -4894,21 +5016,22 @@ function techSheet(title,unit,box,paper){
  };
  return s;
 }
-function techPaint(ctx,s,k,dx,dy,white=false,active=null){
+function techPaint(ctx,s,k,dx,dy,white=false,active=null,ink=null){
  const [x,y]=s.box,W=ctx.canvas.width,H=ctx.canvas.height;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=white?'#ffffff':s.bg||'#f9faff';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);if(!ink){ctx.fillStyle=white?'#ffffff':s.bg||'#f9faff';ctx.fillRect(0,0,W,H)}
  ctx.setTransform(k,0,0,-k,dx,dy);
- if(s.paperBg!=null){ctx.fillStyle=typeof s.paperBg==='number'?techColor(s.paperBg):s.paperBg;ctx.fillRect(x,y,s.w,s.h)}
+ if(!ink&&s.paperBg!=null){ctx.fillStyle=typeof s.paperBg==='number'?techColor(s.paperBg):s.paperBg;ctx.fillRect(x,y,s.w,s.h)}
  ctx.lineCap='round';ctx.lineJoin='round';const cache=s.paths??=new WeakMap();
  for(const it of s.items){
-   if(!s.layers.get(it.layer)?.on)continue;
-   const c=techColor(it.rgb);ctx.strokeStyle=c;ctx.fillStyle=c;
+   if(!ink&&!s.layers.get(it.layer)?.on)continue;
+   const c=ink?ink(it):techColor(it.rgb);if(!c)continue;ctx.strokeStyle=c;ctx.fillStyle=c;
    if(it.t===2){
      for(const w of it.items){
        const [a,b,c,d,e,f]=w.m;
        if((e*k+dx< -Math.abs(a+b)*(w.w+2)*k*2||e*k+dx>W+Math.abs(a+b)*(w.w+2)*k*2)&&!b)continue;
        ctx.save();ctx.transform(a,b,-c,-d,e,f);ctx.scale(1.397/100,1.397/100);
        ctx.font=(/[IZ]$/.test(w.f)?'italic ':'')+(/[BZ]$/.test(w.f)?'bold ':'')+'100px '+(w.f.startsWith('tinos')?'"Times New Roman",serif':'Arial,sans-serif');
+       if(ink?.mirror?.(it)){ctx.translate((1-2*w.ax)*ctx.measureText(w.s).width,0);ctx.scale(-1,1)}
        ctx.textAlign=w.ax===.5?'center':w.ax===1?'right':'left';ctx.fillText(w.s,0,0);
        if(w.u){const len=ctx.measureText(w.s).width;ctx.fillRect(-w.ax*len,10,len,4)}ctx.restore()
      }continue;
@@ -5009,6 +5132,7 @@ async function techExport(s,file,mode){
 
 // Khung dùng chung cho SchDoc, PcbDoc, DSN và LYT.
 function techView(d,pane,sheets){
+ if(d.closed||d.pane&&d.pane!==pane){for(const a of sheets)for(const t of a.items)t.bitmap?.close?.();return}
  pane.classList.add('flex');
  const stage=el('div','circuitView'),cv=el('canvas'),ctx=cv.getContext('2d'),desc=el('div','circuitInfo'),
    box=el('div','circuitLayers'),list=el('div','circuitList'),head=el('div','circuitHead'),foot=el('div','circuitFoot'),
@@ -5085,7 +5209,9 @@ function techView(d,pane,sheets){
  d.tools=[...(sheets.length>1?[picker]:[]),btn('minus','',()=>zoom(1/1.5),'Thu nhỏ'),percent,btn('add','',()=>zoom(1.5),'Phóng to'),btn('frame','Vừa khung',reset),showLayers,find,el('span','grow'),
    ...sheets.some(a=>a.preview)?[btn('','Ảnh gốc',()=>sheetOriginal(s))]:[],btn('image','Lưu ảnh',()=>techExport(s,d.file,'image')),btn('files','Xuất PDF',()=>techExport(s,d.file,'pdf'))];
  d.tech={sheets,get sheet(){return s},reset,zoom};d.techPrint=()=>techExport(s,d.file,'print');
- d.close=()=>{closed=true;observer.disconnect();cancelAnimationFrame(raf);for(const a of sheets)for(const t of a.items)t.bitmap?.close?.()};
+ d.drop2D=()=>{cancelAnimationFrame(raf);raf=0;cv.width=0;pointers.clear()};
+ d.close=()=>{closed=true;observer.disconnect();d.drop2D();delete d.drop2D;for(const a of sheets)for(const t of a.items)t.bitmap?.close?.()};
+ if(sheets.some(a=>a.pcb))pcbViewer(d,pane,()=>{if(!s.pcb){picker.value=sheets.findIndex(a=>a.pcb);select(+picker.value)}return s},size);
  select(0)
 }
 async function techCFB(file){
@@ -5129,6 +5255,120 @@ async function techInflate(b,format='deflate',limit=96*1024*1024){
  const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream(format)),r=stream.getReader(),parts=[];let n=0;
  for(;;){const {value,done}=await r.read();if(done)break;n+=value.length;if(n>limit){await r.cancel();throw Error('Dữ liệu giải nén quá lớn.')}parts.push(value)}
  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+
+// Thư mục OLE/CFB của Altium. Chỉ đọc chuỗi sector khi thực sự cần.
+// Không tạo mảng JS theo từng byte. Mô hình 3D giữ tham chiếu File.slice đến lúc mở 3D.
+async function altStore(file){
+ const bound=(v,msg='Cấu trúc lưu trữ Altium không hợp lệ.')=>{if(!v)throw Error(msg)};
+ bound(file.size<=(pcbSmall()?128:260)*1024*1024,'Tệp Altium quá lớn cho thiết bị này.');
+ const head=new Uint8Array(await file.slice(0,512).arrayBuffer());
+ bound(head.length===512&&[208,207,17,224,161,177,26,225].every((x,i)=>head[i]===x),'Tệp không phải dạng lưu trữ OLE.');
+ const h=new DataView(head.buffer);
+ const major=h.getUint16(26,true),shift=h.getUint16(30,true);
+ bound(h.getUint16(28,true)===65534&&((major===3&&shift===9)||(major===4&&shift===12))&&h.getUint16(32,true)===6&&h.getUint32(56,true)===4096);
+ const size=1<<shift,n=Math.floor(file.size/size)-1,each=size/4;
+ bound(n>0);
+ const u=i=>h.getUint32(i,true),idx=i=>h.getInt32(i,true);
+ const pos=i=>{bound(i>=0&&i<n);return (i+1)*size};
+ // Đọc riêng bảng phân bổ và thư mục. Không đưa toàn bộ .PcbDoc vào heap JavaScript.
+ function part(blocks){
+   const pages=[];
+   for(let i=0;i<blocks.length;i+=256){
+     const chunks=blocks.slice(i,i+256).map(([a,b])=>file.slice(a,b));
+     pages.push(chunks.length===1?chunks[0]:new Blob(chunks))
+   }
+   return pages.length===1?pages[0]:new Blob(pages)
+ }
+ function append(out,at,length){
+   const last=out[out.length-1];
+   if(last&&last[1]===at)last[1]+=length;
+   else out.push([at,at+length])
+ }
+ async function table(sectors){
+   const blocks=[];
+   for(const at of sectors)append(blocks,at,size);
+   return new DataView(await part(blocks).arrayBuffer())
+ }
+ const fat=[],nf=u(44),nd=u(72);
+ bound(nf>0&&nf<=Math.ceil(n/each)+16&&nd<=Math.ceil(nf/(each-1)));
+ for(let j=0;j<109&&fat.length<nf;j++)fat.push(pos(idx(76+4*j)));
+ let dif=idx(68);const seenDif=new Set();
+ for(let i=0;i<nd;i++){
+   bound(!seenDif.has(dif));seenDif.add(dif);
+   const view=await table([pos(dif)]);
+   for(let j=0;j<each-1&&fat.length<nf;j++)fat.push(pos(view.getInt32(4*j,true)));
+   dif=view.getInt32(size-4,true)
+ }
+ bound(fat.length===nf&&new Set(fat).size===nf);
+ const fatView=await table(fat);
+ const fatNext=i=>{bound(i>=0&&i<n&&i<each*nf);return fatView.getInt32(4*i,true)};
+ const chain=(i,length,cap)=>{
+   const ret=[],seen=new Set();
+   while(i!==-2&&ret.length<length){
+     bound(ret.length<cap&&!seen.has(i));seen.add(i);
+     ret.push(pos(i));i=fatNext(i)
+   }
+   bound(i===-2&&(length===Infinity||ret.length===length));return ret
+ };
+ const dir=chain(idx(48),Infinity,Math.ceil(65536*128/size));
+ const data=await table(dir),b=new Uint8Array(data.buffer);
+ const entries=dir.length*(size/128),decoder=new TextDecoder('utf-16le');
+ function entry(id){
+   bound(id>=0&&id<entries);
+   const p=id*128,I=i=>data.getInt32(p+i,true);
+   const len=data.getUint16(p+64,true);
+   bound(len>=2&&len<=64&&len%2===0);
+   const name=decoder.decode(b.subarray(p,p+len-2)).toLowerCase();
+   const type=b[p+66];
+   bound(major===3||type===1||!I(124));
+   return {name,type,left:I(68),right:I(72),child:I(76),start:I(116),size:data.getUint32(p+120,true)}
+ }
+ const root=entry(0);bound(root.type===5);
+ const mini=root.size?chain(root.start,Math.ceil(root.size/size),n):[];
+ const miniFat=await table(u(64)?chain(idx(60),u(64),Math.ceil(n*size/64/each)):[]),index=new Map();
+ const todo=[[root.child,'']],seen=new Set([0]);
+ let bytes=0;
+ while(todo.length){
+   const [id,path]=todo.pop();if(id===-1)continue;
+   bound(!seen.has(id)&&path.length<=2048);seen.add(id);
+   const e=entry(id),key=path+e.name;
+   todo.push([e.left,path],[e.right,path]);
+   if(e.type===1)todo.push([e.child,key+'/']);
+   else if(e.type===2&&e.size){
+     bytes+=e.size;bound(bytes<=file.size&&!index.has(key));index.set(key,e)
+   }
+ }
+ function ranges(e){
+   if(e.ranges)return e.ranges;
+   const small=e.size<4096,unit=small?64:size,out=[];
+   let i=e.start,used=0;
+   const visited=new Set();
+   while(used<e.size){
+     bound(i>=0&&!visited.has(i));visited.add(i);
+     if(small)bound(i*64<root.size&&i*4<miniFat.byteLength);
+     const at=small?mini[Math.floor(i*64/size)]+i*64%size:pos(i);
+     const len=Math.min(unit,e.size-used);bound(at+len<=file.size);
+     append(out,at,len);
+     used+=len;
+     i=small?miniFat.getInt32(i*4,true):fatNext(i)
+   }
+   bound(i===-2);e.ranges=out;return out
+ }
+ const get=name=>index.get(name.toLowerCase())?.data;
+ get.part=name=>{
+   const e=index.get(name.toLowerCase());if(!e)return;
+   return part(ranges(e))
+ };
+ get.load=async(names,alive=()=>true)=>{
+   for(const name of names){
+     if(!alive())return;
+     const e=index.get(name.toLowerCase());
+     if(e&&!e.data)e.data=new Uint8Array(await get.part(name).arrayBuffer())
+   }
+ };
+ get.index=index;
+ return get
 }
 
 // Altium Designer. Tách các khối độ dài 24 bit trong kho lưu trữ OLE.
@@ -5282,8 +5522,10 @@ async function altSchematic(get,file){
  return s.finish()
 }
 READ.altium=async(d,pane)=>{
- const get=await techCFB(d.file);
- const sheet=ext(d.file.name)==='schdoc'?await altSchematic(get,d.file):altPCB(get);
+ const get=await altStore(d.file),schematic=ext(d.file.name)==='schdoc',alive=()=>!d.closed&&d.pane===pane;
+ const names=schematic?['FileHeader','Storage']:['Board6','Components6','WideStrings6','Regions6','Fills6','Tracks6','Arcs6','Pads6','Vias6','Texts6','Polygons6','ComponentBodies6','Models'].map(k=>k+'/Data');
+ await get.load(names,alive);if(!alive())return;
+ const sheet=schematic?await altSchematic(get,d.file):altPCB(get);
  techView(d,pane,[sheet]);
 };
 
@@ -5306,7 +5548,7 @@ function altPCB(get){
  }
  const dark=(n,f)=>((n>>16&255)*f<<16)|((n>>8&255)*f<<8)|((n&255)*f|0);
  let vias=0,pads=0,tracks=0,regions=0,arcs=0;
- const outline=[];
+ const outline=[],pcb=s.pcb={kind:'altium',rings:[],parts:[],pads:[],models:new Map(),issues:[]};
  for(let j=0;j<100000&&('VX'+j in board);j++){
    const x=coord(board['VX'+j]),y=coord(board['VY'+j]);
    if(!Number.isFinite(x+y))break;
@@ -5321,9 +5563,12 @@ function altPCB(get){
  if(outline.length>=6){
    let x=Infinity,X=-Infinity,y=Infinity,Y=-Infinity;
    for(let j=0;j<outline.length;j+=2){x=Math.min(x,outline[j]);X=Math.max(X,outline[j]);y=Math.min(y,outline[j+1]);Y=Math.max(Y,outline[j+1])}
-   s.box=[x,y,X,Y];use(75);s.poly(outline,.10,colors[75])
+   s.box=[x,y,X,Y];use(75);s.poly(outline,.10,colors[75]);pcb.rings.push(outline)
  }
- for(const c of components)s.ref(c.SOURCEDESIGNATOR||c.PATTERN,coord(c.X),coord(c.Y),c.PATTERN||'');
+ for(const c of components){
+   s.ref(c.SOURCEDESIGNATOR||c.PATTERN,coord(c.X),coord(c.Y),c.PATTERN||'');
+   pcb.parts.push({ref:c.SOURCEDESIGNATOR||'',pkg:c.PATTERN||'',value:c.SOURCEDESCRIPTION||'',x:coord(c.X),y:coord(c.Y),rot:+c.ROTATION||0,side:c.LAYER==='BOTTOM'?-1:1,pads:[],bodies:[]})
+ }
  const wide=new Map(),utf16=new TextDecoder('utf-16le');
  if(get('WideStrings6/Data')){
    const d=techBytes(get('WideStrings6/Data'));
@@ -5351,7 +5596,7 @@ function altPCB(get){
      if(a.length>=6)rings.push(a);
    }
    if(!rings.length)return;
-   if(d.ISBOARDCUTOUT==='TRUE'){use(75);s.poly(rings[0],.1,colors[75],colors[77])}
+   if(d.ISBOARDCUTOUT==='TRUE'){use(75);s.poly(rings[0],.1,colors[75],colors[77]);if(pcb.rings.length)pcb.rings.push(rings[0])}
    else{
      const c=use(l);s.fill(rings,l<=32?dark(c,.53):c,-13);
    }
@@ -5382,12 +5627,16 @@ function altPCB(get){
  }
  read('Pads6',2,6,(b,o,m,l)=>{
    use(l);const x=m(13),y=m(17),p=l===32?37:21;
-   padShape(x,y,m(p)||m(21),m(p+4)||m(25),o.d(52),b[l===32?51:49]);
+   const pad={x,y,w:m(p)||m(21),h:m(p+4)||m(25),rot:o.d(52),hole:m(45),layer:l,side:l===1?1:l===32?-1:0};
+   pcb.pads.push(pad);pcb.parts[o.n(7)]?.pads.push(pad);
+   padShape(x,y,pad.w,pad.h,pad.rot,b[l===32?51:49]);
+   if(pad.w>0&&pad.h>0)s.items.at(-1).pad=pad;
    if(m(45)>0){use(77);s.dot(x,y,m(45)/2)}
    pads++;
  });
  read('Vias6',3,1,(b,o,m)=>{
    use(76);s.dot(m(13),m(17),m(21)/2);
+   pcb.pads.push({x:m(13),y:m(17),w:m(21),h:m(21),hole:m(25),layer:76,via:true,side:0});
    if(m(25)>0){use(77);s.dot(m(13),m(17),m(25)/2)}
    vias++;
  });
@@ -5402,6 +5651,8 @@ function altPCB(get){
  s.summary=components.length+' linh kiện · '+tracks+' đoạn · '+pads+' pad · '+vias+' via';
  s.stats={vias,pads,tracks,regions,arcs};
  s.finish();
+ try{pcbAltium(pcb,board,get,coord,MM)}catch{pcb.issues.push('Một số mô hình Altium chưa đọc được.')}
+ pcbFinish(s);
  if(Math.max(s.w,s.h)>297||Math.min(s.w,s.h)>210)s.paper='own';
  return s;
 }
@@ -5462,30 +5713,54 @@ function solidTree(b){
  if(!refs.length)throw Error('Cụm lắp không có vị trí hiển thị.');
  return {models,refs};
 }
-async function mechanicalWorker(payload){
- const small=navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<950;
+// Khối OCCT lớn. Sau khi các tác vụ đang đọc nhận bản riêng, thu hồi URL chứa bản giải nén.
+const mechReaders=new Map();
+async function mechanicalBytes(id){
+ mechReaders.set(id,(mechReaders.get(id)||0)+1);
+ try{return await blobBytes(id)}
+ finally{
+   const n=mechReaders.get(id)-1;
+   if(n)mechReaders.set(id,n);
+   else{
+     mechReaders.delete(id);
+     const task=scripts.get(id);
+     if(task){scripts.delete(id);task.then(url=>URL.revokeObjectURL(url),()=>{})}
+   }
+ }
+}
+async function mechanicalWorker(payload,signal){
+ if(signal?.aborted)throw Error('Đã đóng mô hình.');
+ const small=pcbSmall();
  const legacy=payload.step&&typeof WebAssembly.Tag!=='function';
  if(legacy&&!$('occtlegacyjs'))throw Error('Trình duyệt chưa hỗ trợ bộ đọc STEP. Hãy cập nhật trình duyệt hoặc dùng APK Android.');
  const id=legacy?'occtlegacy':'occt';
- const deps=payload.step?[await blobBytes(id+'js'),'\n;']:[];
- const url=URL.createObjectURL(new Blob([...deps,$('meshworker').textContent],{type:'text/javascript'}));let w,timer;
+ const deps=payload.step?[await mechanicalBytes(id+'js'),'\n;']:[];
+ if(signal?.aborted)throw Error('Đã đóng mô hình.');
+ const url=URL.createObjectURL(new Blob([...deps,$('meshworker').textContent],{type:'text/javascript'}));let w,timer,abort;
  try{
-   if(payload.step)payload.wasm=await blobBytes(id+'wasm');
+   if(payload.step)payload.wasm=await mechanicalBytes(id+'wasm');
    return await new Promise((ok,no)=>{
+     abort=()=>no(Error('Đã đóng mô hình.'));if(signal?.aborted)return abort();
+     signal?.addEventListener('abort',abort,{once:true});
      timer=setTimeout(()=>no(Error('Mô hình quá phức tạp, đã dừng sau 3 phút.')),180000);
      w=new Worker(url);w.onmessage=({data:d})=>d.r?ok(d.r):no(Error(d.error||'Dữ liệu 3D không hợp lệ.'));
      w.onerror=e=>{e.preventDefault();console.warn(e.message);no(Error('Không chạy được bộ đọc 3D trên thiết bị.'))};
      w.postMessage({...payload,small,legacy},[payload.bytes.buffer,...(payload.wasm?[payload.wasm.buffer]:[])])
    })
- }finally{clearTimeout(timer);w?.terminate();URL.revokeObjectURL(url)}
+ }finally{signal?.removeEventListener('abort',abort);clearTimeout(timer);w?.terminate();URL.revokeObjectURL(url)}
 }
-async function readMechanical(file,say){
+async function readMechanical(file,say,signal){
  const type=ext(file.name);
+ if(type==='stl'){
+   if(file.size>(pcbSmall()?32:110)*1024*1024)throw Error('Tệp STL quá lớn. Hãy xuất dạng nhị phân hoặc giảm mật độ lưới.');
+   say('Đang đọc lưới STL…');
+   return mechanicalWorker({stl:true,bytes:new Uint8Array(await file.arrayBuffer())},signal)
+ }
  if(type==='step'||type==='stp'){
    if(file.size>110*1024*1024)throw Error('Tệp STEP vượt 110 MB.');
    const head=await file.slice(0,4096).text();if(!/ISO-10303-21/i.test(head))throw Error('Không tìm thấy phần đầu STEP ISO-10303-21.');
    say('Đang đọc các bề mặt STEP…');
-   const r=await mechanicalWorker({step:true,bytes:new Uint8Array(await file.arrayBuffer())});r.source='STEP';return r
+   const r=await mechanicalWorker({step:true,bytes:new Uint8Array(await file.arrayBuffer())},signal);r.source='STEP';return r
  }
  const data=await solidStreams(file);
  if(type==='slddrw')return solidDrawing(data);
@@ -5496,7 +5771,7 @@ async function readMechanical(file,say){
      mat=solidText(data.get('swxmlcontents/materialtree')).match(/color\s+RGB="([\da-f]{6})"/i)?.[1],
      color=mat?mat.match(/../g).map(v=>parseInt(v,16)):[194,203,218];
    say(assembly?'Đang ghép các chi tiết…':'Đang đọc các mặt của chi tiết…');
-   const r=await mechanicalWorker({bytes,assembly,color});r.source='SolidWorks';return r;
+   const r=await mechanicalWorker({bytes,assembly,color},signal);r.source='SolidWorks';return r;
  }catch(e){
    const png=data.get('previewpng');if(!png)throw e;
    return {preview:png,reason:e.message}
@@ -5522,7 +5797,8 @@ function mechanicalSheet({S,R}){
  S.stop();
  const {y,p}=S.cam,a=Math.cos(y),b=Math.sin(y),c=Math.cos(p),e=Math.sin(p);
  const right=[-b,a,0],up=[-a*e,-b*e,c];let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
- for(const {pts,m}of R.proj){
+ for(const {pts,m,show}of R.proj){
+   if(show&&!show())continue;
    for(let j=0;j<m.length;j+=12){
      const dot=(axis,k)=>axis[0]*m[j+k]+axis[1]*m[j+k+1]+axis[2]*m[j+k+2],
       A=dot(right,0),B=dot(right,3),C=dot(right,6),D=dot(right,9),
@@ -6164,6 +6440,7 @@ async function protProject(file){
      load(ext(item.name),await item.async('uint8array'))
    }
    if(!entries.some(e=>/\.lyt$/i.test(e.name)))notes.push('Dự án không kèm bo PCB (.LYT).');
+   for(const s of sheets)if(s.pcb)pcbProjectModels(s.pcb,z);
  }else load(type,new Uint8Array(await file.arrayBuffer()));
  if(!sheets.length)throw Error(notes[0]||'Không thấy ROOT.DSN hoặc ROOT.LYT trong dự án.');
  for(const sheet of sheets)sheet.notes.push(...notes);
@@ -6377,16 +6654,20 @@ function protLayout(bytes){
  if(!t.text.startsWith('PCB LAYOUT FILE\x1a')||b.length<128)throw Error('Tệp LYT không thuộc Proteus ARES.');
  const version=t.n(17),old=version<768,wide=version>=810,{styles,widths,end}=aresTech(t),parts=aresParts(t,end,old);
  const s=techSheet('Proteus · PCB',1,null,'A4'),pads=[],packages=new Map(),silk=0xf5efe0,edge=0xf5cf34,mark=0xa3efda;
+ const pcb=s.pcb={kind:'proteus',parts,pads,rings:[],models:new Map(),issues:[]};
  let tail=end,missing=0,unread=0,board=0,lost=0,free=0,holes=0;
  s.bg='#101725';s.paperBg=0x142939;s.suffix='_mach_in';
  s.printColor=({rgb:c})=>c===0x111b2c?0xffffff:c===silk||c===mark?0x223146:c===edge?0x755400:c===0xefd05f?0xb7800a:c;
  const start=parts[0]?.start??b.length;
  for(const a of parts){
    if(!packages.has(a.pkg))packages.set(a.pkg,aresPackage(t,a,start,old));
-   const art=packages.get(a.pkg);
+   const art=packages.get(a.pkg),first=s.items.length;
+   Object.assign(a,{ref:a.l.text,valueText:a.value.text,pads:[],bodies:[]});
    s.layer('body','Hình linh kiện',silk,true,20);
    if(!art)missing++;
    for(const g of art||[])if(!aresDraw(s,t,g,a,silk))unread++;
+   const artwork=s.items.slice(first);
+   a.art=pcbBox(artwork.map(it=>it.P));
    const name=a.l.text||a.pkg;
    s.ref(name,a.x,a.y,[a.pkg,a.value.text].filter(Boolean).join(' · '));
    s.layer('refs','Tên linh kiện',silk,true,25);
@@ -6395,8 +6676,11 @@ function protLayout(bytes){
    let j=a.at;
    for(let n=0;n<a.count;n++){
      const p=aresPad(t,j,old);if(!p){lost+=a.count-n;break}
-     pads.push(p);j=p.next
+     pads.push(p);a.pads.push(p);j=p.next
    }
+   a.side=a.pads.length&&a.pads.every(p=>p.mask===0x8000)?-1:1;
+   pcbPolarity(a,artwork);
+   for(let k=first;k<s.items.length;k++)s.items[k].side=a.side;
    tail=Math.max(tail,j)
  }
  const lib=t.text.lastIndexOf('$MKRVALUE',start);
@@ -6419,7 +6703,9 @@ function protLayout(bytes){
      const outline=b[i+1]===28,c=outline?edge:silk;
      if(outline)board++;
      s.layer(outline?'edge':'other',outline?'Biên bo':'Nét và chữ trên bo',c,true,outline?28:22);
+     const j=s.items.length;
      if(!aresDraw(s,t,obj,{x:t.mm(i+5),y:t.mm(i+9),rot:t.s(i+13)/10},c))unread++;
+     for(let k=j;k<s.items.length;k++){s.items[k].side=[15,17].includes(b[i+1])?-1:1;s.items[k].aresLayer=b[i+1]}
      i=obj.end-1;continue
    }
    if(b[i]===2&&t.u(i+1)===0x8000ffff){
@@ -6468,7 +6754,11 @@ function protLayout(bytes){
    return yes
  };
  for(const p of pads){
+   const j=s.items.length,st=styles[p.style]?.base||styles[p.style];
    if(!aresFinishPad(s,p,styles))unsized++;
+   const via=!!st?.kind?.endsWith('VIA');
+   Object.assign(p,{w:st?.w,h:st?.h,hole:st?.hole||0,via,layer:via?'via':'pads',side:st?.hole?0:p.mask===0x8000?-1:1});
+   for(let k=j;k<s.items.length;k++)s.items[k].pad=p;
    if(p.net&&p.net!=='{NC}'){
      linked++;if(endpoints.get(key(p.x,p.y))?.has(p.net))matched++;
      else if(zones.some(z=>z.name===p.net&&inside(z.rings,p.x,p.y)))inZone++
@@ -6484,7 +6774,1473 @@ function protLayout(bytes){
  s.stats={parts:parts.length,pads:pads.length-holes,holes,free,board,segments,routes:routes.length,linked,matched,inZone,missing,lost,unread,unsized,zones:zones.length,arms:zones.reduce((n,z)=>n+z.arms.length,0),skippedZones,dimensions};
  s.summary=[parts.length?parts.length+' linh kiện':'',pads.length-holes+' chân',routes.length+' đường đồng',holes?holes+' lỗ chuyển lớp':''].filter(Boolean).join(' · ');
  protBounds(s,.45);
- return s.finish()
+ s.finish();
+ if(!routes.length&&!parts.length&&!board)delete s.pcb;
+ else{pcbProteus(s,t.text);pcbFinish(s)}
+ return s
+}
+
+// Chỉ lấy dữ liệu nằm trong tài liệu. Tên tệp trong MCAD không phải URL để tải.
+function pcbBox(paths){
+ let x=Infinity,X=-Infinity,y=Infinity,Y=-Infinity;
+ for(const p of paths)if(p)for(let i=0;i+1<p.length;i+=2){
+   const u=p[i],v=p[i+1];if(!Number.isFinite(u+v))continue;
+   if(u<x)x=u;if(u>X)X=u;if(v<y)y=v;if(v>Y)Y=v
+ }
+ return Number.isFinite(x+y+X+Y)?[x,y,X,Y]:null
+}
+function pcbFinish(s){
+ const p=s.pcb;
+ p.rings=p.rings.filter(r=>r.length>=6&&r.every(Number.isFinite));
+ let b=pcbBox(p.rings);
+ if(!b||b[2]-b[0]<.01||b[3]-b[1]<.01){
+   b=pcbBox(s.items.filter(t=>!['dim','refs','values','other'].includes(t.layer)).map(t=>t.P))||s.box;
+   b=[b[0]-.8,b[1]-.8,b[2]+.8,b[3]+.8];
+   p.rings=[[b[0],b[1],b[2],b[1],b[2],b[3],b[0],b[3]]];p.issues.push('Biên bo ước lượng theo phạm vi nét vẽ.')
+ }
+ if(!(p.thickness>=.05&&p.thickness<=20)){p.thickness=1.6;p.assumed=true}
+ p.box=b;p.w=b[2]-b[0];p.h=b[3]-b[1];p.cx=(b[0]+b[2])/2;p.cy=(b[1]+b[3])/2;
+ p.boards=p.rings.map(path=>pcbBox([path])).filter(Boolean).sort((a,b)=>a[0]-b[0]||b[3]-a[3]);
+ if(p.boards.length>64||p.boards.some((b,i,A)=>A.some((a,j)=>i!==j&&a[0]<b[2]&&a[1]<b[3]&&a[2]>b[0]&&a[3]>b[1])))p.boards=[p.box];
+ if(Math.max(p.w,p.h)>10000||!Number.isFinite(p.w+p.h)){delete s.pcb;return}
+ p.holes=p.pads.filter(q=>q.hole>0&&q.hole<300);
+ for(const part of p.parts){
+   if(!part.art)part.art=pcbBox(part.bodies.map(b=>b.P));
+   part.valueText=(part.valueText||part.value||'').toString().slice(0,128);
+   part.onlyPad=!part.bodies.length&&/^(?:MOUNT(?:ING)?[ _-]?HOLE|HOLE|TP(?:[ _-]|$|\d)|TEST[ _-]?POINT|FIDUCIAL|L[ỖO] TR[ỤU]|M[23456](?:$|[-_ ]))/i.test(part.pkg)
+ }
+}
+function pcbAltium(p,board,get,coord,mm){
+ let sum=0;
+ for(const [k,v]of Object.entries(board))if(/^V9_STACK_LAYER\d+_(DIELHEIGHT|COPTHICK)$/.test(k)){
+   const n=coord(v);if(n>0)sum+=n
+ }
+ p.thickness=sum;
+ const used=new Set();
+ for(const [b] of altBlocks(get('ComponentBodies6/Data'),12)){
+   if(b.length<26)continue;
+   const o=techBytes(b),part=p.parts[o.n(7)];
+   if(!part)continue;
+   let at=22+o.u(18);if(at>b.length-4)continue;
+   const e=altProps(b.subarray(22,at)),n=o.u(at),P=[];at+=4;
+   if(n>50000||at+n*16>b.length)continue;
+   for(let i=0;i<n;i++,at+=16)P.push(o.d(at)*mm,o.d(at+8)*mm);
+   const lo=coord(e.STANDOFFHEIGHT),hi=coord(e.OVERALLHEIGHT),id=(e.MODELID||'').toUpperCase();
+   if(!P.every(Number.isFinite)||!Number.isFinite(lo+hi)||Math.max(Math.abs(lo),Math.abs(hi))>2000)continue;
+   const body={P,box:pcbBox([P]),lo,hi,color:altColor(+(e.BODYCOLOR3D||8421504))};
+   if(e['MODEL.MODELTYPE']==='1'&&id){
+     const x=coord(e['MODEL.2D.X']),y=coord(e['MODEL.2D.Y']),dz=coord(e['MODEL.3D.DZ'])||0;
+     if(!Number.isFinite(x+y+dz))continue;
+     Object.assign(body,{id,x,y,dz,angles:['X','Y','Z'].map(k=>+e['MODEL.3D.ROT'+k]||0),name:e['MODEL.NAME']||''});
+     used.add(id)
+   }else if(e['MODEL.MODELTYPE']!=='0'||P.length<6||hi<=lo)continue;
+   part.bodies.push(body)
+ }
+ let total=0;
+ for(const [i,m]of altRows(get('Models/Data')).entries()){
+   const id=(m.ID||'').toUpperCase();if(!used.has(id)||p.models.has(id))continue;
+   const source='Models/'+i,part=get.part?.(source),data=part?null:get(source),size=part?.size||data?.length;
+   if(!size)continue;
+   if(size>32e6||total+size>65e6){p.issues.push('Một số mô hình nhúng vượt giới hạn bộ nhớ.');break}
+   total+=size;
+   p.models.set(id,{id,name:m.NAME||'',part,data:data?.slice(),size})
+ }
+}
+// Nối các đoạn biên theo hai đầu trùng nhau. Không lấp khoảng trống giữa hai bo.
+function pcbLoops(paths){
+ const out=[],ends=new Map(),list=[],key=(x,y)=>Math.round(x*1000)+':'+Math.round(y*1000);
+ for(const P of paths){
+   if(!P||P.length<4)continue;
+   const f=key(P[0],P[1]),t=key(P[P.length-2],P[P.length-1]);
+   if(f===t){if(P.length>=8)out.push(P.slice(0,-2));continue}
+   const q={P,f,t};list.push(q);for(const k of [f,t]){if(!ends.has(k))ends.set(k,[]);ends.get(k).push(q)}
+ }
+ for(const q of list){
+   if(q.used)continue;
+   const p=q.P.slice();q.used=true;let last=q.t;
+   while(last!==q.f){
+     const candidates=ends.get(last);
+     while(candidates?.length&&candidates[candidates.length-1].used)candidates.pop();
+     const e=candidates?.pop();if(!e)break;
+     e.used=true;const fw=e.f===last,a=e.P;
+     for(let i=fw?2:a.length-4;i>=0&&i<a.length;i+=fw?2:-2)p.push(a[i],a[i+1]);
+     last=fw?e.t:e.f
+   }
+   if(last===q.f&&p.length>=8)out.push(p.slice(0,-2))
+ }
+ return out
+}
+// Vạch ngang trên thân diode nằm ở đầu cathode. Chỉ dùng khi có một vạch duy nhất.
+function pcbPolarity(a,art){
+ if(a.pads.length!==2||!a.art)return;
+ const [l,r]=a.pads,dx=r.x-l.x,dy=r.y-l.y,span=Math.hypot(dx,dy);
+ if(!(span>.1))return;
+ const projection=(x,y)=>((x-l.x)*dx+(y-l.y)*dy)/(span*span);
+ const transverse=(x,y)=>((x-l.x)*dy-(y-l.y)*dx)/span;
+ if(/^(?:DO[-_ ]?\d|DIODE|D[-_]?4[01])/i.test(a.pkg)){
+   const found=[];
+   for(const {t,P}of art){
+     if(t||P.length!==4)continue;
+     const [x,y,u,v]=P,k=projection(x,y),f=transverse(x,y),g=transverse(u,v);
+     if(Math.abs(k-projection(u,v))>.01||f*g>=0||Math.abs(f+g)>.12*span||Math.abs(f-g)<.08*span)continue;
+     if(k>.15&&k<.46)found.push(0);if(k>.54&&k<.85)found.push(1)
+   }
+   if(found.length===1)a.cathode=found[0];
+ }
+}
+function pcbProteus(s,text){
+ const p=s.pcb,meta=new Map();
+ p.rings=pcbLoops(s.items.filter(it=>it.layer==='edge'&&it.t===0).map(it=>it.P));
+ for(const rec of text.matchAll(/\{\*PACKAGE\}\r?\n([^\x00]{1,12288})/g)){
+   const props={};let section='',name='';
+   for(const line of rec[1].split(/\r?\n/)){
+     const m=line.match(/^\{\*(\w+)\}/);if(m){section=m[1];continue}
+     const i=line.indexOf('=');if(i<1)continue;
+     const k=line.slice(0,i).trim().toUpperCase(),v=line.slice(i+1).trim();
+     if(k==='NAME'&&!section)name=v;
+     if(section==='VIEW3D'||section==='MCAD'){
+       if(k==='FILE'&&/\.st(?:e)?p$/i.test(v))props.step=v.split(/[\\/]/).pop().toLowerCase();
+       if(['MINHEIGHT','MAXHEIGHT','LENGTH','RADIUS','TYPE','COLOUR','OFFSET','ROTATION','PINDIAMETER','ANGLE'].includes(k)&&(!props[k]||section==='VIEW3D'))props[k]=v
+     }
+   }
+   if(!name)continue;
+   const col=props.COLOUR?.match(/^\((\d+),\s*(\d+),\s*(\d+)\)/);
+   if(col)props.color=(+col[1]<<16)|(+col[2]<<8)|(+col[3]);
+   meta.set(name.toUpperCase(),props)
+ }
+ for(const a of p.parts)a.meta=meta.get(a.pkg.toUpperCase())||{};
+}
+function pcbProjectModels(p,z){
+ const lookup=new Map(),vec=v=>[0,1,2].map(i=>parseFloat((v||'').split(',')[i])||0);
+ for(const file of Object.values(z.files))if(!file.dir&&/\.ste?p$/i.test(file.name))lookup.set(file.name.split(/[\\/]/).pop().toLowerCase(),file);
+ for(const a of p.parts){
+   const id=a.meta.step,file=lookup.get(id);if(!file||file._data?.uncompressedSize>32e6)continue;
+   if(!p.models.has(id))p.models.set(id,{id,name:id,file,size:file._data?.compressedSize||0});
+   const [u,v,dz]=vec(a.meta.OFFSET),t=a.rot*techRad,c=Math.cos(t),b=Math.sin(t),angles=vec(a.meta.ROTATION);angles[2]+=a.rot;
+   a.bodies.push({id,x:a.x+u*c-v*b,y:a.y+u*b+v*c,dz,angles,name:id,P:[],box:a.art})
+ }
+}
+
+// Trên điện thoại, giữ tệp gốc nhưng thu hồi bộ đệm 3D khi đổi tài liệu.
+const pcbDevice={phone:false,low:false,tightUntil:0};
+function pcbWeak(){
+ return pcbDevice.low||(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2
+}
+function pcbSmall(){
+ return pcbDevice.phone||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<1050)||pcbWeak()
+}
+function pcbBusy(){return Date.now()<pcbDevice.tightUntil}
+function pcbLimit(detail){
+ return Object.assign(Error(detail+' Đã trở về bản vẽ 2D để tránh quá tải.'),{pcbLimit:true})
+}
+function pcbPreflight(s,small){
+ const p=s.pcb,light=small&&pcbWeak();
+ if(pcbBusy())throw pcbLimit('Thiết bị đang thiếu bộ nhớ.');
+ const ratio=light?.7:small?1:3;
+ if(s.items.length>145000*ratio||p.parts.length>2600*ratio||p.holes.length>9500*ratio||
+    p.models.size>210*ratio||p.rings.length>6000*ratio)throw pcbLimit('Mạch quá nhiều chi tiết.');
+ let total=0,points=0,segments=0;
+ for(const m of p.models.values())total+=m.size;
+ for(const a of p.parts){
+   points+=a.pads.length*8;
+   for(const b of a.bodies)points+=b.P?.length||0
+ }
+ for(const k of p.rings){points+=k.length;segments+=k.length/2}
+ if(segments>54000*ratio)throw pcbLimit('Đường biên bo quá phức tạp.');
+ for(const it of s.items)points+=it.P?.length||0;
+ if(total>26e6*ratio||points>2200000*ratio)throw pcbLimit('Dữ liệu của mạch quá lớn.')
+}
+// Xếp các lần đọc kỹ thuật liên tiếp. Không giữ nhiều bộ giải nén cùng chạy.
+let pcbPending=Promise.resolve();
+function pcbReadSafe(d,pane){
+ if(!['altium','proteus'].includes(d.kind))return READ[d.kind](d,pane);
+ const run=async()=>{
+   if(d.closed||d.pane!==pane)return;
+   if(pcbSmall()&&docNow!==d){pane.remove();d.pane=null;return}
+   await READ[d.kind](d,pane);
+   if(!d.closed&&docNow!==d&&pcbSmall())pcbSuspend(d)
+ };
+ const done=pcbPending.then(run);
+ pcbPending=done.catch(()=>{});
+ return done
+}
+// Tránh giữ các bộ đệm chỉ để vẽ lại thẻ đang ẩn. Không đụng thẻ chỉnh sửa.
+function pcbSuspend(d){
+ if(!d?.pane||d.dirty||!['solid','skp','altium','proteus'].includes(d.kind))return;
+ if(!d.skp&&!d.tech&&!d.controller)return;
+ if(d.skp&&!d.pcb3){
+   const {cam,edges}=d.skp.S;
+   d.resume3={...cam,t:cam.t.slice(),edge:edges.on}
+ }
+ d.close?.();d.pane.remove();d.pane=null;d.tools=[];
+ for(const k of ['close','onshow','onhide','techPrint','tech','pcb3','skp','controller','stopPCB'])delete d[k]
+}
+function pcbBeforeShow(d){
+ if(!docNow||docNow===d)return;
+ docNow.onhide?.();
+ if(pcbSmall()||pcbBusy()){
+   // Một bản vẽ 2D gần nhất vẫn giữ vị trí và lớp. Các tab cũ đọc lại từ File.
+   for(const t of docs)if(t!==d&&(t!==docNow||!t.tech||pcbBusy()))pcbSuspend(t)
+ }else{
+   const idle=docs.filter(t=>t!==d&&t!==docNow&&(t.skp||t.controller||t.tech)).sort((a,b)=>b.seen3-a.seen3);
+   for(const t of idle.slice(2))pcbSuspend(t)
+ }
+}
+function pcbPressure(){
+ pcbDevice.tightUntil=Date.now()+30000;
+ for(const d of docs)if(d!==docNow)pcbSuspend(d);
+ if(docNow?.stopPCB?.()){
+   toast('Máy báo thiếu RAM. Đã trở về bản vẽ 2D.')
+ }
+}
+
+// Giải mã lần lượt từng mẫu khác nhau, dùng chung lưới cho tất cả vị trí lắp.
+function pcbStepQueue(p,notify,small=pcbSmall(),needed=()=>true){
+ const light=small&&pcbWeak(),limit=light?24e6:small?32e6:72e6;
+ const legacy=typeof WebAssembly.Tag!=='function',id=legacy?'occtlegacy':'occt';
+ const list=[...p.models.values()].filter(m=>!m.mesh&&needed(m)).sort((a,b)=>a.size-b.size);
+ let worker,url,wasm,abort,closed=false,decoded=0,full=false;
+ const launch=async useOCCT=>{
+   dispose();full=useOCCT;
+   const libs=[];
+   if(useOCCT){
+     // Đo sát lúc nạp OCCT vì RAM có thể đã thay đổi sau khi mở bản vẽ 2D.
+     if(pcbDevice.room){
+       const room=await pcbDevice.room();
+       if(closed)return;
+       if(room<288)throw pcbLimit('Máy không còn đủ RAM để nạp STEP.')
+     }
+     if(!$(id+'js'))throw Error('Thiết bị không có bộ đọc STEP phù hợp.');
+     libs.push(await mechanicalBytes(id+'js'),'\n;');
+     if(closed)return;
+     wasm=await mechanicalBytes(id+'wasm')
+   }
+   if(closed)return;
+   url=URL.createObjectURL(new Blob([...libs,$('meshworker').textContent],{type:'text/javascript'}));
+   worker=new Worker(url);decoded=0
+ };
+ const dispose=()=>{worker?.terminate();worker=null;if(url)URL.revokeObjectURL(url);url=null;wasm=null};
+ const stop=()=>{closed=true;abort?.();dispose()};
+ const run=async()=>{
+   if(!list.length)return;
+   let total=0,previous=null;
+   for(const mesh of new Set([...p.models.values()].map(m=>m.mesh)))total+=mesh?.size||0;
+   try{
+     for(const [i,m] of list.entries()){
+       if(pcbBusy())throw pcbLimit('Thiết bị đang thiếu bộ nhớ.');
+       if(!needed(m))continue;
+       if(closed)return;
+       try{
+         // Giải nén ngay trong worker. Chấm dứt worker cũ trước mẫu lớn để trả heap OCCT.
+         if(m.size>1.2e6&&small)dispose();
+         let bytes=m.file?await pcbStepFromZip(m.file,limit):m.part?new Uint8Array(await m.part.arrayBuffer()):m.data.slice();
+         if(closed)return;
+         // Cùng một lưới đôi khi được lưu ở nhiều mã. So từng byte, không đoán theo tên hay cỡ.
+         const same=previous&&previous.model.mesh&&previous.bytes.length===bytes.length&&!!previous.model.file===!!m.file
+           &&bytes.every((x,j)=>previous.bytes[j]===x);
+         if(same){m.mesh=previous.model.mesh;m.error=''}
+         previous=list[i+1]?.size===m.size&&bytes.length<=1200000
+           ?(same?previous:{model:m,bytes:bytes.slice()}):null;
+         if(same){try{notify(m)}catch(e){throw pcbLimit(e.message)}continue}
+         if(!worker)await launch(false);
+         if(closed)return;
+         const read=slow=>new Promise((ok,no)=>{
+           const done=(v,e)=>{clearTimeout(timer);abort=null;if(e)no(Error(e));else ok(v)};
+           const timer=setTimeout(()=>{dispose();done(null,'Đã dừng đọc mô hình quá phức tạp.')},small?(legacy?65000:45000):120000);
+           abort=()=>done(null,'Đã đóng.');
+           worker.onmessage=({data})=>{
+             decoded+=data.decoded||0;
+             if(data.limit)return done(null,'PCB_LIMIT');
+             done(data.retry?data:data.r,data.error)
+           };
+           worker.onerror=e=>{e.preventDefault();dispose();done(null,'Không chạy được bộ đọc STEP.')};
+           try{
+             worker.postMessage({step:true,pcb:true,bytes,small,legacy,wasm,slow,limit,
+               quick:!full,compressed:!slow&&!m.file,wasmLimit:light?6e6:small?9e6:36e6},
+               wasm?[bytes.buffer,wasm.buffer]:[bytes.buffer]);wasm=null
+           }catch(e){dispose();done(null,e.message)}
+         });
+         let r=await read(false);
+         if(closed)return;
+         if(r.retry){
+           bytes=r.retry;
+           await launch(true);if(closed)return;
+           const why=r.detail;r=await read(true);r.detail=why
+         }
+         if(closed)return;
+         const groups=r.blocks.map(b=>b.groups[0]),size=groups.reduce((n,g)=>n+g.P.byteLength+g.N.byteLength+g.I.byteLength,0);
+         if(total+size>(light?22e6:small?38e6:110e6)||groups.length>2000)throw pcbLimit('Lưới 3D vượt bộ nhớ.');
+         if(!groups.length)throw Error('Không có bề mặt STEP.');
+         total+=size;
+         m.mesh={groups,lo:r.lo.map((v,i)=>v+r.mid[i]),hi:r.hi.map((v,i)=>v+r.mid[i]),tri:r.count.tri,size,reader:r.fast?'direct':'occt',detail:r.detail};
+         m.error='';
+       }catch(e){
+         if(closed)return;
+         if(e.pcbLimit)throw e;
+         if(/PCB_LIMIT|quá lớn|quá phức tạp|vượt bộ nhớ|Quá nhiều mặt|out of memory|allocation failed|memory access out of bounds|Không chạy được bộ đọc/i.test(e.message))
+           throw pcbLimit('Không đủ tài nguyên để nạp linh kiện 3D.');
+         m.error=e.message
+       }
+       if(!closed)notify(m);
+       if(decoded>(small?14e6:45e6))dispose()
+     }
+   }finally{dispose()}
+ };
+ return {stop,run}
+}
+function pcbStepFromZip(file,limit){
+ const size=file._data?.uncompressedSize;
+ if(!(size>0&&size<=limit))throw Error('Mô hình nhúng quá lớn.');
+ const stream=file.internalStream('uint8array'),out=new Uint8Array(size);
+ return new Promise((ok,no)=>{
+   let n=0;stream.on('data',b=>{
+     if(n+b.length>size){stream.pause();no(Error('Kích thước STEP không khớp.'));return}
+     out.set(b,n);n+=b.length
+   }).on('end',()=>n===size?ok(out):no(Error('Dữ liệu STEP chưa đủ.'))).on('error',no).resume()
+ })
+}
+// Phép quay X → Y → Z, đơn vị mm. Giữ nguyên gốc cục bộ STEP và chiều cao DZ.
+function pcbPlace(p,a,b,mesh){
+ const [x,y,z]=b.angles.map(v=>v*techRad),u=Math.cos(x),v=Math.sin(x),g=Math.cos(y),h=Math.sin(y),c=Math.cos(z),s=Math.sin(z),side=a.side;
+ const M=[g*c,g*s,-h,h*v*c-u*s,h*v*s+u*c,g*v,h*u*c+v*s,h*u*s-v*c,g*u,b.x-p.cx,b.y-p.cy,side*(p.thickness/2+b.dz)];
+ if(side<0){for(const i of [1,4,7,2,5,8])M[i]*=-1}
+ return M
+}
+function pcbLimits(m,lo,hi){
+ const a=[],b=[];
+ for(let i=0;i<3;i++){
+   let x=m[i+9],y=x;
+   for(let j=0;j<3;j++){const v=m[i+j*3];x+=v*(v<0?hi[j]:lo[j]);y+=v*(v<0?lo[j]:hi[j])}
+   a.push(x);b.push(y)
+ }
+ return [a,b]
+}
+
+// Chung ma trận, chọn điểm, phép chiếu và bộ đệm với SketchUp. Chỉ PCB dùng ánh sáng vật liệu.
+function pcbShader(vertex){
+ const v=vertex.replace('out vec3 N,F,K;','out vec3 N,F,K;out vec3 world;').replace('F=t1;','world=w;F=t1;');
+ return [v,`#version 300 es
+precision highp float;
+precision highp sampler2DShadow;
+in vec3 N,F,K,world;
+flat in float S;
+uniform vec4 c1;
+uniform vec2 s1;
+uniform sampler2D i1;
+uniform sampler2DShadow shade;
+uniform int mode;
+uniform float finish,side,pixel,quick;
+uniform vec3 L,E;
+uniform mat4 light;
+out vec4 r;
+void main(){
+ vec4 k=c1;
+ if(s1.x>0.){
+   k=texture(i1,vec2(F.x,1.-F.y));
+   if(k.a<.46)discard;
+ }
+ if(mode==2){r=vec4(1.);return;}
+ if(mode==1){float z=gl_FragCoord.z;r=vec4(floor(z*255.)/255.,floor(fract(z*255.)*255.)/255.,fract(z*65025.),1.);return;}
+ vec3 n=N*inversesqrt(max(dot(N,N),1e-12));
+ if(dot(n,E)<0.)n=-n;
+ vec3 sun=normalize(vec3(-.43,.39,side));
+ float ndl=max(dot(n,sun),0.),nv=clamp(dot(n,E),0.,1.);
+ if(quick>0.){r=vec4(k.rgb*(.56+.29*ndl+.23*max(dot(n,L),0.)),1.);return;}
+ float ao=1.;
+ if(pixel>0.&&ndl>.03){
+   vec3 t=(light*vec4(world,1.)).xyz*.5+.5;
+   t.z-=pixel*(.54+1.5*(1.-ndl));
+   vec2 d=vec2(.63*pixel,.63*pixel);
+   ao=.25*(texture(shade,t+vec3(d,0.))+texture(shade,t-vec3(d,0.))+texture(shade,t+vec3(d.x,-d.y,0.))+texture(shade,t+vec3(-d.x,d.y,0.)));
+ }
+ bool metal=finish==1.||(finish==2.&&k.a<.91);
+ bool lens=finish==3.;
+ float fill=max(dot(n,L),0.);
+ float diffuse=.50+.25*fill+.37*ndl*ao+.045*n.z*side;
+ float fr=pow(1.-nv,3.);
+ vec3 h=normalize(E+L);
+ float gloss=max(dot(n,h),0.);
+ float spec=pow(gloss,metal?44.:lens?80.:28.)*(metal?.47:lens?.82:.105);
+ spec+=pow(max(dot(n,normalize(E+sun)),0.),metal?22.:66.)*ao*(metal?.36:.095);
+ vec3 refl=reflect(-E,n);
+ float strip=smoothstep(.78,.98,abs(dot(refl,normalize(vec3(.27,-.5,.82)))));
+ vec3 albedo=finish==2.?k.rgb:max(k.rgb,vec3(.088,.095,.11));
+ vec3 col=albedo*diffuse;
+ if(metal)col=col*(.79+.115*refl.z*side)+vec3(.82,.91,1.)*(.045+.23*strip);
+ if(finish==0.)col+=vec3(.022,.028,.037)*strip;
+ if(lens)col+=k.rgb*(.12+.28*fr)+vec3(.16*strip);
+ col+=vec3(.94,.97,1.)*(spec+fr*(metal?.22:lens?.3:finish==2.?.035:.072));
+ if(finish==4.)col=k.rgb*(.85+.18*ao);
+ vec3 hot=max(col-.81,vec3(0.));
+ r=vec4(min(col,vec3(.81))+.19*hot/(hot+.19),1.);
+}`]
+}
+function pcbGraphics(gl,face,R){
+ // Chỉ vẽ lại bóng đổ khi đổi mặt, thay lớp hoặc thêm linh kiện.
+ let dirty=true,side=1,light,ok=false;
+ const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),size=Math.min(max,R.light?512:R.small?1024:2048);
+ const depth=n=>{
+   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT16,n,n,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_SHORT,null);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+   for(const p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);
+   for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+   return t
+ };
+ const blank=depth(1),map=depth(size),fb=gl.createFramebuffer();
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,map,0);
+ gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+ ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ function shadow(faces,p){
+   const next=p<-.05?-1:p>.05?1:side;
+   if(!ok||!dirty&&side===next)return;
+   dirty=false;side=next;
+   const z=Math.max(1,Math.abs(R.lo[2]),Math.abs(R.hi[2]))+1,
+     x=1/(Math.max(R.hi[0],-R.lo[0])+.44*z+1),y=1/(Math.max(R.hi[1],-R.lo[1])+.40*z+1);
+   light=new Float32Array([x,0,0,0, 0,y,0,0, .43*x*side,-.39*y*side,-side/z,0, 0,0,0,1]);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.depthMask(true);gl.viewport(0,0,size,size);gl.clear(gl.DEPTH_BUFFER_BIT);
+   faces({m:light,T:[0,0,0],u:[0,0,side],v:[0,1,0],r:[1,0,0]},size,size,2);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+ }
+ function prepare(q,mode){
+   gl.uniform1f(face.quick,R.moving?1:0);gl.uniform1f(face.side,side);gl.uniform3f(face.E,...q.u);gl.uniform1i(face.shade,2);
+   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,mode===2||!ok?blank:map);
+   gl.uniform1f(face.pixel,ok?1/size:0);if(light)gl.uniformMatrix4fv(face.light,false,light)
+ }
+ return {shadow,prepare,refresh(){dirty=true}}
+}
+
+// Hình học chung cho thư viện vỏ linh kiện. mm, trục Z vuông góc với mặt bo.
+const pcbIdentity=[1,0,0,0,1,0,0,0,1,0,0,0];
+function pcbMultiply(a,b){
+ const m=[];
+ for(let j=0;j<12;j+=3)for(let i=0;i<3;i++)m.push(a[i]*b[j]+a[i+3]*b[j+1]+a[i+6]*b[j+2]+(j===9?a[i+9]:0));
+ return m
+}
+function pcbTransform(x,y,z,deg=0,side=1){
+ const c=Math.cos(deg*techRad),s=Math.sin(deg*techRad);
+ return [c,s,0,-s*side,c*side,0,0,0,side,x,y,z]
+}
+function pcbGeometry(){
+ const P=[],N=[],I=[];
+ const vertex=(a,n)=>{P.push(...a);const s=127/(Math.hypot(...n)||1);N.push(Math.round(n[0]*s),Math.round(n[1]*s),Math.round(n[2]*s),0)};
+ const face=(a,b,c,d,n,m)=>{
+   if(!n){
+     const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2];
+     n=[y*w-z*v,z*u-x*w,x*v-y*u]
+   }
+   const k=P.length/3;
+   vertex(a,n);vertex(b,m||n);vertex(c,m||n);I.push(k,k+1,k+2);
+   if(d){vertex(d,n);I.push(k,k+2,k+3)}
+ };
+ function finish(){return {P:new Float32Array(P),N:new Int8Array(N),I:new Uint32Array(I)}}
+ return {face,finish}
+}
+function pcbQuad(points,uv){
+ const g=pcbGeometry();g.face(...points);
+ const a=g.finish();if(uv)a.T=new Float32Array(uv.flatMap(([x,y])=>[x,y,1,x,y,1]));
+ return a
+}
+function pcbLathe(profile,steps,start=0,end=360){
+ const g=pcbGeometry(),count=Math.max(2,Math.ceil(steps*Math.abs(end-start)/360)),circle=[];
+ for(let i=0;i<=count;i++){
+   const t=(start+(end-start)*i/count)*techRad;circle.push([Math.cos(t),Math.sin(t)])
+ }
+ for(let j=1;j<profile.length;j++){
+   const [r,z]=profile[j-1],[s,w]=profile[j],dz=w-z,dr=r-s;
+   if(!dr&&!dz)continue;
+   for(let i=1;i<=count;i++){
+     const [x,y]=circle[i-1],[X,Y]=circle[i];
+     g.face([r*x,r*y,z],[r*X,r*Y,z],[s*X,s*Y,w],[s*x,s*y,w],[x*dz,y*dz,dr],[X*dz,Y*dz,dr])
+   }
+ }
+ return g.finish()
+}
+function pcbCube(bevel){
+ const g=pcbGeometry(),h=.5,e=h-bevel;
+ for(let i=0;i<3;i++){
+   const on=(x,y,z)=>i===0?[x,y,z]:i===1?[z,x,y]:[y,z,x];
+   for(const s of [-1,1]){
+     g.face(on(-e,-e,h*s),on(e,-e,h*s),on(e,e,h*s),on(-e,e,h*s));
+     if(!bevel)continue;
+     for(const t of [-1,1])g.face(on(h*s,e*t,-e),on(e*s,h*t,-e),on(e*s,h*t,e),on(h*s,e*t,e))
+   }
+ }
+ if(bevel)for(const i of [-1,1])for(const j of [-1,1])for(const k of [-1,1])g.face([i*h,j*e,k*e],[i*e,j*h,k*e],[i*e,j*e,k*h]);
+ return g.finish()
+}
+function pcbCap(P,g,lo,hi){
+ // Cắt tai để giữ đúng khối đùn lõm, bỏ đỉnh trùng hoặc thẳng hàng.
+ const pts=[];let area=0;
+ for(let i=0;i<P.length;i+=2){
+   const a=[P[i],P[i+1]],b=pts[pts.length-1];
+   if(!b||Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1])>1e-6)pts.push(a)
+ }
+ const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(let i=0,j=pts.length-1;i<pts.length;j=i++)area+=pts[j][0]*pts[i][1]-pts[j][1]*pts[i][0];
+ if(area<0)pts.reverse();
+ if(pts.length>2000||Math.abs(area)<1e-8)return false;
+ while(pts.length>=3){
+   let ok=false;
+   for(let i=0,n=pts.length;i<n;i++){
+     const a=pts[(i+n-1)%n],b=pts[i],c=pts[(i+1)%n],d=turn(a,b,c);
+     if(d< -1e-8)continue;
+     if(d>1e-8){
+       if(n>3&&pts.some(p=>p!==a&&p!==b&&p!==c&&turn(a,b,p)>-1e-8&&turn(b,c,p)>-1e-8&&turn(c,a,p)>-1e-8))continue;
+       g.face([...a,lo],[...c,lo],[...b,lo]);g.face([...a,hi],[...b,hi],[...c,hi])
+     }
+     pts.splice(i,1);ok=true;break
+   }
+   if(!ok)return false
+ }
+ return true
+}
+function pcbWalls(P,g,lo,hi){
+ for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){
+   const x=P[j],y=P[j+1],u=P[i],v=P[i+1];if(x===u&&y===v)continue;
+   g.face([x,y,lo],[u,v,lo],[u,v,hi],[x,y,hi])
+ }
+}
+function pcbExtrusion(P,lo,hi){
+ const g=pcbGeometry();if(!pcbCap(P,g,lo,hi))return;
+ pcbWalls(P,g,lo,hi);return g.finish()
+}
+function pcbComposer(p,settings,small){
+ const R={pcb:true,small,light:small&&pcbWeak(),moving:false,style:{front:[190,190,190],back:[150,150,150]},cam:{},lines:[],mats:[],blocks:[],draws:[],proj:[],
+   lo:[-p.w/2,-p.h/2,-p.thickness/2],hi:[p.w/2,p.h/2,p.thickness/2],count:{tri:0,inst:0}},pics=[],
+   materials=new Map(),shapes=new Map(),batches=new Map(),markings=new Map();
+ let bytes=0,instances=0,atlas=null,atlasId=-1;
+ const sides=R.light?16:small?24:44;
+ function material(c,f=0,image){
+   const key=c+':'+f;if(!image&&materials.has(key))return materials.get(key);
+   const i=R.mats.length;if(!image)materials.set(key,i);
+   R.mats.push({color:[c>>16&255,c>>8&255,c&255],alpha:1,finish:f,tex:image?{w:1,h:1}:null});if(image)pics[i]=image;return i
+ }
+ function shape(name,make){
+   if(name&&shapes.has(name))return shapes.get(name);
+   const g=make();if(!g||!g.I.length)return -1;
+   bytes+=g.I.byteLength+g.P.byteLength+g.N.byteLength+(g.T?.byteLength||0);
+   if(bytes>(small?30e6:90e6))throw Error('Bo mạch quá phức tạp để dựng 3D trên máy này.');
+   const n=R.blocks.length;R.blocks.push({groups:[g]});if(name)shapes.set(name,n);
+   return n
+ }
+ function draw(d,id,M,key='',show){
+   if(d<0||!M.every(Number.isFinite))return;
+   if(++instances>(small?95000:220000))throw Error('Bo mạch có quá nhiều chi tiết cho chế độ 3D.');
+   const fine=key==='bore'||String(key).startsWith('solder')||R.mats[id].finish===4||key==='trim';
+   const k=d+'/'+id+'/'+key;
+   if(!batches.has(k))batches.set(k,{d,g:0,m:[],front:id,back:id,show:fine?()=>!R.moving&&(!show||show()):show});
+   batches.get(k).m.push(...M)
+ }
+ function context(base,key,show){
+   const put=(shapeId,c,M,f=0)=>draw(shapeId,material(c,f),pcbMultiply(base,M),key,show);
+   function box(x,y,z,w,d,h,c,f=0,bevel=0){
+     if(!(w>0&&d>0&&h>0))return;
+     put(shape('b'+bevel,()=>pcbCube(bevel)),c,[w,0,0,0,d,0,0,0,h,x,y,z],f)
+   }
+   function lathe(x,y,z,r,h,c,profile,f=0,axis='z',start=0,end=360,n=sides){
+     if(!(r>0&&h>0))return;
+     const mesh=shape('l'+[profile,start,end,n].join(),()=>pcbLathe(profile,n,start,end));
+     const m=axis==='x'?[0,r,0,0,0,r,h,0,0]:axis==='y'?[r,0,0,0,0,-r,0,h,0]:[r,0,0,0,r,0,0,0,h];
+     put(mesh,c,[...m,x,y,z],f)
+   }
+   function cyl(x,y,z,r,h,c,f=0,axis='z',n=sides){
+     lathe(x,y,z,r,h,c,[[0,-.5],[1,-.5],[1,.5],[0,.5]],f,axis,0,360,n)
+   }
+   function wire(a,b,r,c=0xbcc3c8,f=1,n=small?8:12){
+     const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],h=Math.hypot(x,y,z);
+     if(!(h>.0001&&r>0))return;
+     const l=Math.hypot(x,y),u=l?-y/l:1,v=l?x/l:0;
+     put(shape('w'+n,()=>pcbLathe([[0,0],[1,0],[1,1],[0,1]],n)),c,
+       [u*r,v*r,0,-z*v*r/h,z*u*r/h,(x*v-y*u)*r/h,x,y,z,...a],f)
+   }
+   function label(text,x,y,z,w,h,front=false,dark=false){
+     text=String(text||'').trim().slice(0,24);if(!text||w<=0||h<=0)return;
+     const keyText=(dark?'b':'w')+text;
+     if(!atlas){
+       atlas=el('canvas');atlas.width=1024;atlas.height=1024;
+       atlasId=material(0xffffff,4,atlas)
+     }
+     if(!markings.has(keyText)){
+       if(markings.size>=64)return;
+       const i=markings.size,X=i%4*256,Y=(i>>2)*64;
+       const ctx=atlas.getContext('2d');ctx.fillStyle=dark?'#161c23':'#f1eee2';ctx.font='bold 48px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+       ctx.fillText(text,X+128,Y+33,238);
+       const tw=Math.min(242,ctx.measureText(text).width+6);
+       markings.set(keyText,{u:(X+128-tw/2)/1024,v:1-(Y+56)/1024,tw})
+     }
+     const {u,v,tw}=markings.get(keyText),U=u+tw/1024,V=v+48/1024;
+     const id=shape('text'+keyText,()=>pcbQuad([[-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0]],[[u,v],[U,v],[U,V],[u,V]]));
+     h=Math.min(h,w*48/tw);w=h*tw/48;
+     draw(id,atlasId,pcbMultiply(base,front?[w,0,0,0,0,h,0,-1,0,x,y,z]:[w,0,0,0,h,0,0,0,1,x,y,z]),key,show)
+   }
+   return {box,cyl,lathe,wire,label,put,base,sub:M=>context(pcbMultiply(base,M),key,show)}
+ }
+ function finish(){
+   for(const q of batches.values()){
+     q.m=new Float32Array(q.m);R.draws.push(q);
+     const g=R.blocks[q.d].groups[0],n=q.m.length/12;
+     R.count.tri+=g.I.length/3*n;R.count.inst+=n;
+     if(R.count.tri>(R.light?2600000:small?4000000:12000000)||R.draws.length>(small?3600:11000))throw pcbLimit('Mạch có quá nhiều mặt 3D.');
+     if(!g.bounds){
+       const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+       for(let i=0;i<g.P.length;i++){const v=g.P[i],k=i%3;if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
+       g.bounds={lo,hi}
+     }
+     for(let i=0;i<q.m.length;i+=12){
+       const [lo,hi]=pcbLimits(q.m.subarray(i,i+12),g.bounds.lo,g.bounds.hi);
+       for(let j=0;j<3;j++){R.lo[j]=Math.min(R.lo[j],lo[j]);R.hi[j]=Math.max(R.hi[j],hi[j])}
+     }
+     R.proj.push({pts:g.P,m:q.m,show:q.show})
+   }
+   batches.clear();R.count.bytes=bytes;R.count.batches=R.draws.length;
+   return R
+ }
+ return {context,draw,shape,material,R,pics,finish,small,p,settings,sides}
+}
+
+// Thư viện ngoại tuyến. Tạo vỏ theo dấu chân, không suy diễn kết nối hay thông số điện.
+// Mỗi nhánh được gọi khi có linh kiện khớp và không có mô hình gốc thay thế.
+function pcbExtra(C,D,T,pkg,val,pads,span,X,Y,W,H,height,smd,pinsUp){
+ const {box,cyl,wire,lathe,label}=D,light=C.R.light,metal=0xbcc4ca,alloy=0x848c95,
+  gold=0xe4b254,black=0x181c23,dark=0x343940,white=0xf0ede4,copper=0xb95019,voidC=0x0a0d14;
+ const pad2=pads.length===2&&span>.1;
+ const smt=(h=.24)=>{for(const {x,y,w,d,h:depth,hole} of pads)if(!hole)
+   box(x,y,h/2,clamp(w||.58,.12,4),clamp(depth||d||1,.14,6),h,metal,1,.05)};
+ const slot=(x,y,z,w,d)=>{T.box(x,y,z,w,d,.03,voidC);T.box(x,y+d*.31,z+.018,w*.83,d*.24,.025,alloy,1)};
+ // Jack DC. Vành rỗng và lõi tiếp xúc tròn, hướng cắm theo trục cục bộ.
+ if(/JACK[-_ ]?DC|DC[-_ ]?(JACK|BARREL|POWER)|BARREL[-_ ]?JACK|DC[-_]?(005|022)\b/.test(pkg)){
+   const w=clamp(W||9,8,16),d=clamp(H||14,10,22),h=clamp(height||11,9,15);
+   pinsUp(2);smt();
+   box(0,1.6,h*.5,w,d-3.2,h,black,0,.04);
+   box(0,-d/2+1.6,h*.21,w,3.2,h*.42,black,0,.035);
+   const r=Math.min(w*.47,h*.42);
+   lathe(0,-d/2+1.48,h*.55,r,3.4,black,[[.69,-.5],[.95,-.5],[1,-.43],[1,.5],[.67,.5],[.67,-.46],[.69,-.5]],0,'y');
+   cyl(0,-d/2+2.74,h*.55,r*.68,.08,voidC,0,'y');
+   cyl(0,-d/2+1.65,h*.55,r*.24,2.34,metal,1,'y');
+   T.lathe(0,-d/2-.23,h*.55,r*.84,.12,alloy,[[.85,0],[.94,0],[1,.5]],1,'y');
+   return 'Jack nguồn DC'
+ }
+ if(/USB[-_ ]?(TYPE[-_ ]?)?(C\b|A\b|B\b|MICRO|MINI)|(?:MICRO|MINI|TYPE)[-_ ]?USB/.test(pkg)){
+   const micro=/MICRO/.test(pkg),mini=/MINI/.test(pkg),uc=/TYPE[-_ ]?C|USB[-_ ]?C/.test(pkg),b=/USB[-_ ]?B/.test(pkg);
+   const w=clamp(W||(micro?7.6:mini?7.7:uc?9:b?12:14),5,22),d=clamp(H||(micro?5.6:uc?7.3:mini?9:14),4,25);
+   const h=clamp(height||(micro?2.55:uc?3.26:mini?4:b?11:6.9),2,15),z=.24,t=.27;
+   pinsUp(.85);smt(.28);
+   for(const i of [-1,1]){
+     box(0,0,z+h/2+i*(h-t)/2,w,d,t,metal,1,.035);
+     box(i*(w-t)/2,0,z+h/2,t,d,h,metal,1,.03);
+     slot(i*w*.21,-d*.14,z+h+.008,w*.15,d*.19);
+     T.box(i*w*.37,d*.3,z+h+.019,.18,d*.27,.046,alloy,1)
+   }
+   box(0,d*.26,z+h*.5,w-.4,d*.43,h-.3,black,0,.04);
+   const inner=uc?.5:.58,deck=h*(uc?.18:.27);
+   box(0,-d*.13,z+h*inner,w*.82,d*.61,deck,uc||micro?dark:white,0,.04);
+   const n=uc?12:micro||mini?5:4;
+   for(let i=0;i<n;i++){
+     const x=w*.68*((i+.5)/n-.5);
+     T.box(x,-d*.18,z+h*inner-deck/2,w*.36/n,d*.45,.065,gold,1,.05);
+     if(uc)T.box(x,-d*.18,z+h*inner+deck/2,w*.36/n,d*.45,.065,gold,1,.05)
+   }
+   return uc?'Cổng USB-C':micro?'Cổng Micro USB':mini?'Cổng Mini USB':'Cổng USB'
+ }
+ if(pad2&&/HC[-_ ]?49|CRYSTAL|XTAL|QUARTZ/.test(pkg)){
+   pinsUp(1.6);smt();
+   const w=clamp(W||Math.max(10.6,span+2),2,19),d=clamp(H||4.5,1.2,w),h=clamp(height||(/49[^\d]*U$/.test(pkg)?12:3.7),1,22);
+   if(smd){box(0,0,.39,w,d,.58,black,0,.09);box(0,0,.63+h/2,w*.94,d*.91,h,metal,1,.13)}
+   else{
+     const l=(w-d)/2;
+     for(const [z,r,H0,c] of [[.42,d*.5,.6,alloy],[.74,d*.46,h,metal],[.74+h,d*.43,.12,alloy]]){
+       box(0,0,z+H0/2,2*l,2*r,H0,c,1);
+       for(const side of [-1,1])cyl(l*side,0,z+H0/2,r,H0,c,1)
+     }
+   }
+   label(val,0,0,h+(smd?.65:.89),w*.72,d*.41,false,true);return 'Thạch anh'
+ }
+ if(pad2&&/FUSE|FUSIBLE|5X20|6X30/.test(pkg)){
+   if(smd){
+     smt();box(0,0,.59,span+.54,1.45,.98,0x305b48,0,.06);
+     for(const s of [-1,1])box(s*span/2,0,.58,.65,1.5,1.1,metal,1,.08);
+     label(val,0,0,1.1,span*.65,.72);return 'Cầu chì dán'
+   }
+   const r=clamp((H||5.2)*.48,1.2,3.6),z=r+1.25;
+   pinsUp(z);cyl(0,0,z,r*.93,span,0xadc6bc,3,'x');
+   for(const s of [-1,1]){
+     const x=s*span*.41;
+     cyl(x,0,z,r,span*.2,metal,1,'x');
+     box(x,0,.61,span*.18,r*1.95,1.12,dark,0,.045);
+     lathe(x,0,z,r*1.07,span*.12,alloy,[[1,-.5],[1,.5],[.92,.5],[.92,-.5],[1,-.5]],1,'x',154,386)
+   }
+   label(val,0,0,z+r*.94,span*.55,.95,false,true);return 'Cầu chì ống'
+ }
+ if(pad2&&/TOROID|INDUCTOR|CHOKE|COIL|^IND[-_0-9]/.test(pkg)){
+   pinsUp(2);smt();
+   const r=clamp((W||span*1.3)*.49,.65,21),h=clamp(height||r*1.16,.7,25);
+   if(/TOROID/.test(pkg)){
+     const profile=[[.45,-.3],[.55,-.5],[.89,-.5],[1,-.3],[1,.3],[.89,.5],[.55,.5],[.45,.3],[.45,-.3]];
+     lathe(0,0,h*.57,r,h,0x2c5645,profile);
+     const n=light?12:26;
+     for(let i=0;i<n;i++)T.lathe(0,0,h*.57,r,h,copper,profile.map(([a,b])=>[a+(a>.7?.022:-.022),b*1.06]),1,'z',i*360/n,i*360/n+208/n,48);
+     return 'Cuộn cảm xuyến'
+   }
+   if(smd)box(0,0,.44,r*2,H||r*2,.65,dark,0,.09);
+   cyl(0,0,.6+h*.46,r*.73,h*.86,copper,1);
+   for(const z of [.65,.53+h*.87])cyl(0,0,z,r,h*.19,dark);
+   for(let i=0;i<8;i++)T.cyl(0,0,.6+h*(i+1)*.093,r*.825,h*.083,0xd87532,1);
+   label(val,0,0,.57+h*.966,r*1.35,r*.5);return 'Cuộn cảm'
+ }
+ if(pad2&&/BUZZER|PIEZO|^BUZ[-_0-9]|^SOUNDER/.test(pkg)){
+   const r=clamp((W||span*1.7)*.5,2.5,18),h=clamp(height||r*1.39,3,20);
+   pinsUp(1);smt();
+   lathe(0,0,.3,r,h,black,[[0,0],[1,0],[1,.9],[.95,1],[.24,1],[.22,.95],[.22,.77],[0,.77]]);
+   cyl(0,0,h*.79,r*.21,.15,0x7f6c46,1);label(val,0,-r*.61,h+.33,r,.85);return 'Còi áp điện'
+ }
+ if(/JST|XH[-_ ]?2|PH[-_ ]?2|B\d+B[-_]/.test(pkg)&&pads.length>=2){
+   const w=clamp(W||X+4,3.6,90),d=clamp(H||Y+5,3,16),h=clamp(height||7,3,14);
+   pinsUp(1);smt();box(0,0,.81,w,d,1.46,white,0,.036);
+   for(const s of [-1,1]){
+     box(s*(w/2-.34),0,h/2,.68,d,h,white,0,.045);
+     box(s*w*.33,-d/2+.29,h*.58,w*.272,.58,h*.81,white,0,.025)
+   }
+   box(0,d/2-.37,h/2,w,.74,h,white,0,.03);box(0,d/2-.57,h*.84,w*.63,.93,.65,white,0,.06);
+   for(const q of pads)box(q.x,q.y,h*.54,.55,.55,h*.72,gold,1,.08);
+   return 'Đầu nối có khóa'
+ }
+ if(/FEMALE|SOCKET[-_ ]?(HDR|SIL|HEADER)|PIN[-_ ]?SOCKET/.test(pkg)&&pads.length>=2){
+   pinsUp(1);smt();const pitch=clamp((X||Y)/(pads.length-1),1.25,2.54),h=height||8.5;
+   for(const {x,y}of pads){
+     box(x,y,h/2+.12,pitch,pitch,h,black,0,.02);
+     box(x,y,h+.13,pitch*.62,pitch*.62,.05,voidC,0,.08);
+     T.box(x,y,h+.16,pitch*.38,pitch*.18,.024,alloy,1)
+   }
+   return 'Hàng ổ cắm'
+ }
+ if(/TO[-_ ]?(252|263)|D2?PAK/.test(pkg)&&smd){
+   smt();const w=clamp(W||X+2.1,4,14),d=clamp(H||Y+2,5,16);
+   box(0,d*.18,.42,w*.86,d*.62,.55,alloy,1,.05);
+   box(0,0,1.57,w*.94,d*.64,2.35,black,0,.09);
+   for(const q of pads)if(Math.abs(q.y)>d*.25)box(q.x,q.y*.79,.44,.89,Math.abs(q.y)*.62,.51,metal,1,.1);
+   label(val,0,0,2.77,w*.74,.9);return 'Linh kiện công suất dán'
+ }
+ if(/7SEG|7[-_ ]?SEGMENT|SEVEN[-_ ]?SEG/.test(pkg)){
+   const w=clamp(W||X+4,6,92),d=clamp(H||Y+4,8,46),h=height||8;
+   pinsUp(1);box(0,0,h/2+.23,w,d,h,white,0,.027);
+   box(0,0,h+.24,w*.985,d*.986,.08,0x242227,0,.025);
+   const n=clamp(Math.round(w/(d*.73)),1,6),unit=w/n;
+   for(let i=0;i<n;i++){
+     const x=(i-(n-1)/2)*unit,c=0x583639;
+     for(const y of [-.34,0,.34])box(x,y*d,h+.31,unit*.5,d*.057,.06,c,0,.2);
+     for(const s of [-1,1])for(const k of [-1,1])box(x+s*unit*.256,k*d*.17,h+.31,unit*.09,d*.274,.07,c,0,.22);
+     T.cyl(x+unit*.365,-d*.34,h+.31,unit*.045,.06,c)
+   }
+   return 'Hiển thị 7 đoạn'
+ }
+ return ''
+}
+
+// Thư viện hình học nội bộ. Tất cả vỏ dựng từ mẫu chân được gắn nhãn gần đúng.
+function pcbBands(text){
+ const m=String(text).trim().replace(',','.').match(/^(\d+(?:\.\d+)?)\s*([rRkKmMgGΩ]?)(\d*)/);
+ if(!m)return [];
+ const mult={R:1,'Ω':1,K:1e3,M:1e6,G:1e9,m:.001},k=m[2]==='m'?'m':m[2].toUpperCase();
+ const r=(Number(m[1])+Number('0.'+m[3]))*(mult[k]||1);
+ if(r===0)return [0x151516];
+ let e=Math.floor(Math.log10(r)+1e-8)-1,n=Math.round(r/10**e);
+ if(n>99){n=10;e++}
+ const colors=[0x17191e,0x65301b,0xc4211d,0xf38218,0xf1c72b,0x22894a,0x1453ba,0x7836a4,0x929496,0xfaf7eb];
+ if(e< -2||e>9||Math.abs(n*10**e-r)>r*.005)return [];
+ const bands=[colors[Math.floor(n/10)],colors[n%10],e===-1?0xc49445:e===-2?0xc3c7cb:colors[e]];
+ const tol=String(text).match(/(\d+)\s*%/);if(tol&&[1,2,5,10].includes(+tol[1]))bands.push(({1:colors[1],2:colors[2],5:0xd3a346,10:0xbfc0c3})[+tol[1]]);
+ return bands
+}
+function pcbPackage(C,a,key,show){
+ const {p,small,sides}=C,side=a.side,t=p.thickness,meta=a.meta||{},pkg=a.pkg.toUpperCase(),val=a.valueText||'',name=(pkg+' '+val).toUpperCase();
+ const pins=a.pads.filter(b=>Number.isFinite(b.x+b.y));if(!pins.length||a.onlyPad)return '';
+ const first=pins[0],last=pins[1]||first,span=Math.hypot(last.x-first.x,last.y-first.y);
+ const axial=pins.length===2&&span>.1,rot=axial?Math.atan2(last.y-first.y,last.x-first.x)/techRad:a.rot;
+ const b=pcbBox([pins.flatMap(q=>[q.x,q.y])]),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+ const base=pcbTransform(cx-p.cx,cy-p.cy,t*side/2,rot,side),D=C.context(base,key,show);
+ const {box,cyl,lathe,wire,label}=D,T=C.context(base,'trim',show);
+ const xy=(x,y)=>[(x-cx)*base[0]+(y-cy)*base[1],(x-cx)*base[3]+(y-cy)*base[4]];
+ const pads=pins.map(q=>{const [x,y]=xy(q.x,q.y);return {...q,x,y,r:q.hole?clamp(q.hole*.27,.12,.57):.17}});
+ const bounds=pcbBox([pads.flatMap(q=>[q.x,q.y])]),X=bounds[2]-bounds[0],Y=bounds[3]-bounds[1];
+ const art=a.art,aw=art?art[2]-art[0]:0,ah=art?art[3]-art[1]:0;
+ const W=Math.abs(base[0])>.71?aw:ah,H=Math.abs(base[0])>.71?ah:aw;
+ const tin=0xc0c7cc,nickel=0xa2acb4,brass=0xd7a854,black=0x272930,epoxy=0x1b1f26,ivory=0xefece1,blue=0x1265b4,red=0xb32120;
+ const height=aresMm(meta.MAXHEIGHT),color=meta.color!=null&&meta.color!==0x00ff00?meta.color:null;
+ const post=(q,z,r=q.r,c=tin)=>{if(q.hole)wire([q.x,q.y,-t-1],[q.x,q.y,z],r,c)};
+ const pinsUp=z=>pads.forEach(q=>post(q,z));
+ const axialLead=(z,end,r)=>{
+   for(const q of pads){
+     const s=q.x<0?-1:1,curve=Math.max(.08,Math.min(z*.65,Math.abs(q.x)-end,.75));
+     post(q,z-curve,r);
+     let pt=[q.x,0,z-curve];for(let i=1;i<=6;i++){
+       const u=i*Math.PI/12,next=[q.x-s*curve*(1-Math.cos(u)),0,z-curve+curve*Math.sin(u)];
+       wire(pt,next,r,tin);pt=next
+     }
+     wire(pt,[s*(end-.06),0,z],r,tin)
+   }
+ };
+ const led=/LED|^LD\d/.test(pkg)||/^LED[-_ ]/.test(val.toUpperCase()),smd=pads.every(q=>!q.hole);
+ const extra=pcbExtra(C,D,T,pkg,val,pads,span,X,Y,W,H,height,smd,pinsUp);
+ if(extra)return extra;
+ if(axial&&!smd&&/^(?:RES(?:ISTOR)?[-_ ]?\d*|AXIAL|R[-_]\d)/.test(pkg)){
+   const len=clamp(aresMm(meta.LENGTH)||span*.59,span*.28,span*.84),r=clamp(aresMm(meta.RADIUS?.split(',')[0])||len*.18,.63,3.5),z=r+.42;
+   axialLead(z,len/2,Math.min(pads[0].r,.25));
+   const prof=[[0,-.5],[.73,-.5],[.95,-.47],[1,-.4],[1,-.32],[.91,-.25],[.9,.25],[1,.32],[1,.42],[.93,.47],[.73,.5],[0,.5]];
+   lathe(0,0,z,r,len,0xdab987,prof,0,'x');
+   const bands=pcbBands(val);bands.forEach((c,i)=>{
+     const f=bands.length===1?0:[-.354,-.17,.015,.352][i],s=Math.abs(f)>.25?1.012:.917;
+     lathe(f*len,0,z,r*s,len*.075,c,[[1,-.5],[1,.5]],0,'x')
+   });
+   for(const s of [-1,1])T.cyl(s*len*.49,0,z,r*.49,len*.054,nickel,1,'x');
+   return 'Điện trở xuyên lỗ'
+ }
+ if(axial&&!smd&&(/DO[-_ ]?(?:7|15|2[07]|3[45]|4[01]|201)|DIODE|^D[-_]?4[01]/.test(pkg)||/^1N\d/i.test(val))){
+   const glass=/4148|DO[-_ ]?35/.test(name),len=Math.min(span*.74,glass?3.8:/201/.test(pkg)?9.5:5.2),r=glass?.92:clamp((H||2.6)*.475,.85,len*.28),z=r+.25;
+   axialLead(z,len/2,Math.min(pads[0].r,glass?.21:.35));
+   lathe(0,0,z,r,len,glass?0xb55c32:0x292a30,[[0,-.5],[.89,-.5],[1,-.465],[1,.465],[.89,.5],[0,.5]],glass?3:0,'x');
+   const k=a.cathode===1?1:a.cathode===0?-1:0;
+   if(k)lathe(k*len*.33,0,z,r*1.012,len*.132,glass?black:0xc2c1bb,[[1,-.5],[1,.5]],0,'x');
+   if(val)label(val,0,0,z+r+.016,len*.5,.55);
+   for(const s of [-1,1]){
+     T.cyl(s*len*.48,0,z,r*.57,len*.066,nickel,1,'x');
+     T.lathe(s*len*.45,0,z,r*1.003,len*.019,0x39393e,[[1,-.5],[1,.5]],0,'x')
+   }
+   return 'Diode dọc trục'
+ }
+ if(axial&&!smd&&/ELEC|CAPPRD|CAPACITOR_POL|ELECTROLYT|CP_RAD|RADIAL_EL|^EC[-_]/.test(pkg)){
+   const d=pkg.match(/D(\d+)H(\d+)/),r=clamp(d?+d[1]/200:Math.min(W||1e4,H||1e4)<100?Math.min(W,H)/2:span*.98,1.6,40);
+   const h=clamp(d?+d[2]/100:height||r*2.95,2,90),z=.44;
+   pinsUp(z+.25);
+   cyl(0,0,z*.6,r*.91,z*.9,black);
+   const sleeve=[[0,0],[.94,0],[.991,.02],[1,.032],[1,.082],[.95,.105],[.95,.133],[1,.158],[1,.972],[.987,.992],[.94,1],[.85,1],[.85,.976],[0,.976]];
+   lathe(0,0,z,r,h,color||0x192943,sleeve,0,'z',0,360,small?36:60);
+   lathe(0,0,z,r*1.005,h,0xc6cbc7,sleeve.slice(1,10),0,'z',-23,23,small?36:60);
+   for(let i=0;i<3;i++)lathe(0,0,z+h*(.31+.25*i),r*1.01,h*.032,0x222e42,[[1,-.5],[1,.5]],0,'z',-12,12);
+   cyl(0,0,z+h*.978,r*.852,.025,tin,1);
+   for(let i=0;i<3;i++){
+     const F=D.sub(pcbTransform(0,0,z+h*.978+.026,i*120+30));
+     F.box(r*.385,0,0,r*.778,.10,.017,0x707980,1);
+     F.box(r*.38,.071,0,r*.76,.036,.018,0xe5e7e7,1)
+   }
+   T.lathe(0,0,z+h*.979,r,.043,nickel,[[.795,0],[.805,.58],[.853,.58],[.86,0]],1);
+   T.lathe(0,0,z+.034,r,.21,0x5b656f,[[.89,-.5],[.95,0],[.94,.5]],1);
+   const words=val.slice(0,16).replace(/uF/gi,'µF').split('/').slice(0,2);
+   for(const angle of C.R.light?[0,180]:[0,180,270])for(let line=0;line<words.length;line++){
+     const text=words[line].trim(),size=Math.min(r*.29,r*1.42/(text.length||1),h*.16);
+     for(let i=0;i<text.length;i++){
+       const a=angle+(i-(text.length-1)/2)*size/r/techRad;
+       const F=D.sub(pcbTransform(0,0,0,a));
+       F.label(text[i],0,-r-.025,z+h*(.64-line*.15),size*.95,size*1.45,true)
+     }
+   }
+   return 'Tụ hóa xuyên lỗ'
+ }
+ if(led&&axial&&!smd){
+   const r=/3MM|D3/.test(pkg)?1.5:clamp(Math.min(W||5,H||5)*.43,1.45,4),z=.72,h=r*2.28;
+   pinsUp(z+1);
+   const c=/GREEN|XANH L/.test(name)?0x23bd57:/BLUE/.test(name)?0x1376ea:/YEL|VÀNG/.test(name)?0xffbb22:/WHI/.test(name)?ivory:0xdd211c;
+   const profile=[[0,0],[1.11,0],[1.11,.095],[1,.095],[1,1]];
+   for(let i=1;i<=10;i++){const u=i*Math.PI/20;profile.push([Math.cos(u),1+Math.sin(u)*r/h])}
+   lathe(0,0,z,r,h,c,profile,3);
+   T.lathe(0,0,z+h*.097,r,.105,c,[[1.09,-.5],[1.12,0],[1.03,.5]],3);
+   for(const q of pads)T.cyl(q.x,q.y,z*.72,q.r*1.37,z*.56,nickel,1);
+   return 'LED tròn'
+ }
+ if(/TO[-_ ]?(?:220|247|3P)|^P1$/.test(pkg)&&pads.length>=2){
+   const wide=/247|3P/.test(pkg),w=wide?15.8:10.15,h=wide?15.5:8.9,z=3.75,d=wide?4.8:4.15;
+   for(const q of pads){
+     const l=q.hole?-t-1:0;
+     box(q.x,q.y,(z+l)/2,.72,.42,z-l,tin,1,.045);box(q.x,q.y,z-.8,1.17,.51,2.4,nickel,1,.05)
+   }
+   box(0,.73,z+h/2,w,d,h,epoxy,0,.035);
+   box(0,.73-d/2-.045,z+h*.55,w*.84,.1,h*.72,black,0,.02);
+   const y=.73+d/2-.42,r=wide?1.9:1.8,j=z+h+2.9,k=j+3.17;
+   // Lỗ bắt vít xuyên qua lá kim loại.
+   const tab='tab'+w;
+   const model=C.shape(tab,()=>{
+     const g=pcbGeometry(),points=[];
+     for(let i=0;i<=48;i++){
+       const a=i*Math.PI/24,u=Math.cos(a),v=Math.sin(a),rad=Math.min((w/2)/Math.max(1e-6,Math.abs(u)),3.17/Math.max(1e-6,Math.abs(v)));
+       points.push([[u*r,v*r],[u*rad,v*rad]])
+     }
+     for(let i=1;i<points.length;i++){
+       const [a,b]=points[i-1],[c,d]=points[i],at=(q,l)=>[q[0],l*.58,q[1]];
+       for(const s of [-1,1])g.face(at(a,s),at(b,s),at(d,s),at(c,s));
+       for(const [u,v]of [[a,c],[b,d]])g.face(at(u,-1),at(u,1),at(v,1),at(v,-1))
+     }
+     return g.finish()
+   });
+   D.put(model,tin,pcbTransform(0,y,j),1);
+   box(0,y+.04,(z+k-6.34)/2,w,1.08,k-6.34-z,tin,1);
+   const front=.73-d/2;
+   for(const s of [-1,1]){
+     T.cyl(s*w*.34,front-.102,z+h*.29,.34,.048,0x3a4049,0,'y');
+     T.cyl(s*w*.34,front-.128,z+h*.29,.24,.03,0x191c22,0,'y');
+     T.box(s*w*.28,front+.12,z+h*.96,w*.32,.11,h*.046,0x353942,0,.035)
+   }
+   for(const q of pads)T.box(q.x,q.y-.257,z-.49,.84,.038,.61,0x9b9fa4,1,.09);
+   label(val,0,front-.117,z+h*.62,w*.79,1.32,true);
+   return 'Linh kiện công suất '+(/247/.test(pkg)?'TO-247':'TO-220')
+ }
+ if(/PRE-SQ|TRIM|POT|3296|3362/.test(pkg)){
+   const w=clamp(W||9.5,5,20),d=clamp(H||4.5,3.8,16),h=height||9.4;
+   pinsUp(1.4);
+   box(0,0,h/2+.46,w,d,h,blue,0,.047);
+   box(0,0,.55,w*.96,d*.93,.6,0x173b61);
+   const x=-w*.32,r=Math.min(1.28,d*.35);
+   cyl(x,0,h+.64,r*1.18,.44,0x105398);cyl(x,0,h+1.13,r,1.22,brass,1);
+   const F=D.sub(pcbTransform(x,0,h+1.75,-26));F.box(0,0,0,r*1.92,.36,.04,0x62411d);
+   T.lathe(x,0,h+1.72,r,.091,0xe4b653,[[.76,-.5],[.85,.5],[.93,.5],[1,-.5]],1);
+   T.box(0,-d*.5-.014,h*.29,w*.91,.028,.19,0x163b72);
+   for(const s of [-1,1]){
+     T.box(w*.465*s,0,h*.43,w*.085,d*1.024,h*.61,0x134a8d,0,.11);
+     T.cyl(w*.25*s,-d*.5-.023,h*.58,.39,.048,0x104588,0,'y')
+   }
+   label(val,w*.13,0,h+.475,w*.43,1.45);
+   return 'Biến trở tinh chỉnh'
+ }
+ if(/DJ6110|FASTON|SPADE/.test(pkg)&&axial){
+   const len=Math.max(6.3,X+1),z=11;
+   pinsUp(1);box(0,0,.42,len,1.1,.75,nickel,1,.08);
+   const upper=Math.min(len*.46,2.95),mid=z-upper-.2;
+   box(0,0,(mid-upper)/2,len,.74,mid-upper,tin,1,.021);
+   // Lỗ tròn xuyên lá cắm. Biên ngoài chữ nhật với hai cạnh vát ở đỉnh.
+   const lug=C.shape('spade'+len,()=>{
+     const g=pcbGeometry(),r=Math.min(1.13,len*.17);
+     const at=(i,inset,y)=>{
+       const a=i*Math.PI/16,x=Math.cos(a),t=Math.sin(a);
+       const radius=inset?r:Math.min(len*.5/Math.max(1e-6,Math.abs(x)),upper/Math.max(1e-6,Math.abs(t)));
+       return [radius*x,y*.37,radius*t]
+     };
+     for(let i=0;i<32;i++){
+       for(const side of [-1,1])g.face(at(i,true,side),at(i,false,side),at(i+1,false,side),at(i+1,true,side));
+       for(const edge of [true,false])g.face(at(i,edge,-1),at(i,edge,1),at(i+1,edge,1),at(i+1,edge,-1))
+     }
+     return g.finish()
+   });
+   D.put(lug,tin,pcbTransform(0,0,mid),1);
+   box(0,0,z-.143,len*.94,.59,.285,tin,1,.115);
+   for(const x of [-1,1])box(x*len*.28,0,3,.52,.96,4.2,nickel,1,.1);
+   return 'Đầu cắm dẹt'
+ }
+ if(/TBLOCK|TERMINAL|KF30|DG30|HB9500|SCREW/.test(pkg)){
+   const pitch=clamp(X/(pads.length-1)||5.08,2.5,11),d=clamp(H||8,5,16),h=clamp(height||10,5,20),body=color||0x178954;
+   pinsUp(1);
+   for(const q of pads){
+     const {x,y}=q,r=pitch*.34;
+     box(x,y,h/2+.3,pitch-.07,d,h,body,0,.033);
+     box(x,y-d/2-.02,h*.45,pitch*.76,.08,h*.49,0x113332);
+     box(x,y-d/2-.075,h*.46,pitch*.56,.12,h*.32,brass,1);
+     cyl(x,y-d/2-.16,h*.46,r*.67,.1,epoxy,0,'y');
+     cyl(x,y,h+.326,r*1.25,.085,0x113836);
+     cyl(x,y,h+.4,r,.19,tin,1);
+     const S=D.sub(pcbTransform(x,y,h+.504,28));S.box(0,0,0,r*1.75,.4,.045,0x32393e);
+     S.box(0,0,0,.32,r*1.54,.047,0x434646);
+     for(const s of [-1,1])T.box(x+s*pitch*.422,y,h*.75,pitch*.069,d*.97,h*.55,body,0,.064);
+     T.lathe(x,y,h+.435,r,.12,nickel,[[.88,-.5],[.92,.5],[1,.5],[1,-.5]],1)
+   }
+   return 'Cầu đấu vít'
+ }
+ if(/CONN[-_]?([SD]IL|HDR)|HDR|CON\d+_|HEADER|PINHEAD|^JP|^SIL/.test(pkg)){
+   pinsUp(.8);
+   for(const {x,y}of pads){
+     box(x,y,1.34,2.47,2.47,2.54,black,0,.116);
+     box(x,y,4.37,.62,.62,8.66,brass,1,.08);
+     box(x,y,8.78,.48,.48,.27,0xe3b75e,1,.15)
+   }
+   return 'Dãy chân cắm'
+ }
+ if(/BRIDGE|^KBP|^GBU/.test(pkg)&&pads.length===4){
+   const w=clamp(W||X+4,6,35),h=clamp(height||12,4,27),d=clamp(H||Y+4,3,24);
+   pinsUp(3);box(0,0,h/2+1.5,w,d,h,color||black,0,.048);
+   label(val,0,-d/2-.02,h*.67,w*.8,1.4,true);return 'Cầu chỉnh lưu'
+ }
+ if(/SW-DIP|DIPSW/.test(pkg)){
+   const along=X>=Y,nd=pads.length/2,span=along?X:Y,frame=D.sub(pcbTransform(0,0,0,along?0:90));pinsUp(1.3);
+   frame.box(0,0,2.45,span+3,Math.min(X,Y)+2,4.55,red,0,.04);
+   for(let i=0;i<nd;i++){
+     const x=nd>1?span*(i/(nd-1)-.5):0;
+     frame.box(x,0,4.76,1.74,4.5,.16,0x461c22);frame.box(x,-1,5.1,1.44,2.12,1.1,ivory,0,.1);
+     frame.label(i+1,x,3.2,4.77,1.3,1.18)
+   }
+   return 'Công tắc DIP'
+ }
+ if(/(?:DIP|DIL|QFP|SOIC|SOP|TSSOP|SSOP|QFN|SOT)/.test(pkg)&&pads.length>=3){
+   const dip=!smd,quad=/QF/.test(pkg),row=quad||X>Y||pads.filter(q=>Math.abs(q.y-pads[0].y)<.1).length>=3;
+   const w=Math.max(.85,X+(quad||!row?dip?-1.36:-1.7:dip?2.1:.73)),d=Math.max(.85,Y+(quad||row?dip?-1.36:-1.7:dip?2.1:.73)),h=dip?3.55:1.42,z=dip?.95:.13;
+   box(0,0,z+h/2,w,d,h,epoxy,0,.07);
+   T.box(0,0,z+h*.46,w*1.016,d*1.016,.085,0x36363d,0,.043);
+   if(dip){
+     const P=D.sub(pcbTransform(0,0,z+h+.012,w>=d?0:90));
+     P.cyl(-Math.max(w,d)*.414,0,0,Math.min(.73,Math.min(w,d)*.16),.045,0x44474c);
+     P.cyl(-Math.max(w,d)*.414,0,.024,Math.min(.57,Math.min(w,d)*.13),.03,0x17181d)
+   }
+   for(const q of pads){
+     const axis=quad?Math.abs(q.x)/w>Math.abs(q.y)/d:!row,F=D.sub(pcbTransform(q.x,q.y,0,axis?(q.x<0?-90:90):q.y<0?0:180)),l=Math.max(.3,axis?Math.abs(q.x)-w/2:Math.abs(q.y)-d/2);
+     const y=z+h*.49,bottom=dip?-t-.94:.1,s=dip?.54:.34;
+     F.box(0,0,(y+bottom)/2,s,.25,y-bottom,tin,1,.05);F.box(0,l/2,y,s*1.14,l+.25,.24,tin,1,.04);
+     if(!dip)F.box(0,-.14,.11,s,.69,.21,tin,1,.04)
+   }
+   const u=Math.sign(pads[0].x)*(w*.5-.65),v=Math.sign(pads[0].y)*(d*.5-.65);
+   cyl(u,v,z+h+.012,Math.min(.39,w*.095),.03,0x6b7077);
+   D.sub(pcbTransform(0,0,z+h+.04,w>=d?0:90)).label(val,0,0,0,Math.max(w,d)*.77,Math.min(1.45,Math.min(w,d)*.5));
+   return dip?'IC hai hàng chân':'IC dán'
+ }
+ if(smd&&axial){
+   const d=clamp(H||Math.max(1,pads[0].h||1),.32,Math.max(span*1.5,.5)),w=span+.26,h=clamp(d*.56,.29,3);
+   const c=led?0xebc458:/^C/i.test(a.ref)?0xba9465:black;
+   box(0,0,h/2+.06,w*.89,d,h,c,led?3:0,.09);
+   for(const s of [-1,1])box(s*w*.445,0,h/2+.06,w*.19,d*1.015,h+.05,tin,1,.06);
+   if(led){
+     T.box(0,0,h+.093,w*.54,d*.77,.11,0xefd899,3,.09);
+     T.box(0,0,h+.153,w*.22,d*.36,.025,0xffedbc,3,.1)
+   }else if(/^R/i.test(a.ref)&&span>1&&val)label(val,0,0,h+.074,span*.64,d*.49);
+   return 'Linh kiện dán hai cực'
+ }
+ if(axial&&(/CAP|CER|DISC/.test(pkg)||/^C/i.test(a.ref))){
+   const w=clamp(W||span+2,2,45),h=clamp(height||w*1.12,2,38),d=clamp(H||2,1.5,22);
+   pinsUp(2);
+   if(meta.TYPE==='AXIALCYLINDER'||/CAP(?:10|20)|DISC|CER/.test(pkg)){
+     lathe(0,0,h/2+1,w*.49,aresMm(meta.LENGTH)||d,color||0xe68a22,[[0,-.5],[.84,-.49],[.98,-.25],[1,0],[.98,.25],[.84,.49],[0,.5]],0,'y')
+   }else box(0,0,h/2+1,w,d,h,color||0x9e3625,0,.1);
+   return 'Tụ không phân cực'
+ }
+ if(/TO[-_ ]?92/.test(pkg)){
+   pinsUp(3);cyl(0,0,5,2.37,4.9,epoxy);box(0,-1.72,5,3.45,.7,4.92,black,0,.03);
+   label(val,0,-2.1,5,3.14,.74,true);return 'Transistor TO-92'
+ }
+ if(/BUTTON|TACT|SW[-_]?PUSH/.test(pkg)){
+   pinsUp(1.8);box(0,0,1.8,X+1.4,Y+1.4,3.3,epoxy,0,.06);box(0,0,3.54,X+1.4,Y+1.4,.35,tin,1,.04);
+   cyl(0,0,4.58,1.68,2.1,black);
+   for(const x of [-1,1])for(const y of [-1,1])T.cyl(x*X*.42,y*Y*.42,3.79,.38,.21,0x464a51,1);
+   T.cyl(0,0,5.66,1.48,.14,0x333438);return 'Nút nhấn'
+ }
+ if(/RELAY|RLY|SRD-/.test(pkg)){
+   const w=W||X+3,d=H||Y+3,h=height||15;
+   pinsUp(1.2);box(0,0,.75,w,d,.97,epoxy);box(0,0,h/2+1,w,d,h,blue,0,.055);label(val,0,0,h+1.03,w*.84,2);
+   return 'Rơ-le'
+ }
+ return ''
+}
+
+// Mặt mạch lấy trực tiếp từ nét, vùng đồng, chữ và vòng biên của bản vẽ 2D.
+const pcbColors=[
+ ['Xanh lá','#126346'],['Xanh dương','#154f9e'],['Đỏ','#9a2530'],['Đen','#24272f'],
+ ['Tím','#643f93'],['Trắng','#e0e3e3'],['Xanh ngọc','#127781']
+];
+function pcbOptions(s){
+ const p=s.pcb;
+ if(!p.options)p.options={color:pcbColors[0][1],parts:true,base:true,bare:false,
+  layers:new Map([...s.layers].map(([id,l])=>[id,typeof id==='number'?id<=34||id>=74:!['dim','values'].includes(id)]))};
+ return p.options
+}
+function pcbSurfaces(s,st,small){
+ const p=s.pcb,light=small&&pcbWeak(),k=Math.min((light?1536:small?2048:3584)/Math.max(p.w,p.h),Math.sqrt((light?1500000:small?2800000:7400000)/(p.w*p.h)),light?42:small?56:95),
+   W=Math.max(4,Math.ceil(k*p.w)),H=Math.max(4,Math.ceil(k*p.h)),dx=-k*p.box[0],dy=k*p.box[3];
+ const mask=new Path2D();
+ for(const path of p.rings){
+   mask.moveTo(path[0],path[1]);
+   for(let j=2;j<path.length;j+=2)mask.lineTo(path[j],path[j+1]);mask.closePath()
+ }
+ function image(side){
+   const cv=el('canvas');cv.width=W;cv.height=H;
+   const ctx=cv.getContext('2d'),front=side>0,base=parseInt(st.color.slice(1),16),light=base===0xe0e3e3,
+     shade=(v,b=0)=>techColor([16,8,0].reduce((n,i)=>n|(clamp(Math.round((base>>i&255)*v+b),0,255)<<i),0)),
+     board=st.bare?'#615035':shade(1),trace=st.bare?'#da8849':light?'#99aaa0':shade(1.30,21),
+     fill=st.bare?'#bd6d35':light?'#bec9c2':shade(1.13,9),silk=light?'#172733':'#fffbe7',
+     pad='rgba(225,205,143,.83)',via='rgba(196,162,96,.82)';
+   ctx.setTransform(k,0,0,-k,dx,dy);ctx.clip(mask,'evenodd');
+   if(st.base){ctx.fillStyle=board;ctx.fillRect(...p.box.slice(0,2),p.w,p.h)}
+   const copper=it=>it.t===1&&it.P.length>=6?fill:trace;
+   const on=id=>st.layers.get(id);
+   function ink(it){
+     const l=it.layer;if(!on(l)||l==='bore'||l===77||l==='edge'||l===75)return;
+     if(it.pad){
+       if(it.pad.side&&it.pad.side!==side)return;
+       return it.pad.via?via:pad
+     }
+     if(it.side&&it.side!==side)return;
+     if(typeof l==='number'){
+       if(l===1||l===32)return l===(front?1:32)?copper(it):null;
+       if(l>1&&l<32)return techColor(it.rgb);
+       if(l===33||l===34)return l===(front?33:34)?silk:null;
+       if(l>=35&&l<=38)return (l%2?1:-1)===side?techColor(it.rgb):null;
+       if(l===74||l===76)return l===76?via:pad;
+       return techColor(it.rgb)
+     }
+     if(l.startsWith('cu')||l.startsWith('zone')){
+       const n=+l.replace(/\D+/g,'');
+       if(n===0||n===15)return n===(front?0:15)?l.startsWith('cu')?trace:fill:null;
+       return techColor(it.rgb)
+     }
+     if(l==='dim')return front?'#ffbd58':null;
+     return l==='values'?(light?'#303b80':'#c5f5ff'):silk
+   }
+   if(!front&&st.readable)ink.mirror=it=>it.side===-1&&it.layer==='other';
+   techPaint(ctx,s,k,dx,dy,false,null,ink);
+   if(on(p.kind==='altium'?75:'edge')){
+     ctx.lineWidth=.085;ctx.strokeStyle=light?'#aaaaaa':'rgba(255,245,200,.4)';ctx.stroke(mask)
+   }
+   if(st.parts){
+     ctx.save();ctx.globalCompositeOperation='source-atop';
+     for(const a of p.parts){
+       if(a.side!==side||!a.art||a.onlyPad||!a.type)continue;
+       const [x,y,X,Y]=a.art,u=Math.max(.2,(X-x)*.68),v=Math.max(.2,(Y-y)*.68);
+       ctx.save();ctx.translate((x+X)/2,(y+Y)/2);ctx.scale(u,v);
+       const g=ctx.createRadialGradient(0,0,.25,0,0,1);
+       g.addColorStop(0,'rgba(1,5,9,.37)');g.addColorStop(.73,'rgba(0,5,8,.17)');g.addColorStop(1,'rgba(0,5,8,0)');
+       ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
+     }
+     ctx.restore()
+   }
+   if(on(p.kind==='altium'?77:'bore')){
+     ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';
+     ctx.beginPath();
+     for(const q of p.holes){ctx.moveTo(q.x+q.hole/2,q.y);ctx.arc(q.x,q.y,q.hole/2,0,2*Math.PI)}
+     ctx.fill()
+   }
+   return cv
+ }
+ return image
+}
+async function pcbBuild(s,settings,small=pcbSmall(),active=()=>true){
+ let tick=performance.now(),iter=0;
+ const pause=async()=>{
+   await nextFrame();
+   if(!active())throw Error('Đã đóng PCB.');
+   if(pcbBusy())throw pcbLimit('Thiết bị đang thiếu bộ nhớ.');
+   tick=performance.now()
+ };
+ const yieldNow=()=>++iter%16===0&&performance.now()-tick>(small?9:15);
+ const pending=!settings.parts;
+ const p=s.pcb,C=pcbComposer(p,settings,small),{shape,material,context,draw,R,pics}=C,z=p.thickness/2,
+  origin=pcbTransform(-p.cx,-p.cy,0),sides=R.light?10:small?14:24,
+  bore=p.kind==='altium'?77:'bore',edge=p.kind==='altium'?75:'edge',
+  on=l=>settings.layers.get(l),parts=()=>settings.parts,hole=()=>on(bore)&&settings.base;
+ const placed=new Map(),rows=[],real={native:0,embedded:0,proxy:0,library:0,omitted:0,pad:0};
+ for(const m of p.models.values())placed.set(m.id,{m,uses:[],loaded:false});
+ let top=0,bottom=0;
+ for(const a of p.parts){
+   if(yieldNow())await pause();
+   if(pending){rows.push({a,uses:[],pending:true});continue}
+   let approx=0,native=0,embedded=0,type='';
+   const uses=[];
+   if(a.onlyPad)real.pad++;
+   for(const b of a.bodies){
+     const lo=b.lo,hi=b.hi;
+     if(b.box){
+       R.lo[0]=Math.min(R.lo[0],b.box[0]-p.cx);R.hi[0]=Math.max(R.hi[0],b.box[2]-p.cx);
+       R.lo[1]=Math.min(R.lo[1],b.box[1]-p.cy);R.hi[1]=Math.max(R.hi[1],b.box[3]-p.cy)
+     }
+     if(hi>0){
+       if(a.side>0)top=Math.max(top,hi);else bottom=Math.max(bottom,hi)
+     }
+     const link=placed.get(b.id);
+     if(link){link.uses.push([a,b]);uses.push(link);embedded++;if(link.m.mesh&&!b.box)continue}
+     if(!b.box||!(hi>lo))continue;
+     const [x,y,X,Y]=b.box;
+     if(link){
+       link.hasProxy=(link.hasProxy||0)+1;
+       const Q=context(pcbIdentity,'tmp'+b.id,()=>settings.parts&&(!link.loaded||R.moving&&link.simplify));
+       Q.box((x+X)/2-p.cx,(y+Y)/2-p.cy,a.side*(z+(hi+lo)/2),X-x,Y-y,hi-lo,0x686e79,0,.028);
+       continue
+     }
+     const fl=a.side===1?lo+z:-hi-z,ce=a.side===1?hi+z:-lo-z;
+     const local=b.P.map((v,i)=>Math.round((v-(i%2?y:x))*1e5)/1e5);
+     const idx=shape('a'+[local,fl,ce].join(),()=>pcbExtrusion(local,fl,ce));
+     if(idx<0)continue;
+     draw(idx,material(b.color),pcbTransform(x-p.cx,y-p.cy,0),'solid',parts);
+     if(b.id)approx++;else native++
+   }
+   if(!embedded&&!native&&!approx&&!a.onlyPad)type=pcbPackage(C,a,'solid',parts);
+   a.type=type||((native||embedded||approx)?'Khối trong tệp':'');
+   rows.push({a,uses,type,native,approx,embedded});
+   if(native)real.native+=native;
+   if(type)real.library++;else if(!native&&!embedded&&!approx&&!a.onlyPad)real.omitted++;
+   if(approx)real.proxy+=approx
+ }
+ const W=p.w/2,H=p.h/2,texture=pcbSurfaces(s,settings,small),faces=[];
+ for(const side of [1,-1]){
+   if(performance.now()-tick>10)await pause();
+   const m=material(0xffffff,2,texture(side));faces.push(m);
+   const g=shape('face'+side,()=>pcbQuad([[-W,-H,side*z],[W,-H,side*z],[W,H,side*z],[-W,H,side*z]],[[0,0],[1,0],[1,1],[0,1]]));
+   draw(g,m,pcbIdentity)
+ }
+ // Cạnh bo, vách vùng khoét và thành lỗ xuyên bo.
+ const wall=pcbGeometry();for(const P of p.rings)pcbWalls(P,wall,-z,z);
+ draw(shape('core',wall.finish),material(0xb49c6b),origin,'base',()=>settings.base&&on(edge));
+ const blinds=context(origin,'bore',hole);
+ for(const q of p.holes){
+   if(yieldNow())await pause();
+   const {x,y,hole:d,via,layer}=q,r=d/2,h=Math.min(q.w||0,q.h||0)/2;
+   const plated=h>r+.02,n=via?(small?8:12):d>=1?sides*2:sides;
+   blinds.lathe(x,y,0,r,p.thickness,plated?0x94613b:0x9a804f,[[1,-.5],[1,.5]],plated?1:0,'z',0,360,n);
+   if(!plated||via&&small)continue;
+   const Q=context(origin,'solder'+layer,()=>on(layer)&&on(bore));
+   const ring=r+Math.min(h-r,(via?.16:.42)),inside=r/ring;
+   for(const side of [-1,1]){
+     const thickness=via?.023:.065;
+     Q.lathe(x,y,side*(z+thickness*.44),ring,thickness,via?0xbd9654:0xe0c481,
+       via?[[1,-.5],[1,.5],[inside,.5]]:[[inside,-.52],[1,-.52],[1,.21],[.961,.5],[inside,.5],[inside,-.52]],1,'z',0,360,n)
+   }
+ }
+ // Chừa sẵn khoảng cao của mô hình đang nạp.
+ C.finish();
+ R.hi[2]=Math.max(R.hi[2],top+z);R.lo[2]=Math.min(R.lo[2],-bottom-z);
+ const limit=Math.max(.5,p.w,p.h);
+ if(Math.max(...R.hi,...R.lo.map(x=>-x))>limit*20+500)throw Error('Có linh kiện ngoài phạm vi bo. Hãy kiểm tra bản vẽ 2D.');
+ function attach(S,m,defer=false){
+   const link=placed.get(m.id);
+   if(!link||link.loaded||!m.mesh||!link.uses.length)return;
+   const M=[];
+   for(const [a,b]of link.uses){
+     const mat=pcbPlace(p,a,b,m.mesh);if(!mat.every(Number.isFinite))continue;
+     const [lo,hi]=pcbLimits(mat,m.mesh.lo,m.mesh.hi);
+     if(Math.max(...hi,...lo.map(x=>-x))>limit*4+200)continue;
+     M.push(...mat)
+   }
+   if(M.length!==link.uses.length*12){m.error='Vị trí mô hình ngoài bo.';return}
+   const matrices=new Float32Array(M),count=m.mesh.tri*link.uses.length;
+   if(R.count.tri+count>(R.light?2600000:small?4000000:12000000))throw pcbLimit('Đã đạt giới hạn mặt 3D.');
+   link.simplify=link.hasProxy===link.uses.length&&count>(R.light?1500:small?4500:15000);
+   const visible=()=>parts()&&!(link.simplify&&R.moving);
+   for(const g of m.mesh.groups){
+     const [r,g0,b]=g.color,metal=Math.max(r,g0,b)-Math.min(r,g0,b)<49&&(r+g0+b)>410;
+     S.attach(g,matrices,visible,metal?1:0);R.proj.push({pts:g.P,m:matrices,show:parts})
+   }
+   link.loaded=true;real.embedded+=link.uses.length;R.count.tri+=count;S.pcb.refresh();if(!defer)S.paint()
+ }
+ function update(S){
+   for(let i=0;i<2;i++){const pic=texture(i?-1:1);S.surface(faces[i],pic);pic.width=0}
+   S.pcb.refresh();S.paint()
+ }
+ return {R,pics,rows,real,placed,attach,update,pending}
+}
+
+function pcbInspector(view){
+ const {B,s,S,settings}=view,p=s.pcb,dialog=el('dialog','ocrAsk pcbInspector'),q=el('input'),list=el('div','circuitHits'),done=btn('','Đóng',()=>dialog.close());
+ const issue=[...p.issues,...s.notes];
+ if(p.assumed)issue.unshift('Không có độ dày xác định. Dùng 1,6 mm để minh họa.');
+ if(B.rows.some(r=>r.a.meta?.step&&!r.uses.length))issue.unshift('Có tham chiếu STEP bên ngoài. ĐaFile chỉ dùng dữ liệu trong tệp và thư viện có sẵn.');
+ if(B.real.library||B.real.proxy)issue.unshift('Linh kiện gần đúng được đặt theo mẫu chân. Vỏ, ký hiệu trên thân, màu và chiều cao có thể khác thực tế.');
+ const title=el('h3','','Nguồn mô hình PCB'),hint=el('p','',issue.join(' '));
+ q.type='search';q.placeholder='Tìm theo tên, vỏ hoặc nguồn 3D…';q.setAttribute('aria-label','Tìm linh kiện 3D');
+ const rows=B.rows.slice().sort((a,b)=>a.a.ref.localeCompare(b.a.ref,'vi',{numeric:true}));
+ function paint(){
+   list.replaceChildren();const text=q.value.trim().toLowerCase();
+   for(const r of rows){
+     const {a,uses,native,type,approx}=r;
+     const src=r.pending?'Chưa nạp · đang ẩn':uses.length?uses.every(k=>k.loaded)?'STEP nhúng':uses.some(k=>k.m.error)?'Khung gần đúng · lỗi STEP':'Khung gần đúng · đang nạp STEP':
+        native?'Khối 3D gốc':type?type+' · gần đúng':approx?'Khối bao gần đúng':a.onlyPad?'Chỉ có chân hoặc lỗ':'Chưa có mô hình';
+     const sub=[a.pkg,a.side>0?'Trên':'Dưới',src].filter(Boolean).join(' · ');
+     if(text&&!(a.ref+' '+a.valueText+' '+sub).toLowerCase().includes(text))continue;
+     const row=btn('','',()=>{
+       if(!settings.parts)view.components.click();
+       if(r.pending){dialog.close();return}
+       const P=a.art||pcbBox([a.pads.flatMap(q=>[q.x,q.y])])||[a.x,a.y,a.x,a.y];
+       const x=(P[0]+P[2])/2-p.cx,y=(P[1]+P[3])/2-p.cy;
+       if(Number.isFinite(x+y)){
+         const z=Math.max(0,...a.bodies.map(b=>b.hi||0)),w=Math.max(14,P[2]-P[0],P[3]-P[1],z*1.2);
+         S.go({t:[x,y,a.side*(p.thickness/2+z*.35)],p:a.side*1.15,y:-Math.PI/2,r:w*2.9*Math.max(1,S.H/S.W)});
+         view.mark('')
+       }
+       dialog.close()
+     },a.ref+' · '+sub);
+     row.append(el('b','',a.ref||'—'),el('span','',sub));list.append(row)
+   }
+   if(!list.childElementCount)list.append(el('p','','Không tìm thấy linh kiện.'))
+ }
+ q.oninput=paint;dialog.append(title,hint,q,list,done);view.inspector=dialog;dialog.onclose=()=>{dialog.remove();view.inspector=null};document.body.append(dialog);paint();dialog.showModal()
+}
+function pcbLayerList(s,st,request,close){
+ const box=el('div','circuitLayers pcbLayers'),list=el('div','circuitList'),head=el('div','circuitHead');
+ const rows=[];
+ function toggle(name,checked,fn,color,count,layer){
+   const row=el('label'),check=el('input');check.type='checkbox';check.checked=!!checked;
+   check.onchange=()=>{fn(check.checked);request()};row.append(check);
+   if(color){const i=el('i');i.style.backgroundColor=techColor(color);row.append(i)}
+   row.append(el('span','',name));if(count!=null)row.append(el('small','',count));
+   list.append(row);
+   if(layer!=null){check.dataset.layer=layer;rows.push([check,layer])}
+ }
+ function all(on){for(const [c,k] of rows){c.checked=on;st.layers.set(k,on)}request()}
+ head.append(btn('','Bật hết',()=>all(true)),btn('','Tắt hết',()=>all(false)),btn('','Đóng',close));
+ toggle('Nền bo',st.base,v=>st.base=v);toggle('Lộ đường đồng',st.bare,v=>st.bare=v);
+ if(s.items.some(it=>it.side===-1&&it.layer==='other'&&it.t===2))toggle('Lật chữ để đọc mặt dưới',st.readable,v=>st.readable=v);
+ for(const [k,l]of s.layers)toggle(l.name,st.layers.get(k),v=>st.layers.set(k,v),l.c,l.count,k);
+ box.append(head,list);box.hidden=true;
+ return box
+}
+function pcbViewer(d,pane,getSheet,resize){
+ const original={tools:d.tools,close:d.close,print:d.techPrint};
+ let current=null,busy=false,closed=false;
+ const start=btn('cube','PCB 3D',enter,'Xem mạch in 3D');start.classList.add('pcbStart');
+ d.tools.unshift(start);
+ const showBar=()=>{if(docNow===d){$('docBar').replaceChildren(...d.tools);$('docBar').scrollLeft=0}};
+ function stop(hidden=false){
+   const v=current;if(!v)return;
+   current=null;v.inspector?.close();v.job?.stop();v.job=null;v.watch?.disconnect();v.cleanup?.();clearTimeout(v.showStep);cancelAnimationFrame(v.raf);v.S?.close();v.cv.width=0;
+   if(v.B){v.B.R.proj.length=0;v.B.pics.forEach(pic=>{if(pic)pic.width=0})}
+   if(closed||pcbSmall()||pcbBusy())for(const m of v.s.pcb.models.values())m.mesh=null;
+   delete d.skp;delete d.pcb3;d.techPrint=original.print;d.tools=original.tools;
+   if(!closed){pane.replaceChildren(...v.nodes);showBar();if(hidden!==true)resize()}
+ }
+ d.stopPCB=()=>{if(!current)return false;stop();return true};
+ d.close=()=>{closed=true;stop();original.close();delete d.stopPCB};
+ d.onhide=()=>{
+   if(pcbSmall()||pcbBusy()||busy){stop(true);d.drop2D?.();return}
+   if(current){current.job?.stop();current.job=null;clearTimeout(current.showStep);current.showStep=0;current.layout?.(false)}};
+ d.onshow=()=>{if(!current){if(!pane.querySelector('canvas')?.width)resize();return}current?.layout?.(true);current?.run?.()};
+ async function enter(saved){
+   if(current||busy||closed)return;
+   busy=start.disabled=true;
+   const s=getSheet(),p=s.pcb,settings=pcbOptions(s);
+   const box=el('div','skpBox pcbScene'),cv=el('canvas'),foot=el('div','pcbFoot'),hint=el('div','cadPos pcbHint'),
+    source=btn('','Đang dựng mạch in…',()=>pcbInspector(v),'Xem thông tin và tìm linh kiện 3D');
+   const nodes=Array.from(pane.childNodes),v=current={cv,nodes,s,settings,raf:0};
+   function failed(e){
+     if(current!==v)return;
+     console.warn(e.log||e.message);
+     stop();toast(e.message||'Chưa dựng được PCB 3D. Đã trở về 2D.')
+   }
+   try{
+     if(pcbDevice.room){
+       const room=await pcbDevice.room();if(current!==v)return;
+       if(room<128)throw pcbLimit('Máy không còn đủ RAM để mở PCB 3D.')
+     }
+     pcbPreflight(s,pcbSmall());
+     d.drop2D?.();
+     cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','PCB 3D '+d.file.name);
+     box.append(cv);foot.append(source);source.disabled=true;pane.replaceChildren(box,foot);
+     hint.textContent=(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)?'Một ngón xoay · Hai ngón kéo và thu phóng':'Kéo để xoay · Chuột phải để di chuyển · Lăn để thu phóng';
+     await nextFrame();if(v!==current)return;
+     const B=v.B=await pcbBuild(s,settings,pcbSmall(),()=>current===v),{R,pics}=B;
+     if(current!==v){pics.forEach(c=>{if(c)c.width=0});return}
+     R.fail=failed;
+     await nextFrame();if(current!==v)return;
+     const S=v.S=skpScene(cv,R,pics),{cam}=S;
+     S.checkGPU();
+     S.edges.on=false;cam.persp=false;cam.fov=31*techRad;
+     const view=el('div','pcbAngles'),views={iso:[-1.25,.83],top:[-Math.PI/2,Math.PI/2],bottom:[Math.PI/2,-Math.PI/2],side:[0,0]},
+       mark=v.mark=seg(view,[['iso','Nghiêng'],['top','Trên'],['bottom','Dưới'],['side','Bên']],id=>{S.go(fit(...views[id]));hint.hidden=true});
+     let region=null;
+     const fit=(y,pitch)=>S.fitted(y,pitch,S.H<500&&S.W<650?.82:.91,region||R);
+     if(p.boards.length>1){
+       const select=el('select','pcbBoard');select.setAttribute('aria-label','Vừa từng bo');
+       select.append(el('option','','Tất cả'));
+       for(let i=0;i<p.boards.length;i++)select.append(el('option','','Bo '+(i+1)));
+       select.onchange=()=>{
+         const b=p.boards[select.selectedIndex-1];
+         region=b?{lo:[b[0]-p.cx,b[1]-p.cy,R.lo[2]],hi:[b[2]-p.cx,b[3]-p.cy,R.hi[2]]}:null;
+         views.iso[0]=S.W<S.H&&p.w>p.h*1.8&&!region?-.21:-1.25;
+         S.go(fit(...views.iso));mark('iso');hint.hidden=true
+       };
+       box.append(select)
+     }
+     const redraw=()=>{if(!v.raf)v.raf=requestAnimationFrame(()=>{v.raf=0;if(v===current){try{B.update(S);S.checkGPU();status()}catch(e){failed(e)}}})};
+     const layer=btn('','Lớp',()=>{layers.hidden=!layers.hidden;layer.setAttribute('aria-expanded',String(!layers.hidden))},'Ẩn hiện từng lớp mạch in'),
+       layers=pcbLayerList(s,settings,redraw,()=>layer.click()),back=btn('','2D',stop,'Trở về bản vẽ 2D'),
+       components=v.components=btn('','Linh kiện',()=>{settings.parts=!settings.parts;if(B.pending&&settings.parts){const state={camera:{...cam,t:cam.t.slice()},full:v.full};stop(true);return enter(state)}pressed();redraw();if(settings.parts)run();else{v.job?.stop();v.job=null}},'Hiện hoặc ẩn linh kiện 3D'),
+       colors=el('select','pcbColor'),lens=btn('persp','Phối cảnh',()=>{cam.persp=!cam.persp;pressed();S.paint()},'Đổi giữa phối cảnh và chiếu song song');
+     function pressed(){lens.setAttribute('aria-pressed',String(cam.persp));components.setAttribute('aria-pressed',String(settings.parts))}
+     pressed();mark('iso');layer.setAttribute('aria-expanded','false');
+     back.classList.add('pcbBack');components.classList.add('pcbSwitch');lens.classList.add('mini');
+     for(const [name,value]of pcbColors){const opt=el('option','',name);opt.value=value;colors.append(opt)}
+     colors.value=settings.color;colors.title='Màu bo';colors.setAttribute('aria-label','Màu bo');
+     const dot=el('i'),palette=el('label','pcbPalette');palette.append(dot,colors);dot.style.backgroundColor=settings.color;
+     colors.onchange=()=>{dot.style.backgroundColor=settings.color=colors.value;redraw()};
+     box.append(view,hint,layers);skpControls(S,cv,hint,()=>mark(''));
+     cv.addEventListener('pointerdown',()=>{if(!layers.hidden)layer.click()});
+     cv.addEventListener('webglcontextlost',e=>{if(current===v){e.preventDefault();stop();toast('Mất bộ nhớ đồ họa. Đã trở về 2D.')}});
+     const zoom=k=>()=>{S.stop();S.zoom(k,cam.t)};
+     const save=btn('image','Lưu góc nhìn',()=>skpSave(d),'Lưu ảnh hoặc PDF góc đang nhìn');
+     const full=btn('','',()=>{v.full=!v.full;layout(true)},'Mở rộng khung xem');
+     full.classList.add('pcbFull');full.append(icon('area'));
+     const zooms=el('span','pcbZooms');
+     zooms.append(btn('minus','',zoom(1.25),'Thu nhỏ'),btn('add','',zoom(.8),'Phóng to'),btn('fit','',()=>S.go(fit(cam.y,cam.p)),'Vừa khung'));
+     d.tools=[back,components,layer,palette,zooms,lens,full,el('span','grow'),save];
+     d.pcb3=v;d.skp={S,R,shot:options=>skpShot(S,options)};
+     mechanicalTools(d);printTool(d);showBar();
+     const work=$('docWork');
+     function layout(on){
+       if(docNow!==d)return;
+       work.classList.toggle('pcbWorking',on);
+       work.classList.toggle('pcbWide',!!(on&&v.full));
+       if(on&&!v.full){
+         const top=work.getBoundingClientRect().top+scrollY;
+         work.style.setProperty('--pcbHeight',Math.max(350,innerHeight-top-9)+'px')
+       }else work.style.removeProperty('--pcbHeight');
+       full.setAttribute('aria-pressed',String(!!v.full));
+       full.title=v.full?'Thu khung xem':'Mở rộng khung xem';full.setAttribute('aria-label',full.title)
+     }
+     v.layout=layout;
+     const change=()=>layout(true),esc=e=>{if(e.key==='Escape'&&v.full&&docNow===d&&!document.querySelector('dialog[open]'))full.click()};
+     window.addEventListener('resize',change);window.addEventListener('keydown',esc);
+     v.cleanup=()=>{window.removeEventListener('resize',change);window.removeEventListener('keydown',esc);layout(false)};
+     layout(true);
+     const size=()=>{
+       const {width:w,height:h}=box.getBoundingClientRect();if(w<2||h<2)return;
+       const first=S.W<2,old=first?null:fit(cam.y,cam.p),auto=first||Math.abs(cam.r/old.r-1)<.015;
+       S.size(w,h);
+       views.iso[0]=w<h&&p.w>p.h*1.8&&!region?-.21:-1.25;
+       if(auto)S.go(fit(...first||view.firstChild.getAttribute('aria-pressed')==='true'?views.iso:[cam.y,cam.p]),false);else S.paint()
+     };
+     v.watch=new ResizeObserver(size);v.full=!!saved?.full;layout(true);v.watch.observe(box);size();
+     if(saved?.camera){Object.assign(cam,saved.camera);pressed();mark('');S.paint()}
+     const num=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:2}),n=B.placed.size;
+     const dim=el('span','',num(p.w)+' × '+num(p.h)+' mm · '+(p.assumed?'dày ≈ ':'dày ')+num(p.thickness)+' mm');
+     const details=()=>B.rows.reduce((o,r)=>{
+       if(r.uses.length&&r.uses.every(g=>g.loaded))o.step++;
+       else if(r.uses.length||r.type||r.approx)o.approx++;
+       else if(r.native)o.native++;
+       return o
+     },{step:0,native:0,approx:0});
+     function status(){
+       const {step,native,approx}=details(),bad=B.real.omitted,info=[];
+       if(step)info.push(step+' STEP');if(native)info.push(native+' dùng khối gốc');
+       if(approx)info.push(approx+' gần đúng');if(bad)info.push(bad+' thiếu mẫu');
+       const loading=B.pending?0:[...B.placed.values()].filter(k=>!k.loaded&&!k.m.error).length;
+       const errors=B.pending?0:[...B.placed.values()].filter(k=>!k.loaded&&k.m.error).length;
+       if(errors)info.push(errors+' mẫu STEP chưa đọc được');
+       if(loading)info.unshift(settings.parts?'Nạp STEP '+(n-loading-errors)+'/'+n:'Đã tạm dừng STEP');
+       if(!settings.parts)info.unshift('Đã ẩn linh kiện');
+       if(R.light)info.push('Chế độ nhẹ');
+       source.textContent=(info.join(' · ')||'Chỉ có bo và chân hàn')+'  ›';
+       source.classList.toggle('pending',!!loading&&settings.parts)
+     }
+     R.onLight=status;source.disabled=false;source.classList.add('pcbSource');foot.prepend(dim);
+     for(const {m}of B.placed.values())if(m.mesh&&settings.parts)B.attach(S,m);
+     status();
+     // Gộp lần vẽ lại bóng đổ khi nhiều vỏ được giải mã liền nhau.
+     // Khi kéo, tạm ẩn chi tiết nhỏ. Dừng tay trả lại mô hình đầy đủ.
+     function showStep(){
+       clearTimeout(v.showStep);v.showStep=0;
+       if(current===v&&docNow===d){try{S.checkGPU();S.paint();status()}catch(e){failed(e)}}
+     }
+     async function run(){
+       if(current!==v||B.pending||!settings.parts||v.job||docNow!==d||tab!=='doc'||document.hidden)return;
+       try{for(const {m}of B.placed.values())if(m.mesh)B.attach(S,m,true)}catch(e){failed(e);return}
+       const job=v.job=pcbStepQueue(p,m=>{
+         if(v!==current||job!==v.job)return;
+         B.attach(S,m,true);
+         if(!v.showStep)v.showStep=setTimeout(showStep,R.small?580:150)
+       },R.small,m=>B.placed.get(m.id)?.uses.length);
+       try{await job.run()}catch(e){failed(e)}
+       finally{if(v.job===job){v.job=null;showStep()}}
+     }
+     const visibility=()=>{
+       if(document.hidden){v.job?.stop();v.job=null;S.stop()}
+       else if(current===v&&docNow===d){S.paint();run()}
+     };
+     document.addEventListener('visibilitychange',visibility);
+     const clear=v.cleanup;v.cleanup=()=>{document.removeEventListener('visibilitychange',visibility);clear()};
+     v.run=run;v.stop=stop;v.details=details;
+     run()
+   }catch(e){failed(e)}
+   finally{busy=start.disabled=false}
+ }
 }
 
 
@@ -10621,7 +12377,7 @@ function meshEdges(P,I,budget){
  }
  return {L:new Float32Array(L),S:new Float32Array(S)}
 }
-function mechPack(meshes,small){
+function mechPack(meshes,small,pcb=false){
  const blocks=[],draws=[],lines=[],materials=new Map(),mats=[],front=[203,212,226],back=[189,198,212],
    lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity);
  let tri=0,edges=0,inst=0,budget=small?200000:640000,partialEdges=false;
@@ -10658,7 +12414,7 @@ function mechPack(meshes,small){
        groups.push({P:pts,N:norm,I:ix})
      }
    }
-   const E=meshEdges(P,I,budget);if(E){
+   const E=!pcb&&meshEdges(P,I,budget);if(E){
      const size=E.L.length/8+E.S.length/16;edges+=size*matrices.length;budget-=size;lines.push({d,m})
    }else partialEdges=true;
    blocks.push({groups,L:E?.L,S:E?.S});tri+=I.length*matrices.length/3;inst+=matrices.length;
@@ -10669,9 +12425,26 @@ function mechPack(meshes,small){
  for(const m of new Set(draws.map(q=>q.m)))for(let i=0;i<m.length;i+=12)for(let j=0;j<3;j++)m[i+j+9]-=mid[j];
  return {blocks,draws,lines,lo:lo.map((v,i)=>v-mid[i]),hi:hi.map((v,i)=>v-mid[i]),mid,style:{front,back},mats,cam:{},count:{tri,edges,inst,blocks:blocks.length},partialEdges,mm:true};
 }
-async function occtRead(bytes,wasmBinary,small,legacy){
- const api=await occtimportjs({wasmBinary,print:()=>{},printErr:()=>{}});
+// Đọc theo luồng có giới hạn, ngắt ngay khi người dùng đóng mạch.
+async function pcbInflate(input,limit){
+ const reader=new Blob([input]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+ let n=0,buf=new Uint8Array(Math.min(limit,Math.max(input.length*6,16384)));
+ for(;;){
+   const {done,value}=await reader.read();if(done)break;
+   if(n+value.length>limit){await reader.cancel();throw Error('PCB_LIMIT')}
+   if(n+value.length>buf.length){
+     const next=new Uint8Array(Math.min(limit,Math.max(n+value.length,buf.length*2)));next.set(buf);buf=next
+   }
+   buf.set(value,n);n+=value.length
+ }
+ return buf.subarray(0,n)
+}
+let pcbEngine,pcbWasm;
+async function occtRead(bytes,wasmBinary,small,legacy,pcb){
+ const api=pcbEngine||await occtimportjs({wasmBinary,print:()=>{},printErr:()=>{}});
+ if(pcb)pcbEngine=api;
  const options={linearUnit:'millimeter',linearDeflectionType:'bounding_box_ratio',linearDeflection:bytes.length>1e7?.002:.00065,angularDeflection:bytes.length>1e7?.42:.26};
+ if(pcb){options.linearDeflection=small?.003:.0015;options.angularDeflection=small?.55:.34}
  const data=api.ReadStepFile(bytes,legacy?null:options);
  if(!data?.success||!data.meshes?.length)throw Error('Tệp STEP không có mặt 3D được hỗ trợ.');
  const out=[];let total=0;
@@ -10686,7 +12459,12 @@ async function occtRead(bytes,wasmBinary,small,legacy){
        for(const n of [a,b,c]){N[n]+=v*z-w*y;N[n+1]+=w*x-u*z;N[n+2]+=u*y-v*x}
      }
    }
-   const rgb=c=>c?.length>=3?c.slice(0,3).map(v=>Math.round(Math.max(0,Math.min(1,v))*255)):[202,211,223];
+   // OCCT cung cấp RGB tuyến tính. Bộ tô PCB nhận màu sRGB, giống COLOUR_RGB trong STEP.
+   const rgb=c=>c?.length>=3?c.slice(0,3).map(v=>{
+     v=Math.max(0,Math.min(1,v));
+     if(pcb)v=v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;
+     return Math.round(v*255)
+   }):[202,211,223];
    const colors=new Map(),base=rgb(part.color),lookup=new Map([[base.join(),base]]);
    if(part.brep_faces?.some(f=>f.color)){
      const labels=new Array(I.length/3).fill(base);
@@ -10698,20 +12476,123 @@ async function occtRead(bytes,wasmBinary,small,legacy){
    }else colors.set(base,I);
    out.push({P,N,I,matrices:[ident],colors})
  }
- return mechPack(out,small)
+ return mechPack(out,small,pcb)
+}
+// Ghép các mặt cùng màu của một linh kiện trước khi chuyển bộ đệm về WebGL.
+function pcbMerge(r){
+ const sets=new Map();
+ for(const q of r.draws){
+   if(!sets.has(q.front))sets.set(q.front,[]);
+   sets.get(q.front).push(r.blocks[q.d].groups[q.g])
+ }
+ r.blocks=[];r.draws=[];
+ for(const [id,A]of sets){
+   let g=A[0];
+   if(A.length>1){
+     const n=A.reduce((n,t)=>n+t.P.length,0),ni=A.reduce((n,t)=>n+t.I.length,0);
+     const P=new Float32Array(n),N=new Int8Array(n/3*4),I=new Uint32Array(ni);
+     let at=0,j=0;
+     for(const a of A){
+       P.set(a.P,at*3);N.set(a.N,at*4);
+       for(let k=0;k<a.I.length;k++)I[j++]=a.I[k]+at;
+       at+=a.P.length/3
+     }
+     g={P,N,I}
+   }
+   g.color=r.mats[id].color;
+   r.blocks.push({groups:[g]})
+ }
 }
 onmessage=async({data:o})=>{
  try{
-   const r=o.step?await occtRead(o.bytes,o.wasm,o.small,o.legacy):swReadMesh(o);
+   let r,why='';
+   if(o.pcb&&o.wasm)pcbWasm=o.wasm;
+   if(o.pcb&&o.step){
+     if(o.compressed)o.bytes=await pcbInflate(o.bytes,o.limit);
+     if(o.bytes.length>(o.limit||72e6))return postMessage({limit:true});
+     if(!new TextDecoder().decode(o.bytes.subarray(0,512)).includes('ISO-10303-21'))throw Error('Dữ liệu STEP nhúng không hợp lệ.')
+   }
+   if(o.pcb&&o.step&&!o.slow){
+     try{r=pcbSolidRead(o.bytes,o.small)}catch(e){why=e.message}
+   }
+   if(o.pcb&&!r){
+     if(o.bytes.length>o.wasmLimit)return postMessage({limit:true});
+     if(o.quick)return postMessage({retry:o.bytes,detail:why},[o.bytes.buffer])
+   }
+   if(o.stl)r=stlRead(o.bytes,o.small);
+   if(!r)r=o.step?await occtRead(o.bytes,o.pcb?pcbWasm:o.wasm,o.small,o.legacy,o.pcb):swReadMesh(o);
+   if(pcbEngine)pcbWasm=null;
+   if(o.pcb)r.detail=why;
+   if(o.pcb)pcbMerge(r);
    const transfers=new Set();
    for(const a of r.blocks){
      for(const g of a.groups)for(const b of [g.P,g.N,g.I])transfers.add(b.buffer);
      if(a.L)transfers.add(a.L.buffer);if(a.S)transfers.add(a.S.buffer)
    }
    for(const draw of r.draws)transfers.add(draw.m.buffer);
-   postMessage({r},[...transfers])
+   postMessage({r,decoded:o.bytes?.length},[...transfers])
  }catch(e){postMessage({error:typeof e?.message==='string'?e.message:'Không giải mã được các mặt của mô hình.'})}
 };
+
+// STL không ghi đơn vị. Đọc từng mặt, giữ riêng pháp tuyến phẳng ngay cả khi CAD xuất vectơ 0.
+function stlRead(bytes,small){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+ const count=bytes.length>=84?view.getUint32(80,true):0,end=84+count*50;
+ const binary=end===bytes.length||(count>0&&end<bytes.length&&bytes.length-end<=16&&bytes.subarray(end).every(x=>!x||x===10||x===13||x===32));
+ const fail=()=>{throw Error('STL thiếu dữ liệu hoặc sai cấu trúc tam giác.')};
+ const limit=small?380000:1350000;
+ let P,N,I,used=0;
+ function allocate(n){
+   if(!n)fail();
+   if(n>limit)throw Error('STL có quá nhiều tam giác. Hãy xuất lưới thưa hơn.');
+   P=new Float32Array(n*9);N=new Float32Array(n*9);I=new Uint32Array(n*3)
+ }
+ const v=new Float32Array(9);
+ function facet(){
+   const ux=v[3]-v[0],uy=v[4]-v[1],uz=v[5]-v[2],vx=v[6]-v[0],vy=v[7]-v[1],vz=v[8]-v[2];
+   const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,l=Math.hypot(x,y,z);
+   if(!Number.isFinite(l))fail();
+   if(!l)return;
+   const at=used++*9;
+   P.set(v,at);
+   for(let j=at;j<at+9;j+=3){N[j]=x/l;N[j+1]=y/l;N[j+2]=z/l;I[j/3]=j/3}
+ }
+ if(binary){
+   allocate(count);
+   for(let pos=96;pos<end;pos+=50){
+     for(let j=0;j<9;j++)v[j]=view.getFloat32(pos+j*4,true);
+     facet()
+   }
+ }else{
+   if(!/^\s*solid\b/i.test(new TextDecoder().decode(bytes.subarray(0,256)))||bytes.includes(0))fail();
+   const text=new TextDecoder().decode(bytes);
+   let n=0;
+   for(const _ of text.matchAll(/^[\t ]*facet\b/gim))if(++n>limit)break;
+   allocate(n);
+   let state=0,closed=false,seen=0;
+   for(const m of text.matchAll(/[^\r\n]+/g)){
+     const line=m[0].trim();if(!line)continue;
+     if(state===0&&/^solid(?:\s|$)/i.test(line)){state=1;closed=false;continue}
+     if(state===1&&/^endsolid(?:\s|$)/i.test(line)){state=0;closed=true;continue}
+     if(state===1&&/^facet\s+normal\s+\S+\s+\S+\s+\S+$/i.test(line)){state=2;continue}
+     if(state===2&&/^outer\s+loop$/i.test(line)){state=3;continue}
+     if(state>=3&&state<=5){
+       const t=line.split(/\s+/);
+       if(t.length!==4||t[0].toLowerCase()!=='vertex')fail();
+       for(let k=0;k<3;k++)v[(state-3)*3+k]=Number(t[k+1]);
+       state++;continue
+     }
+     if(state===6&&/^endloop$/i.test(line)){state=7;continue}
+     if(state===7&&/^endfacet$/i.test(line)){facet();seen++;state=1;continue}
+     fail()
+   }
+   if(!closed||seen!==n)fail()
+ }
+ if(!used)throw Error('STL không có tam giác có diện tích.');
+ P=P.subarray(0,used*9);N=N.subarray(0,used*9);I=I.subarray(0,used*3);
+ const r=mechPack([{P,N,I,matrices:[ident],colors:new Map([[[182,199,216],I]])}],small,used>(small?34000:105000));
+ r.source='STL '+(binary?'nhị phân':'ASCII')+' · quy ước mm';return r
+}
 
 // SolidWorks, lưới DisplayLists. Bố cục dải tam giác đối chiếu sldprt-export
 // (MIT, Copyright (c) 2026 XRTC5). Thông báo giấy phép nằm trong ĐaFile.
@@ -10801,6 +12682,254 @@ function swReadMesh({bytes:b,assembly,small,color}){
  if(!mapped.size)throw Error('Chưa ghép được chi tiết với tọa độ lắp ráp trong tệp.');
  const r=mechPack(parts,small);r.missing=missing;r.named=assembly.refs.length;r.totalBlocks=parts.length;
  return r
+}
+
+function triangles(P,ends,out){
+ const n0=ends[0],cross=(a,b,c)=>(P[2*b]-P[2*a])*(P[2*c+1]-P[2*a+1])-(P[2*b+1]-P[2*a+1])*(P[2*c]-P[2*a]);
+ const area=(s,e)=>{let v=0;for(let i=s,j=e-1;i<e;j=i++)v+=P[2*j]*P[2*i+1]-P[2*i]*P[2*j+1];return v/2};
+ const flip=area(0,n0)<0,ring=(s,e,back)=>{const r=[];for(let i=s;i<e;i++)r.push(i);if(back)r.reverse();return r};
+ let R=ring(0,n0,flip);
+ if(ends.length===1){
+   if(n0===3){out(R[0],R[1],R[2]);return}
+   if(n0===4){const a=cross(R[0],R[1],R[2]),b=cross(R[1],R[2],R[3]),c=cross(R[2],R[3],R[0]),d=cross(R[3],R[0],R[1]);if(a>0&&b>0&&c>0&&d>0){out(R[0],R[1],R[2]);out(R[0],R[2],R[3]);return}}
+ }else{                                  // nối từng lỗ vào viền ngoài bằng một cầu, lỗ xa nhất về bên phải làm trước
+   const holes=[];for(let k=1;k<ends.length;k++){const s=ends[k-1],e=ends[k];if(e-s<3)continue;const h=ring(s,e,area(s,e)>0);let m=0;for(let i=1;i<h.length;i++)if(P[2*h[i]]>P[2*h[m]])m=i;holes.push({h,m,x:P[2*h[m]]})}
+   holes.sort((a,b)=>b.x-a.x);
+   for(const {h,m} of holes){
+     const M=h[m],mx=P[2*M],my=P[2*M+1];let best=Infinity,at=-1;
+     for(let i=0;i<R.length;i++){const a=R[i],b=R[(i+1)%R.length],ay=P[2*a+1],by=P[2*b+1];if(ay>my===by>my&&!(ay===my||by===my))continue;if(ay>by||ay===by)continue;const x=P[2*a]+(my-ay)/(by-ay)*(P[2*b]-P[2*a]);if(x>=mx-1e-9&&x<best&&my>=ay&&my<=by){best=x;at=P[2*a]>P[2*b]?i:(i+1)%R.length;if(Math.abs(ay-my)<1e-12)at=i;else if(Math.abs(by-my)<1e-12)at=(i+1)%R.length}}
+     if(at<0){let d=Infinity;for(let i=0;i<R.length;i++){const q=Math.hypot(P[2*R[i]]-mx,P[2*R[i]+1]-my);if(q<d){d=q;at=i}}}
+     else{const c=R[at],cx=P[2*c],cy=P[2*c+1];if(!(Math.abs(cy-my)<1e-12)){let slope=Infinity;const inside=(x,y)=>{const s=(a,b,c2,d,e,f)=>(c2-a)*(f-b)-(d-b)*(e-a),u=s(mx,my,best,my,x,y),v=s(best,my,cx,cy,x,y),w=s(cx,cy,mx,my,x,y);return u>=0&&v>=0&&w>=0||u<=0&&v<=0&&w<=0};
+       for(let i=0;i<R.length;i++){const q=R[i],x=P[2*q],y=P[2*q+1];if(q===c||x<mx||!inside(x,y))continue;const p=R[(i+R.length-1)%R.length],r=R[(i+1)%R.length];if(cross(p,q,r)>0)continue;const s=Math.abs(y-my)/(x-mx||1e-12);if(s<slope){slope=s;at=i}}}}
+     const turned=h.slice(m).concat(h.slice(0,m));R=R.slice(0,at+1).concat(turned,[M],R.slice(at));
+   }
+ }
+ // cắt dần từng tai
+ const n=R.length,next=new Int32Array(n),prev=new Int32Array(n);for(let i=0;i<n;i++){next[i]=(i+1)%n;prev[i]=(i+n-1)%n}
+ const same=(a,b)=>P[2*a]===P[2*b]&&P[2*a+1]===P[2*b+1];let left=n,i=0,miss=0,loose=false;
+ while(left>3){
+   const a=R[prev[i]],b=R[i],c=R[next[i]],s=cross(a,b,c);let ear=s>0;
+   if(ear)for(let j=next[next[i]];j!==prev[i];j=next[j]){const q=R[j];if(same(q,a)||same(q,b)||same(q,c))continue;if(cross(R[prev[j]],q,R[next[j]])>0&&!loose)continue;if(cross(a,b,q)>=0&&cross(b,c,q)>=0&&cross(c,a,q)>=0){ear=false;break}}
+   if(ear||s===0&&(miss>0||same(a,b)||same(b,c))||miss>left*2){if(s>0)out(a,b,c);next[prev[i]]=next[i];prev[next[i]]=prev[i];left--;i=next[next[i]===prev[i]?i:i];miss=0;loose=false}
+   else{i=next[i];if(++miss===left)loose=!loose}
+ }
+ if(cross(R[prev[i]],R[i],R[next[i]])>0)out(R[prev[i]],R[i],R[next[i]]);
+}
+
+// Đọc nhanh STEP nhúng gồm các khối BRep chung hệ tọa độ, quy về mm.
+// Chỉ nhận các mặt đã kiểm tra đủ đường biên. Phần còn lại giao lại Open CASCADE.
+function pcbSolidRead(bytes,small){
+ const test=(ok,why)=>{if(!ok)throw Error(why)};
+ test(bytes.length<=36e6,'size');
+ let src=new TextDecoder('iso-8859-1').decode(bytes);
+ test(src.includes('SHAPE_REPRESENTATION')&&!/NEXT_ASSEMBLY_USAGE_OCCURRENCE|CONTEXT_DEPENDENT_SHAPE_REPRESENTATION|MAPPED_ITEM|BREP_WITH_VOIDS|SHELL_BASED_SURFACE_MODEL|REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION/.test(src),'assembly');
+ // Vỏ linh kiện thường do nhiều phần mềm xuất, tên STEP có thể chứa dấu #.
+ // Tránh tạo bản sao văn bản thứ hai cho tệp lớn.
+ if(bytes.length<=2000000)src=src.replace(/'[^']*'|\s+/g,m=>m[0]==="'"?"''":"");
+ test(!/=\s*(?:SPHERICAL_SURFACE|TOROIDAL_SURFACE|CONICAL_SURFACE)\s*\(/.test(src),'surface');
+ const n=Math.min(900000,Math.floor(bytes.length/15)+500),starts=new Uint32Array(n),ends=new Uint32Array(n),rec=/#(\d+)\s*=\s*/g;
+ const style=[],roots=[],solids=[],advanced=src.includes('ADVANCED_BREP_SHAPE_REPRESENTATION(');let match,count=0,shells=0;
+ while((match=rec.exec(src))){
+   const i=+match[1],at=rec.lastIndex,end=src.indexOf(';',at);
+   test(i>0&&i<n&&!starts[i]&&end>at&&end-at<1400000,'index');
+   starts[i]=at;ends[i]=end;rec.lastIndex=end+1;count++;
+   if(src.startsWith('STYLED_ITEM(',at))style.push(i);
+   if(src.startsWith('MANIFOLD_SOLID_BREP(',at))solids.push(i);
+   if(src.startsWith(advanced?'ADVANCED_BREP_SHAPE_REPRESENTATION(':'SHAPE_REPRESENTATION(',at))roots.push(i);
+   if(src.startsWith('CLOSED_SHELL(',at))shells++
+ }
+ test(solids.length>0&&solids.length<=96&&roots.length===1&&shells===solids.length&&count<700000,'shell');
+ const row=i=>{test(starts[i]!==0&&starts[i]!=null,'ref');return src.slice(starts[i],ends[i])};
+ const kind=i=>{const s=row(i);return s.slice(0,s.indexOf('(')).trim()};
+ const refs=(i,k)=>{
+   const a=row(i);if(k)test(a.startsWith(k+'('),'expected '+k);
+   const ids=[],r=/#(\d+)/g;let e;while((e=r.exec(a)))ids.push(+e[1]);return ids
+ };
+ const yes=i=>/\.T\.\s*\)$/.test(row(i));
+ const items=refs(roots[0]),context=items.pop(),axis=items.filter(i=>kind(i)==='AXIS2_PLACEMENT_3D');
+ test(axis.length<=1&&items.length===solids.length+axis.length&&solids.every(i=>items.includes(i)),'root');
+ const unit=row(context).match(/GLOBAL_UNIT_ASSIGNED_CONTEXT\s*\(\s*\(([^)]*)/);
+ const units=unit&&unit[1].split(',').map(id=>row(+id.trim().slice(1))).filter(s=>s.includes('LENGTH_UNIT('));
+ test(units?.length===1&&/SI_UNIT\(\.(MILLI|CENTI)\.,\.METRE\.\)/.test(units[0]),'unit');
+ const mm=units[0].includes('SI_UNIT(.CENTI.')?10:1;
+ const faces=[],owners=new Map();
+ for(const solid of solids){
+   const shell=refs(solid);
+   test(shell.length===1,'shell refs');
+   const fs=refs(shell[0],'CLOSED_SHELL');
+   test(fs.length&&fs.length+faces.length<45000,'faces');
+   for(const f of fs){test(!owners.has(f),'duplicate face');faces.push(f);owners.set(f,solid)}
+ }
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],
+   mul=(a,f)=>[a[0]*f,a[1]*f,a[2]*f],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+   cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+   mag=a=>Math.sqrt(dot(a,a)),norm=a=>{const l=mag(a);test(l>1e-10,'zero direction');return mul(a,1/l)},
+   same=(a,b,tol=.0003)=>Math.abs(a[0]-b[0])<=tol&&Math.abs(a[1]-b[1])<=tol&&Math.abs(a[2]-b[2])<=tol;
+ const vector=(i,k='CARTESIAN_POINT')=>{
+   const v=row(i),p=v.slice(v.lastIndexOf('(')+1,v.indexOf(')')).split(',').map(Number);
+   test(v.startsWith(k+'(')&&p.length===3&&Number.isFinite(p[0]+p[1]+p[2]),'point');return k==='CARTESIAN_POINT'&&mm!==1?mul(p,mm):p
+ };
+ const vertex=i=>vector(refs(i,'VERTEX_POINT')[0]);
+ if(axis.length){
+   const axes=refs(axis[0]);
+   test(axes.length===3&&same(vector(axes[0]),[0,0,0],1e-7)&&same(vector(axes[1],'DIRECTION'),[0,0,1],1e-7)&&same(vector(axes[2],'DIRECTION'),[1,0,0],1e-7),'origin')
+ }
+ const colors=new Map(),rgb=new Map();
+ function color(i,depth=0){
+   if(rgb.has(i))return rgb.get(i);
+   test(depth<10&&rgb.size<2048,'style');
+   if(kind(i)==='COLOUR_RGB'){
+     const v=row(i).slice(0,-1).split(',').slice(-3).map(n=>Math.round(+n*255));
+     test(v.length===3&&v.every(c=>c>=0&&c<=255),'color');rgb.set(i,v);return v
+   }
+   for(const j of refs(i)){const col=color(j,depth+1);if(col){rgb.set(i,col);return col}}
+ }
+ for(const i of style){
+   const a=refs(i);test(a.length===2,'style refs');const col=color(a[0]);if(col)colors.set(a[1],col)
+ }
+ // Với một khối duy nhất, kiểu dáng của cấp biểu diễn và cấp khối
+ // có thể cùng trỏ tới một đối tượng. Chuyển trường hợp mâu thuẫn sang OCCT.
+ const rootColor=colors.get(roots[0]),solidColor=colors.get(solids[0]);
+ if(solids.length===1&&rootColor&&solidColor)test(rootColor.join()===solidColor.join(),'conflicting colors');
+ const base=rootColor||[202,211,223],meshes=new Map();
+ let total=0,edgeSamples=0;
+ const records=new Map(),tol=small?.012:.005;
+ // Đường bậc ba, dùng thuật toán De Boor trên từng đoạn giữa hai nút khác nhau.
+ function spline(i,start,end){
+   const text=row(i),ids=refs(i),a=Array.from(text.matchAll(/\(([\dEe+\-.,\s]+)\)/g),v=>v[1].split(',').map(Number));
+   test(/^B_SPLINE_CURVE_WITH_KNOTS\('[^']*',\s*3\s*,/.test(text)&&ids.length>=4&&ids.length<1000&&a.length===2&&a[0].length===a[1].length,'spline');
+   const p=ids.map(id=>vector(id)),m=p.length,U=[];
+   test(same(p[0],start)&&same(p[m-1],end),'trim spline');
+   for(let j=0;j<a[0].length;j++){
+     const repeat=a[0][j];test(repeat>0&&repeat<=4&&Number.isInteger(repeat)&&Number.isFinite(a[1][j]),'knots');
+     for(let n=0;n<repeat;n++)U.push(a[1][j])
+   }
+   test(U.length===m+4&&U[3]===U[0]&&U[m]===U[m+3],'clamp');
+   const evalAt=(j,x)=>{
+     const d=[p[j-3],p[j-2],p[j-1],p[j]];
+     for(let k=1;k<=3;k++)for(let r=3;r>=k;r--){
+       const first=j+r-3,lo=U[first],t=(x-lo)/(U[first+4-k]-lo);
+       d[r]=add(mul(d[r-1],1-t),mul(d[r],t))
+     }
+     return d[3]
+   };
+   const raw=[start];
+   for(let j=3;j<m;j++)if(U[j+1]>U[j]){
+     const l=U[j],h=U[j+1];
+     for(let u=1;u<=4;u++)raw.push(evalAt(j,l+u*(h-l)/4))
+   }
+   test(same(raw[raw.length-1],end),'spline end');raw[raw.length-1]=end;
+   const out=[start];
+   function reduce(i,j,depth){
+     const a=raw[i],b=raw[j],v=sub(b,a),d=dot(v,v)||1;let best=tol*tol,at=-1;
+     for(let n=i+1;n<j;n++){
+       const u=sub(raw[n],a),k=Math.max(0,Math.min(1,dot(v,u)/d)),delta=sub(u,mul(v,k)),f=dot(delta,delta);
+       if(f>best){best=f;at=n}
+     }
+     if(at<0){out.push(b);return}
+     test(depth<24,'spline depth');reduce(i,at,depth+1);reduce(at,j,depth+1)
+   }
+   reduce(0,raw.length-1,0);return out
+ }
+ function curve(id){
+   if(records.has(id)){const cached=records.get(id);records.delete(id);return cached}
+   let [a,b,tid]=refs(id,'EDGE_CURVE'),first=vertex(a),last=vertex(b),type=kind(tid),pts;
+   if(type==='LINE')pts=[first,last];
+   else if(type==='CIRCLE'){
+     const [org,axis]=refs(refs(tid)[0],'AXIS2_PLACEMENT_3D'),o=vector(org),Z=norm(vector(axis,'DIRECTION')),u=sub(first,o),v=cross(Z,u),t=sub(last,o),r=mag(u);
+     test(r>0&&Math.abs(r-mag(t))<.0005&&Math.abs(dot(u,Z))<.0005,'circle');
+     let angle=Math.atan2(dot(v,t),dot(u,t));
+     if(yes(id)&&angle<1e-10)angle+=2*Math.PI;
+     else if(!yes(id)&&angle> -1e-10)angle-=2*Math.PI;
+     const steps=Math.max(3,Math.ceil(Math.abs(angle)/Math.min(small?.35:.24,Math.sqrt(8*tol/r))));
+     test(steps<=512,'circle budget');pts=[first];
+     for(let j=1;j<steps;j++){
+       const t=angle*j/steps;pts.push(add(o,add(mul(u,Math.cos(t)),mul(v,Math.sin(t)))))
+     }
+     pts.push(last)
+   }else if(type==='B_SPLINE_CURVE_WITH_KNOTS')pts=yes(id)?spline(tid,first,last):spline(tid,last,first).reverse();
+   else throw Error('unsupported edge');
+   edgeSamples+=pts.length;test(edgeSamples<350000,'sample budget');
+   const e={type,pts};if(records.size<22000)records.set(id,e);return e
+ }
+ function loop(id){
+   test(yes(id),'reversed loop');
+   const list=refs(refs(id)[0],'EDGE_LOOP');test(list.length>0&&list.length<20000,'loop');
+   const edges=[],pts=[];
+   for(const i of list){
+     const e=curve(refs(i,'ORIENTED_EDGE')[0]),a=yes(i)?e.pts:e.pts.slice().reverse();
+     edges.push({pts:a,type:e.type});
+     if(pts.length){test(same(pts[pts.length-1],a[0]),'gap');pts.pop()}
+     for(const p of a)pts.push(p)
+   }
+   test(same(pts[0],pts.pop()),'open');return {pts,edges}
+ }
+ let checks=0,largest=0;
+ for(const f of faces){
+   const ids=refs(f,'ADVANCED_FACE'),surface=ids.pop(),type=kind(surface),col=colors.get(f)||colors.get(owners.get(f))||base;
+   if(!meshes.has(col))meshes.set(col,{P:[],N:[],I:[]});
+   const {P,N,I}=meshes.get(col),append=(p,n)=>{P.push(p[0],p[1],p[2]);N.push(n[0],n[1],n[2])};
+   test(ids.length>0&&ids.length<=512,'bounds');
+   const outer=ids.findIndex(i=>kind(i)==='FACE_OUTER_BOUND');
+   test(outer>=0&&ids.every((id,j)=>j===outer||kind(id)==='FACE_BOUND'),'bound order');
+   if(outer>0)ids.unshift(ids.splice(outer,1)[0]);
+   const loops=ids.map(loop);
+   if(type==='PLANE'){
+     const q=refs(refs(surface)[0],'AXIS2_PLACEMENT_3D'),Z=norm(vector(q[1],'DIRECTION')),Y=norm(cross(Z,vector(q[2],'DIRECTION'))),X=cross(Y,Z);
+     const V=[],ends=[],offset=P.length/3,origin=loops[0].pts[0];let area=0;
+     for(const [k,L]of loops.entries()){
+       let sum=0;const a=V.length;
+       for(const p of L.pts){
+         const u=sub(p,origin);test(Math.abs(dot(u,Z))<.001,'plane');
+         V.push(dot(u,X),dot(u,Y));append(p,Z)
+       }
+       ends.push(V.length/2);test(V.length<=24000,'polygon');
+       for(let i=a,j=V.length-2;i<V.length;j=i,i+=2)sum+=V[j]*V[i+1]-V[j+1]*V[i];
+       area+=(k?-1:1)*Math.abs(sum)
+     }
+     const n=V.length/2;checks+=n*n;test(checks<190e6,'complex polygon');
+     let actual=0;
+     triangles(V,ends,(i,j,k)=>{
+       I.push(offset+i,offset+j,offset+k);
+       actual+=Math.abs((V[2*j]-V[2*i])*(V[2*k+1]-V[2*i+1])-(V[2*j+1]-V[2*i+1])*(V[2*k]-V[2*i]))
+     });
+     const error=Math.abs(actual-area);largest=Math.max(largest,error);
+     test(actual>0&&error<Math.max(.0002,Math.abs(area)*.00005),'area '+f+' '+error+' / '+area);
+     total+=n
+   }else{
+     const cylinder=type==='CYLINDRICAL_SURFACE';
+     test(cylinder||type==='B_SPLINE_SURFACE_WITH_KNOTS'&&/^B_SPLINE_SURFACE_WITH_KNOTS\('[^']*',\s*3\s*,\s*1\s*,/.test(row(surface)),'surface');
+     const sides=loops[0].edges.filter(e=>e.type!=='LINE');
+     test(loops.length===1&&loops[0].edges.length===4&&sides.length===2&&sides.every(t=>t.type===(cylinder?'CIRCLE':'B_SPLINE_CURVE_WITH_KNOTS')),'ruled');
+     const a=sides[0].pts,b=sides[1].pts.slice().reverse(),delta=sub(b[0],a[0]);
+     test(a.length===b.length&&a.length>=2&&mag(delta)>.000001,'matching curves');
+     if(!cylinder){
+       const pts=refs(surface);test(pts.length<=2000&&pts.length%2===0,'surface points');
+       const direction=sub(vector(pts[0]),vector(pts[1]));
+       test(mag(direction)+.0001>=mag(delta)&&mag(cross(norm(delta),direction))<.0001,'axis');
+       for(let i=0;i<pts.length;i+=2){
+         const u=sub(vector(pts[i]),vector(pts[i+1]));
+         test(same(direction,u,.00001),'not extruded')
+       }
+     }
+     let off=P.length/3;
+     for(let i=0;i<a.length;i++){
+       test(same(sub(b[i],a[i]),delta),'curve mismatch');
+       const N0=norm(cross(sub(a[Math.min(i+1,a.length-1)],a[Math.max(0,i-1)]),delta));
+       append(a[i],N0);append(b[i],N0);
+       if(i)I.push(off-2,off,off-1,off,off+1,off-1);
+       off+=2
+     }
+     total+=a.length*2
+   }
+   test(total<=500000,'mesh size')
+ }
+ const out=[];
+ for(const [color,data] of meshes){
+   const P=new Float32Array(data.P),N=new Float32Array(data.N),I=new Uint32Array(data.I);
+   out.push({P,N,I,matrices:[ident],colors:new Map([[color,I]])})
+ }
+ const result=mechPack(out,small,true);result.fast=true;result.count.faces=faces.length;result.count.areaError=largest;return result
 }
 </script>
 <script id="skpviec" type="text/plain">
@@ -10947,7 +13076,7 @@ onmessage=async({data:d})=>{try{const r=await read(d.buf,d.limit),move=[];for(co
  catch(e){postMessage({kind:'error',message:e.plain?e.message:/zip|deflate|inflate/i.test(e.message)?'File .skp này bị hỏng hoặc chưa tải xong.':/memory|allocation|Invalid typed array length/i.test(e.message)?'Mô hình quá lớn, máy không đủ bộ nhớ để mở.':'Không đọc được file .skp này.',detail:String(e.stack||e)})}};
 }
 </script>
-<script id="releaseInfo" type="application/json">{"version":20,"notes":["Mở ZIP, RAR và các định dạng được hỗ trợ từ ứng dụng khác vào thẻ Đọc file.","PDF sang Word giữ bố cục và bảng có thể sửa, cải thiện OCR tiếng Việt.","Xem Altium, Proteus, STEP và dữ liệu hiển thị trong tệp SolidWorks. Lưu ảnh, xuất PDF và in theo tỉ lệ.","Thu phóng Excel bằng nút, hai ngón tay hoặc Ctrl và con lăn."]}</script>
+<script id="releaseInfo" type="application/json">{"version":21,"notes":["Xem PCB 3D từ Altium PcbDoc và Proteus PDSPrj, LYT. Chuyển qua lại giữa 2D và 3D.","Ưu tiên mô hình nhúng, ghi rõ linh kiện dựng gần đúng. Bật tắt từng lớp, đổi màu bo và xem hai mặt.","Lưu góc nhìn PCB thành ảnh, xuất PDF hoặc in ngay trên thiết bị. Mở STL nhị phân và ASCII trong thẻ Đọc file. Tự giảm chi tiết khi xoay mạch, thu hồi RAM và quay về 2D khi quá tải."]}</script>
 <script>
 (()=>{
 'use strict'

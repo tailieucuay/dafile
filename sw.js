@@ -1,6 +1,6 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
-const release=/*release*/{"version":20,"notes":["Mở ZIP, RAR và các định dạng được hỗ trợ từ ứng dụng khác vào thẻ Đọc file.","PDF sang Word giữ bố cục và bảng có thể sửa, cải thiện OCR tiếng Việt.","Xem Altium, Proteus, STEP và dữ liệu hiển thị trong tệp SolidWorks. Lưu ảnh, xuất PDF và in theo tỉ lệ.","Thu phóng Excel bằng nút, hai ngón tay hoặc Ctrl và con lăn."]}/*end*/;
-const cacheName='dafile-mobile-'+release.version+'-20001';
+const release=/*release*/{"version":21,"notes":["Xem PCB 3D từ Altium PcbDoc và Proteus PDSPrj, LYT. Chuyển qua lại giữa 2D và 3D.","Ưu tiên mô hình nhúng, ghi rõ linh kiện dựng gần đúng. Bật tắt từng lớp, đổi màu bo và xem hai mặt.","Lưu góc nhìn PCB thành ảnh, xuất PDF hoặc in ngay trên thiết bị. Mở STL nhị phân và ASCII trong thẻ Đọc file. Tự giảm chi tiết khi xoay mạch, thu hồi RAM và quay về 2D khi quá tải."]}/*end*/;
+const cacheName='dafile-mobile-'+release.version+'-21002';
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
 const paths=list.map(url);

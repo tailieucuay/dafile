@@ -1,4 +1,4 @@
-# ĐaFile v20
+# ĐaFile v21
 
 Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
@@ -10,14 +10,22 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 20.0.1](https://tailieucuay.github.io/dafile/DaFile.apk?v=20001) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
+| Android 8 trở lên | [Tải APK 21.0.2](https://tailieucuay.github.io/dafile/DaFile.apk?v=21002) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Tải [DaFile_Setup.exe v20](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=20) và chạy một lần để đăng ký **Mở bằng** |
+| Windows 10, 11 | Tải [DaFile_Setup.exe v21](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=21) và chạy một lần để đăng ký **Mở bằng** |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Điểm mới trong v20
+## Điểm mới trong v21
+
+- Mở **Đọc file**, chọn mạch Altium (.PcbDoc) hoặc Proteus (.pdsprj, .lyt) rồi bấm **PCB 3D**. Nút **2D** đưa bạn về bản vẽ. Mạch cần có dữ liệu PCB và đường bao bo.
+- Xoay, phóng to, di chuyển và xem mặt trên, mặt dưới hoặc mặt bên. Dùng **Lớp** để xem đường đồng, lỗ khoan, chân hàn và chữ in. Bạn có thể đổi màu bo, ẩn hiện linh kiện, lưu ảnh, xuất PDF và in.
+- ĐaFile ưu tiên mô hình nhúng. Bấm dòng dưới hình để biết linh kiện nào dùng mô hình gốc và linh kiện nào được dựng gần đúng theo mẫu chân. Thư viện có sẵn trên thiết bị. Kích thước thân và màu của vỏ gần đúng có thể khác thực tế.
+- Mở tệp STL nhị phân và ASCII, kể cả tệp xuất từ SolidWorks. ĐaFile quy ước đơn vị là mm vì STL không ghi đơn vị.
+- Trình xem nạp linh kiện khi cần và giảm chi tiết trong lúc xoay. Khi phát hiện mạch quá nặng hoặc thiết bị báo thiếu RAM, ĐaFile cảnh báo và chuyển về 2D.
+
+## Tính năng từ v20
 
 - Trên Android, chọn **Mở bằng** hoặc **Chia sẻ → ĐaFile** để đưa tệp trực tiếp vào thẻ **Đọc file**, kể cả ZIP và RAR. Nếu ứng dụng gửi chỉ có trình xem riêng, hãy lưu tệp trước rồi mở từ trình quản lý tệp.
 - Chuyển PDF sang Word với chữ và bảng chỉnh sửa được. Đã cải thiện vị trí dòng, ô gộp, đường kẻ, dấu tiếng Việt và OCR. Hãy soát lại chữ nhỏ và phần tô vàng khi dùng bản quét.
@@ -39,7 +47,7 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 
 ## Cập nhật
 
-ĐaFile kiểm tra bản mới khi có mạng. Android kiểm tra thông báo cập nhật đã ký. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu đang dùng Windows v19, hãy chạy bộ cài v20 để bổ sung mục **Mở bằng** của hệ điều hành.
+ĐaFile kiểm tra bản mới khi có mạng. Android xác minh chữ ký thông báo trước khi mời tải APK. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu đã nâng cấp trong ứng dụng Windows, hãy chạy bộ cài v21 một lần để bổ sung ĐaFile vào **Mở bằng** cho tệp STL.
 
 ## Giấy phép của các thư viện
 
