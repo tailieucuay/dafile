@@ -1,6 +1,6 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
-const release=/*release*/{"version":19,"notes":["Đọc file SketchUp (.skp từ bản 2021): xoay, phóng to, nhìn từ trên, trước, bên.","Lưu góc nhìn 3D thành ảnh JPG, PNG hoặc PDF.","Nút In cho PDF, ảnh, Word, Excel, PowerPoint, AutoCAD, HTML. Bản vẽ in đúng khổ giấy và tỉ lệ."]}/*end*/;
-const cacheName='dafile-mobile-'+release.version+'-19001';
+const release=/*release*/{"version":20,"notes":["Mở ZIP, RAR và các định dạng được hỗ trợ từ ứng dụng khác vào thẻ Đọc file.","PDF sang Word giữ bố cục và bảng có thể sửa, cải thiện OCR tiếng Việt.","Xem Altium, Proteus, STEP và dữ liệu hiển thị trong tệp SolidWorks. Lưu ảnh, xuất PDF và in theo tỉ lệ.","Thu phóng Excel bằng nút, hai ngón tay hoặc Ctrl và con lăn."]}/*end*/;
+const cacheName='dafile-mobile-'+release.version+'-20001';
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
 const paths=list.map(url);

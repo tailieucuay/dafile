@@ -1,8 +1,8 @@
-# ĐaFile
+# ĐaFile v20
 
-Bộ công cụ PDF, Scan A4, Office và bản vẽ CAD chạy ngay trên máy. Tệp của bạn không được tải lên mạng. Dùng được khi không có mạng.
+Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
-**Mở ứng dụng:** https://tailieucuay.github.io/dafile/
+[Mở ĐaFile trên web](https://tailieucuay.github.io/dafile/)
 
 ![Mã QR mở ĐaFile](qr.png)
 
@@ -10,25 +10,37 @@ Bộ công cụ PDF, Scan A4, Office và bản vẽ CAD chạy ngay trên máy. 
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
+| Android 8 trở lên | [Tải APK 20.0.1](https://tailieucuay.github.io/dafile/DaFile.apk?v=20001) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
+| Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Tải [DaFile_Setup.exe](https://tailieucuay.github.io/dafile/DaFile_Setup.exe) rồi bấm đúp để cài |
+| Windows 10, 11 | Tải [DaFile_Setup.exe v20](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=20) và chạy một lần để đăng ký **Mở bằng** |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Tính năng
+## Điểm mới trong v20
+
+- Trên Android, chọn **Mở bằng** hoặc **Chia sẻ → ĐaFile** để đưa tệp trực tiếp vào thẻ **Đọc file**, kể cả ZIP và RAR. Nếu ứng dụng gửi chỉ có trình xem riêng, hãy lưu tệp trước rồi mở từ trình quản lý tệp.
+- Chuyển PDF sang Word với chữ và bảng chỉnh sửa được. Đã cải thiện vị trí dòng, ô gộp, đường kẻ, dấu tiếng Việt và OCR. Hãy soát lại chữ nhỏ và phần tô vàng khi dùng bản quét.
+- Thu phóng Excel bằng hai ngón tay, Ctrl và con lăn hoặc nút − và +. Chọn **100%** hoặc **Vừa chiều rộng** để đặt lại cách hiển thị.
+- Xem sơ đồ và bật tắt lớp PCB của Altium (SchDoc, PcbDoc) và Proteus (PDSPrj, DSN, LYT).
+- Xoay, phóng và di chuyển mô hình STEP, STP và SolidWorks (SLDPRT, SLDASM). Xem bản vẽ SLDDRW. Tệp SolidWorks cần có dữ liệu hiển thị lưu sẵn. Một số tệp chỉ có ảnh xem trước.
+
+Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ trong ĐaFile và giữ kích thước thực 100% ở hộp in. Đối chiếu ký hiệu, kích thước và lớp mạch với phần mềm gốc trước khi chế tạo.
+
+## Các công cụ khác
 
 - Gộp PDF, sắp xếp và xoay trang
 - Scan ảnh chụp thành PDF A4, nhận dạng chữ tiếng Việt (OCR) rồi xuất Word
 - Điền chữ, số liệu, hình lên PDF
-- Đọc và sửa Word, Excel, PowerPoint; xuất PDF
+- Đọc, sửa Word, Excel, PowerPoint và xuất PDF
+- Xem SketchUp, lưu góc nhìn và in tài liệu
 - Xem DWG, DXF và xuất PDF theo khung hoặc theo vùng chọn
 - Mở ZIP, RAR, hình ảnh, video
 
 ## Cập nhật
 
-Ứng dụng tự kiểm tra bản mới khi có mạng và hỏi trước khi cập nhật. Bản Windows chỉ nhận gói có chữ ký hợp lệ.
+ĐaFile kiểm tra bản mới khi có mạng. Android kiểm tra thông báo cập nhật đã ký. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu đang dùng Windows v19, hãy chạy bộ cài v20 để bổ sung mục **Mở bằng** của hệ điều hành.
 
 ## Giấy phép của các thư viện
 
-ĐaFile dùng các thư viện mã nguồn mở, trong đó có LibreDWG bản WebAssembly (GPL-3.0-or-later, mã nguồn: https://github.com/mlightcad/libredwg-web), Tesseract và mô hình tiếng Việt (Apache-2.0), PDF.js (Apache-2.0). Toàn văn giấy phép nằm ở cuối tệp `index.html`.
+ĐaFile dùng các thư viện mã nguồn mở, trong đó có [LibreDWG bản WebAssembly](https://github.com/mlightcad/libredwg-web) (GPL-3.0-or-later), Tesseract và mô hình tiếng Việt (Apache-2.0), PDF.js (Apache-2.0) và [occt-import-js](https://github.com/kovacsv/occt-import-js). Xem giấy phép trong phần Hướng dẫn và tệp `index.html`.
