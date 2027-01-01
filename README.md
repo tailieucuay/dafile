@@ -1,4 +1,4 @@
-# ĐaFile v22
+# ĐaFile v23
 
 Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
@@ -10,14 +10,24 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 22.0.2](https://tailieucuay.github.io/dafile/DaFile.apk?v=22002) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
+| Android 8 trở lên | [Tải APK 23.0.1 · 16,23 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=23001). Nếu đã có v22, chọn **Cập nhật** khi mở APK để giữ dữ liệu. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Tải [DaFile_Setup.exe v22](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=22) và chạy một lần để đăng ký **Mở bằng** |
+| Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v23 · 12,86 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=23) để dùng thư mục lưu của Windows và thêm **Mở bằng** cho KiCad. |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Điểm mới trong v22 · 01/01/2027
+## Điểm mới trong v23 · 01/01/2027
+
+- **KiCad** trong thẻ **Đọc file**. Mở `.kicad_sch` để xem sơ đồ, `.kicad_pcb` để xem bo và `.kicad_pro` để đọc thông tin dự án. Với dự án có nhiều tệp, chọn thêm sơ đồ và bo cần xem. ĐaFile không tự tải tệp liên kết.
+- **PCB 2D và 3D** hỗ trợ bật tắt lớp, đo, tra linh kiện, lưu ảnh, xuất PDF và in. Bo cần đường bao kín để xem 3D. Mô hình linh kiện KiCad được dựng gần đúng theo mẫu chân và thư viện ngoại tuyến.
+- **File đã lưu** nằm ở biểu tượng thư mục trên đầu trang. ĐaFile mặc định dùng `Download/ĐaFile` trên Android và `Downloads\ĐaFile` trên Windows. Bạn có thể đổi thư mục, tìm tệp, mở, chia sẻ hoặc xóa. Khi trùng tên, chọn đổi tên, ghi đè hoặc tự đánh số. Giải nén hàng loạt tự đánh số.
+- **Trên web**, bạn có thể chọn thư mục nếu trình duyệt hỗ trợ. Khi trình duyệt quản lý tải xuống, hãy kiểm tra kết quả trong danh sách tải của trình duyệt. Chọn **Giữ bản sao** để mở lại từ ĐaFile.
+- **RAM** có ba chế độ gồm Tiết kiệm RAM, Cân bằng và Chất lượng cao. Khi chuyển thẻ, ĐaFile chỉ hỏi đóng tệp cũ nếu vượt ngưỡng. Nếu giữ tệp, ứng dụng giảm tải thẻ ẩn. Khi thiết bị báo thiếu bộ nhớ, PCB 3D có thể tự chuyển về 2D.
+- Cải thiện bắt điểm khi đo, bổ sung dữ liệu linh kiện, sửa lỗi dấu tiếng Việt và bảng khi chuyển PDF sang Word. ĐaFile nhận dạng thêm tệp khi ứng dụng gửi không cung cấp đuôi tệp.
+- Sửa trường hợp trình duyệt dừng giữa chừng khi tải bản ngoại tuyến. ĐaFile chỉ kích hoạt bản mới sau khi kiểm tra đủ các tệp cần thiết.
+
+## Tính năng từ v22
 
 - **Đo bản vẽ 2D** trong thẻ **Đọc file**. Mở AutoCAD, Altium, Proteus hoặc bản vẽ SolidWorks và chọn **Đo**. Dùng **Bắt điểm** khi chọn đầu mút, tâm hoặc giao điểm. Đo đoạn thẳng, đường nhiều đoạn, góc, bán kính, đường kính, chu vi và diện tích.
 - **Đo mô hình 3D** trên SketchUp, SolidWorks, STEP, STL và PCB. Chọn **Kích thước bao → Đo bao** để xem ba kích thước theo trục. Chạm lỗ khoan trên PCB hoặc chọn ba điểm trên vành lỗ. Trong **Kết quả** có thể ẩn, xóa và xuất ảnh PNG hay PDF kèm đường đo.
@@ -25,7 +35,7 @@ Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện 
 - **Điện tử** có 105 mục tra cứu ngoại tuyến và 12 công cụ tính. Tìm theo mã, thông số hoặc tên chân. Khi tắt chế độ đo, chạm linh kiện trên PCB để xem phần nhận dạng được. Kiểm tra đúng mã và kiểu vỏ trước khi sử dụng sơ đồ chân.
 - **Gần đây** lưu thông tin tệp trên thiết bị. Chọn ★ để đánh dấu yêu thích. Bấm **Giữ bản sao** để mở lại mà không phải chọn tệp gốc. Bản sao không tự cập nhật. Bạn có thể xóa bản sao hoặc tắt lịch sử. Nút **Tìm** hỗ trợ từ khóa không dấu.
 - Cải thiện OCR tiếng Việt, bảng và ô gộp khi chuyển PDF sang Word. Giảm tải bộ nhớ khi mở nhiều tệp.
-- Bấm **v22 → Lịch sử phiên bản** để mở chi tiết từng bản và xem bản đang dùng. Những bản thiếu dữ liệu phát hành được ghi chú riêng.
+- Bấm số phiên bản rồi chọn **Lịch sử phiên bản** để mở chi tiết từng bản và xem bản đang dùng. Những bản thiếu dữ liệu phát hành được ghi chú riêng.
 
 ## Tính năng từ v21
 
@@ -57,7 +67,11 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 
 ## Cập nhật
 
-ĐaFile kiểm tra bản mới khi có mạng. Android xác minh chữ ký thông báo trước khi mời tải APK. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu bạn đã cài thử v22 trên Windows, hãy đóng ĐaFile rồi chạy bộ cài chính thức để nhận ngày phát hành mới. Nếu nâng cấp từ trước v21, chạy bộ cài để bổ sung **Mở bằng** cho tệp STL.
+ĐaFile kiểm tra phiên bản khi có mạng. Tài liệu được xử lý trên thiết bị.
+
+- **Web** · Mở lại trang khi có mạng, chọn **Xem → Cập nhật ngay** khi được thông báo. Trong **Cài app**, kiểm tra trạng thái ngoại tuyến trước khi ngắt mạng.
+- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Nếu đã dùng bản thử 23.0.1, bạn có thể tiếp tục dùng bản đó.
+- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Khi nâng từ v22, hãy chạy bộ cài v23 một lần để cập nhật cả các tính năng tích hợp với Windows.
 
 ## Giấy phép của các thư viện
 
