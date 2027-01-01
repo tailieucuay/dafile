@@ -1,4 +1,4 @@
-# ĐaFile v23
+# ĐaFile v24
 
 Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
@@ -10,14 +10,25 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 23.0.2 · 16,23 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=23002). Nếu đã có v22 hoặc 23.0.1, chọn **Cập nhật** khi mở APK để giữ dữ liệu. |
+| Android 8 trở lên | [Tải APK 24.0.2 · 16,71 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=24002). Nếu đã cài ĐaFile, mở APK và chọn **Cập nhật** để giữ dữ liệu. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v23 · 12,86 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=23) để dùng thư mục lưu của Windows và thêm **Mở bằng** cho KiCad. |
+| Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v24 · 13,32 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=24). |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Điểm mới trong v23 · 01/01/2027
+## Điểm mới trong v24 · 01/01/2027
+
+Mở thẻ **Mã QR** (hiển thị **QR** trên điện thoại) để quét hoặc tạo mã ngay trên thiết bị. Bạn có thể bấm **Quét thử mã ĐaFile** để kiểm tra mà không cần cấp quyền camera.
+
+- **Quét mã** bằng camera, từ ảnh, ảnh chụp màn hình hoặc PDF nhiều trang. Có thể đọc nhiều mã trong một ảnh. Đổi camera hoặc bật đèn nếu thiết bị hỗ trợ. Bạn có thể xem, sao chép và chia sẻ kết quả. ĐaFile chỉ mở liên kết khi bạn xác nhận.
+- **Tạo mã** cho văn bản, website, Wi-Fi, điện thoại, email, SMS, vị trí, danh thiếp và VietQR. Chỉnh màu, kiểu, kích thước, logo và tiêu đề. Ứng dụng quét lại để đối chiếu nội dung trước khi cho lưu PNG, JPG, SVG, PDF, chia sẻ hoặc in.
+- **Từ Excel** → **Lưu bảng mẫu** để xem tên các cột. Điền dữ liệu, mở lại bảng, chọn trang tính, kiểm tra các dòng và bấm **Lưu ZIP**. Đặt cột số tài khoản ở dạng văn bản để giữ các số 0 đầu dãy.
+- **Lịch sử** cho phép tìm, đổi tên, đánh dấu yêu thích, sửa mã đã tạo và xóa. Có thể tắt lưu lịch sử. Mã Wi-Fi được loại khỏi lịch sử QR. Tệp Wi-Fi bạn chủ động lưu hoặc chia sẻ vẫn có thể chứa mật khẩu.
+
+**Lưu ý với VietQR** · ĐaFile kiểm tra dữ liệu mã trên máy và yêu cầu bạn đối chiếu ngân hàng, số tài khoản, số tiền và nội dung. ĐaFile không xác minh chủ tài khoản và không thực hiện giao dịch. Hãy kiểm tra người nhận trong ứng dụng ngân hàng trước khi xác nhận chuyển tiền.
+
+## Tính năng từ v23 · 01/01/2027
 
 - **KiCad** trong thẻ **Đọc file**. Mở `.kicad_sch` để xem sơ đồ, `.kicad_pcb` để xem bo và `.kicad_pro` để đọc thông tin dự án. Với dự án có nhiều tệp, chọn thêm sơ đồ và bo cần xem. ĐaFile không tự tải tệp liên kết.
 - **PCB 2D và 3D** hỗ trợ bật tắt lớp, đo, tra linh kiện, lưu ảnh, xuất PDF và in. Bo cần đường bao kín để xem 3D. Mô hình linh kiện KiCad được dựng gần đúng theo mẫu chân và thư viện ngoại tuyến.
@@ -70,9 +81,11 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 ĐaFile kiểm tra phiên bản khi có mạng. Tài liệu được xử lý trên thiết bị.
 
 - **Web** · Mở lại trang khi có mạng, chọn **Xem → Cập nhật ngay** khi được thông báo. Trong **Cài app**, kiểm tra trạng thái ngoại tuyến trước khi ngắt mạng.
-- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Bản 23.0.2 cập nhật ngày phát hành trong **Lịch sử phiên bản**.
-- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Khi nâng từ v22, hãy chạy bộ cài v23 một lần để cập nhật cả các tính năng tích hợp với Windows. Nếu lịch sử v23 còn ghi **Bản thử**, đóng ứng dụng rồi chạy lại bộ cài mới để nhận ngày phát hành.
+- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Nếu đang dùng v23 hoặc bản thử 24.0.1, bạn có thể cài đè 24.0.2 bằng nút **Cập nhật**.
+- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Để cập nhật cả phần tích hợp với Windows hoặc thay bản thử v24, hãy đóng ứng dụng rồi chạy bộ cài v24.
 
 ## Giấy phép của các thư viện
 
 ĐaFile dùng các thư viện mã nguồn mở, trong đó có [LibreDWG bản WebAssembly](https://github.com/mlightcad/libredwg-web) (GPL-3.0-or-later), Tesseract và mô hình tiếng Việt (Apache-2.0), PDF.js (Apache-2.0) và [occt-import-js](https://github.com/kovacsv/occt-import-js). Xem giấy phép trong phần Hướng dẫn và tệp `index.html`.
+
+Thẻ Mã QR dùng ZXing-C++ (Apache-2.0), zxing-wasm và QR Code generator của Project Nayuki (MIT). Bản sao giấy phép nằm trong `qrlicense24` của `index.html`. Danh mục ngân hàng ngoại tuyến lấy từ [VietQR.io](https://www.vietqr.io/api-bank).
