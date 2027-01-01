@@ -1,4 +1,4 @@
-# ĐaFile v21
+# ĐaFile v22
 
 Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
@@ -10,14 +10,24 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 21.0.2](https://tailieucuay.github.io/dafile/DaFile.apk?v=21002) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
+| Android 8 trở lên | [Tải APK 22.0.2](https://tailieucuay.github.io/dafile/DaFile.apk?v=22002) để cài mới hoặc cài đè bản trước. Cập nhật Android System WebView hoặc Chrome nếu cần. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Tải [DaFile_Setup.exe v21](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=21) và chạy một lần để đăng ký **Mở bằng** |
+| Windows 10, 11 | Tải [DaFile_Setup.exe v22](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=22) và chạy một lần để đăng ký **Mở bằng** |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Điểm mới trong v21
+## Điểm mới trong v22 · 01/01/2027
+
+- **Đo bản vẽ 2D** trong thẻ **Đọc file**. Mở AutoCAD, Altium, Proteus hoặc bản vẽ SolidWorks và chọn **Đo**. Dùng **Bắt điểm** khi chọn đầu mút, tâm hoặc giao điểm. Đo đoạn thẳng, đường nhiều đoạn, góc, bán kính, đường kính, chu vi và diện tích.
+- **Đo mô hình 3D** trên SketchUp, SolidWorks, STEP, STL và PCB. Chọn **Kích thước bao → Đo bao** để xem ba kích thước theo trục. Chạm lỗ khoan trên PCB hoặc chọn ba điểm trên vành lỗ. Trong **Kết quả** có thể ẩn, xóa và xuất ảnh PNG hay PDF kèm đường đo.
+- **Hiệu chuẩn** với một đoạn đã biết nếu tệp thiếu đơn vị. Có thể chọn mm, cm, m, inch hoặc mil. Dấu ≈ chỉ số đo gần đúng. Nếu bản vẽ thiếu tỉ lệ hình chiếu, số đo có thể là kích thước trên giấy. PDF kèm đường đo vừa trang A4. Khi cần in đúng tỉ lệ, dùng chức năng in bản vẽ gốc.
+- **Điện tử** có 105 mục tra cứu ngoại tuyến và 12 công cụ tính. Tìm theo mã, thông số hoặc tên chân. Khi tắt chế độ đo, chạm linh kiện trên PCB để xem phần nhận dạng được. Kiểm tra đúng mã và kiểu vỏ trước khi sử dụng sơ đồ chân.
+- **Gần đây** lưu thông tin tệp trên thiết bị. Chọn ★ để đánh dấu yêu thích. Bấm **Giữ bản sao** để mở lại mà không phải chọn tệp gốc. Bản sao không tự cập nhật. Bạn có thể xóa bản sao hoặc tắt lịch sử. Nút **Tìm** hỗ trợ từ khóa không dấu.
+- Cải thiện OCR tiếng Việt, bảng và ô gộp khi chuyển PDF sang Word. Giảm tải bộ nhớ khi mở nhiều tệp.
+- Bấm **v22 → Lịch sử phiên bản** để mở chi tiết từng bản và xem bản đang dùng. Những bản thiếu dữ liệu phát hành được ghi chú riêng.
+
+## Tính năng từ v21
 
 - Mở **Đọc file**, chọn mạch Altium (.PcbDoc) hoặc Proteus (.pdsprj, .lyt) rồi bấm **PCB 3D**. Nút **2D** đưa bạn về bản vẽ. Mạch cần có dữ liệu PCB và đường bao bo.
 - Xoay, phóng to, di chuyển và xem mặt trên, mặt dưới hoặc mặt bên. Dùng **Lớp** để xem đường đồng, lỗ khoan, chân hàn và chữ in. Bạn có thể đổi màu bo, ẩn hiện linh kiện, lưu ảnh, xuất PDF và in.
@@ -47,7 +57,7 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 
 ## Cập nhật
 
-ĐaFile kiểm tra bản mới khi có mạng. Android xác minh chữ ký thông báo trước khi mời tải APK. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu đã nâng cấp trong ứng dụng Windows, hãy chạy bộ cài v21 một lần để bổ sung ĐaFile vào **Mở bằng** cho tệp STL.
+ĐaFile kiểm tra bản mới khi có mạng. Android xác minh chữ ký thông báo trước khi mời tải APK. Windows chỉ nhận gói dữ liệu có chữ ký hợp lệ. Nếu bạn đã cài thử v22 trên Windows, hãy đóng ĐaFile rồi chạy bộ cài chính thức để nhận ngày phát hành mới. Nếu nâng cấp từ trước v21, chạy bộ cài để bổ sung **Mở bằng** cho tệp STL.
 
 ## Giấy phép của các thư viện
 
