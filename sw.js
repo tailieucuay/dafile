@@ -1,6 +1,6 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
 const release=/*release*/{"version":23,"notes":["Đọc dự án, sơ đồ và PCB KiCad 2D, 3D ngay trên máy.","Chọn thư mục, xử lý trùng tên và tìm lại trong File đã lưu.","Chọn Tiết kiệm RAM, Cân bằng hoặc Chất lượng cao.","Cải thiện bắt điểm, tra cứu linh kiện, OCR tiếng Việt và PDF sang Word.","Nhận dạng tệp chia sẻ ngay cả khi ứng dụng gửi làm mất phần mở rộng."]}/*end*/;
-const cacheName='dafile-mobile-'+release.version+'-23001';
+const cacheName='dafile-mobile-'+release.version+'-23002';
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
 const paths=list.map(url);

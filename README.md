@@ -10,7 +10,7 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 23.0.1 · 16,23 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=23001). Nếu đã có v22, chọn **Cập nhật** khi mở APK để giữ dữ liệu. |
+| Android 8 trở lên | [Tải APK 23.0.2 · 16,23 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=23002). Nếu đã có v22 hoặc 23.0.1, chọn **Cập nhật** khi mở APK để giữ dữ liệu. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
 | Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v23 · 12,86 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=23) để dùng thư mục lưu của Windows và thêm **Mở bằng** cho KiCad. |
@@ -70,8 +70,8 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 ĐaFile kiểm tra phiên bản khi có mạng. Tài liệu được xử lý trên thiết bị.
 
 - **Web** · Mở lại trang khi có mạng, chọn **Xem → Cập nhật ngay** khi được thông báo. Trong **Cài app**, kiểm tra trạng thái ngoại tuyến trước khi ngắt mạng.
-- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Nếu đã dùng bản thử 23.0.1, bạn có thể tiếp tục dùng bản đó.
-- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Khi nâng từ v22, hãy chạy bộ cài v23 một lần để cập nhật cả các tính năng tích hợp với Windows.
+- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Bản 23.0.2 cập nhật ngày phát hành trong **Lịch sử phiên bản**.
+- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Khi nâng từ v22, hãy chạy bộ cài v23 một lần để cập nhật cả các tính năng tích hợp với Windows. Nếu lịch sử v23 còn ghi **Bản thử**, đóng ứng dụng rồi chạy lại bộ cài mới để nhận ngày phát hành.
 
 ## Giấy phép của các thư viện
 
