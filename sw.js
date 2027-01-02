@@ -1,6 +1,6 @@
 // Đổi phiên bản qua phát hành để mỗi bản có bộ nhớ đệm riêng.
-const release=/*release*/{"version":24,"notes":["Quét nhiều mã QR bằng camera, từ ảnh và PDF nhiều trang ngay trên thiết bị.","Tạo QR tùy chỉnh, VietQR chuyển khoản và mã hàng loạt từ Excel.","Tự quét lại, lưu PNG, JPG, SVG, PDF, chia sẻ và in.","Tìm, sửa và đánh dấu mã yêu thích. Có thể tắt lịch sử. Không tự lưu mật khẩu Wi-Fi."]}/*end*/;
-const cacheName='dafile-mobile-'+release.version+'-24002';
+const release=/*release*/{"version":26,"notes":["Catalog linh kiện có sơ đồ chân, nguyên lý, mạch ứng dụng và nguồn tra cứu ngay trên máy.","Tính nguồn, lọc, bootstrap và kích cổng. Xem công thức, thay số, sơ đồ tương tác, lưu ảnh, PDF và in.","Giữ tiêu đề và nút đóng trong vùng nhìn thấy khi cuộn và phóng to sơ đồ."]}/*end*/;
+const cacheName='dafile-mobile-'+release.version+'-26003';
 const list=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 const url=f=>new URL(f,self.registration.scope).href;
 const paths=list.map(url);

@@ -1,4 +1,4 @@
-# ĐaFile v24
+# ĐaFile v26
 
 Đọc, chuyển đổi và in tài liệu ngay trên thiết bị. ĐaFile xử lý tệp ngoại tuyến. Bản web cần tải xong lần đầu để dùng khi mất mạng.
 
@@ -10,14 +10,32 @@
 
 | Thiết bị | Cách cài |
 |---|---|
-| Android 8 trở lên | [Tải APK 24.0.2 · 16,71 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=24002). Nếu đã cài ĐaFile, mở APK và chọn **Cập nhật** để giữ dữ liệu. |
+| Android 8 trở lên | [Tải APK 26.0.3 · 16,84 MB](https://tailieucuay.github.io/dafile/DaFile.apk?v=26003). Nếu đã cài ĐaFile, mở APK và chọn **Cập nhật** để giữ dữ liệu. |
 | Web trên Android | Mở liên kết bằng Chrome, bấm **⋮ → Thêm vào màn hình chính → Cài đặt** |
 | iPhone | Mở liên kết bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính** |
-| Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v24 · 13,32 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=24). |
+| Windows 10, 11 | Đóng ĐaFile rồi chạy [DaFile_Setup.exe v26 · 13,45 MB](https://tailieucuay.github.io/dafile/DaFile_Setup.exe?v=26). |
 
 Bộ cài Windows chưa có chứng thư ký số nên Windows có thể hiện cảnh báo. Mã SHA-256 để đối chiếu nằm ở mục **Cài app → Thông tin xác minh** trên trang. Máy cần Microsoft Edge WebView2 Runtime, thường có sẵn trên Windows 10 và 11 đã cập nhật.
 
-## Điểm mới trong v24 · 01/01/2027
+## Điểm mới trong v26 · 02/01/2027
+
+### Điện tử ngoại tuyến
+
+- Mở **Điện tử → Linh kiện** để tìm 582 mã, họ và biến thể theo tên, mã, thông số hoặc tên chân. Catalog phân biệt kiểu vỏ và liệt kê nguồn. Ngoài ra còn có 95 trị số thông dụng.
+- Lọc **Có sơ đồ khối** để xem 298 mục có sơ đồ chức năng. Lọc **Mạch theo hãng** để xem 70 mục có mạch vẽ lại theo tài liệu hãng. Các sơ đồ còn lại là ví dụ theo chức năng chân. Có thể phóng to và chạm vào ký hiệu để xem cách nối.
+- Mở **Điện tử → Tính toán** để dùng 24 công cụ, gồm lọc nguồn, tụ chống nhiễu, bootstrap, Buck, Boost, Buck-Boost đảo cực, RC, LC, RLC, trở cổng MOSFET và IGBT, ổn áp và tổn hao. Mỗi phép tính có công thức, ký hiệu, bước thay số và kết quả. Sơ đồ thay đổi theo số liệu.
+- Lưu ảnh, xuất PDF A4 hoặc in cả công thức và sơ đồ. Sơ đồ và dữ liệu có sẵn trên máy. Mở liên kết đến tài liệu gốc cần Internet.
+
+Giá trị đề xuất dùng để chọn sơ bộ. Hãy đối chiếu đúng mã, kiểu vỏ, điều kiện đo và giới hạn nhiệt trong tài liệu của nhà sản xuất trước khi lắp mạch.
+
+### Các tính năng từ bản thử v25
+
+- **PDF ra tệp** chuyển những trang bạn chọn sang Word, Excel, PowerPoint, JPG, PNG hoặc TXT. Hỗ trợ OCR tiếng Việt. Kiểm tra lại chữ và bảng trên bản quét trước khi dùng.
+- **Mã QR → Từ Excel** cho xem trước trang tính, phạm vi dòng và từng mã. Bạn có thể ghép nhiều cột, chọn cột tiêu đề và tên tệp.
+- **Word, Excel, PowerPoint** hỗ trợ phím Enter, nút **↵ Xuống dòng** và tự ngắt theo chiều rộng khi soạn thảo.
+- **Android** hiển thị tiến trình tải bản mới, kiểm tra tệp rồi mở trình cài đặt để bạn xác nhận.
+
+## Tính năng từ v24 · 01/01/2027
 
 Mở thẻ **Mã QR** (hiển thị **QR** trên điện thoại) để quét hoặc tạo mã ngay trên thiết bị. Bạn có thể bấm **Quét thử mã ĐaFile** để kiểm tra mà không cần cấp quyền camera.
 
@@ -81,8 +99,8 @@ Khi in bản vẽ theo tỉ lệ, chọn đúng khổ giấy, đặt tỉ lệ t
 ĐaFile kiểm tra phiên bản khi có mạng. Tài liệu được xử lý trên thiết bị.
 
 - **Web** · Mở lại trang khi có mạng, chọn **Xem → Cập nhật ngay** khi được thông báo. Trong **Cài app**, kiểm tra trạng thái ngoại tuyến trước khi ngắt mạng.
-- **Android** · ĐaFile kiểm tra chữ ký thông báo trước khi mời tải APK. Nếu đang dùng v23 hoặc bản thử 24.0.1, bạn có thể cài đè 24.0.2 bằng nút **Cập nhật**.
-- **Windows** · Ứng dụng tự kiểm tra chữ ký gói dữ liệu. Để cập nhật cả phần tích hợp với Windows hoặc thay bản thử v24, hãy đóng ứng dụng rồi chạy bộ cài v24.
+- **Android** · ĐaFile xác minh chữ ký thông báo cập nhật. Nếu bạn đang dùng v24 hoặc bản thử v25, 26.0.1, 26.0.2, hãy mở APK 26.0.3 và chọn **Cập nhật** để giữ dữ liệu. Từ v25, bạn có thể tải APK ngay trong ứng dụng.
+- **Windows** · ĐaFile tự kiểm tra chữ ký gói dữ liệu. Nếu muốn cập nhật cả phần tích hợp với Windows hoặc thay bản thử v26, hãy đóng ứng dụng và chạy bộ cài v26.
 
 ## Giấy phép của các thư viện
 
